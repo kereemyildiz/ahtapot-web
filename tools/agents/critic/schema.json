@@ -1,0 +1,146 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sistem eleştirmeni çıktısı",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "reason", "proposals"],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["none", "proposals"],
+      "description": "none: değişiklik gerekmiyor. proposals: en az bir öneri var."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Kararın gerekçesi. none ise neye bakıldığı ve neden eşiğin geçilmediği."
+    },
+    "proposals": {
+      "type": "array",
+      "maxItems": 3,
+      "description": "En yüksek beklenen etkiden düşüğe sıralı; ilk öneri en güçlüsüdür.",
+      "items": { "$ref": "#/definitions/proposal" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "required": ["verdict"], "properties": { "verdict": { "const": "none" } } },
+      "then": { "properties": { "proposals": { "maxItems": 0 } } }
+    },
+    {
+      "if": { "required": ["verdict"], "properties": { "verdict": { "const": "proposals" } } },
+      "then": { "properties": { "proposals": { "minItems": 1 } } }
+    }
+  ],
+  "definitions": {
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "evidence",
+        "primitive",
+        "change",
+        "files",
+        "expectedGain",
+        "cost",
+        "risk",
+        "removalCandidate",
+        "sources",
+        "kind",
+        "lesson"
+      ],
+      "properties": {
+        "class": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Matristeki sınıf kimliği; matriste yoksa sinif-disi-<kisa-ad>."
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Girdiden aynen alınmış transkript uuid'leri ya da dosya:satır başvuruları.",
+          "items": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|.+:[0-9]+(-[0-9]+)?)$"
+          }
+        },
+        "primitive": {
+          "type": "string",
+          "enum": ["skill", "hook", "mcp", "script", "agent", "workflow", "rule", "silme"]
+        },
+        "change": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Yapılacak değişikliğin somut tanımı."
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Değişecek, eklenecek ya da silinecek dosyalar.",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "expectedGain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["metric", "magnitude", "basis"],
+          "properties": {
+            "metric": { "type": "string", "minLength": 1 },
+            "magnitude": { "type": "string", "minLength": 1 },
+            "basis": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Tahminin dayandığı girdi verisi; ölçü yoksa bunu söyler."
+            }
+          }
+        },
+        "cost": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Kurulum ve sürekli bakım yükü. removalCandidate null ise 'Silme adayı yok: <gerekçe>' içerir."
+        },
+        "risk": { "type": "string", "minLength": 1 },
+        "removalCandidate": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "Bu öneriyle kaldırılabilecek mevcut parça; yoksa null."
+        },
+        "sources": {
+          "type": "array",
+          "description": "Matris ya da katalogdan alınmış tarihli dış kaynaklar.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url", "checkedAt"],
+            "properties": {
+              "url": { "type": "string", "pattern": "^https?://\\S+$" },
+              "checkedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+            }
+          }
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["kanitli", "gorus"],
+          "description": "kanitli: en az bir tarihli dış kaynak var. gorus: tarihli dış kaynak yok."
+        },
+        "lesson": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[^\\r\\n]+$",
+          "description": "Kullanıcının öğreneceği, işe özgü olmayan tek cümlelik ilke."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["kind"], "properties": { "kind": { "const": "kanitli" } } },
+          "then": { "properties": { "sources": { "minItems": 1 } } }
+        },
+        {
+          "if": { "required": ["kind"], "properties": { "kind": { "const": "gorus" } } },
+          "then": { "properties": { "sources": { "maxItems": 0 } } }
+        }
+      ]
+    }
+  }
+}
