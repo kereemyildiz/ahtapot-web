@@ -125,10 +125,13 @@ export function claudeBin() {
   return path.join(path.dirname(lines[0]), "node_modules", "@anthropic-ai", "claude-code", "bin", "claude.exe");
 }
 
+const READ_TOOLS = new Set(["Read", "Grep"]);
+
 /** stream-json satırlarından sonucu çıkarır. Altyapı hatasında `infra` dolu döner. */
 export function parseStream(stdout, schema) {
   let result = null;
   let firstUsage = null;
+  const toolCalls = [];
   for (const line of stdout.split(/\r?\n/)) {
     if (!line.trim()) continue;
     let o;
@@ -138,10 +141,13 @@ export function parseStream(stdout, schema) {
       continue;
     }
     if (o.type === "assistant" && !firstUsage && o.message?.usage) firstUsage = o.message.usage;
+    if (o.type === "assistant" && Array.isArray(o.message?.content)) {
+      for (const c of o.message.content) if (c?.type === "tool_use" && READ_TOOLS.has(c.name)) toolCalls.push({ tool: c.name, path: c.input?.file_path ?? c.input?.path ?? null });
+    }
     if (o.type === "result") result = o;
   }
   const firstRequestInput = firstUsage ? (firstUsage.input_tokens ?? 0) + (firstUsage.cache_creation_input_tokens ?? 0) + (firstUsage.cache_read_input_tokens ?? 0) : null;
-  const base = { firstRequestInput, costUsd: result?.total_cost_usd ?? null, models: Object.keys(result?.modelUsage ?? {}), durationMs: result?.duration_ms ?? null };
+  const base = { firstRequestInput, costUsd: result?.total_cost_usd ?? null, models: Object.keys(result?.modelUsage ?? {}), durationMs: result?.duration_ms ?? null, toolCalls };
   if (!result) return { ...base, infra: "sonuç satırı yok" };
   if (result.subtype === "error_max_budget_usd") return { ...base, infra: "bütçe kesmesi" };
   const output = result.structured_output;
@@ -170,10 +176,21 @@ export function runClaude({ prompt, model, workDir, addDir }) {
     "--add-dir", addDir,
   ];
   return new Promise((resolve) => {
-    const child = spawn(claudeBin(), args, { cwd: workDir, stdio: ["pipe", "pipe", "pipe"], windowsHide: true });
+    let bin;
+    try {
+      bin = claudeBin();
+    } catch (err) {
+      return resolve({ infra: `claude bulunamadı: ${err.message}` });
+    }
+    const child = spawn(bin, args, { cwd: workDir, stdio: ["pipe", "pipe", "pipe"], windowsHide: true });
     let stdout = "";
     let stderr = "";
     let timedOut = false;
+    // Çok baytlı karakter parça sınırında bölünmesin.
+    child.stdout.setEncoding("utf8");
+    child.stderr.setEncoding("utf8");
+    // Süreç erken ölürse yazma EPIPE verir; asıl sonuç `close`/`error` ile gelir.
+    child.stdin.on("error", () => {});
     const timer = setTimeout(() => {
       timedOut = true;
       child.kill();
@@ -217,30 +234,37 @@ if (isMain) {
     process.stderr.write("Kullanım: node tools/agents/critic.mjs --job <anahtar> [--model sonnet|opus] [--dry-run]\n");
     process.exit(2);
   }
-  const { digest } = writeDigest(flags.job);
-  const { base, snapshotDir, workDir } = makeTemp();
-  const snapshot = takeSnapshot("HEAD", snapshotDir);
-  const prompt = buildPrompt({
-    date: today(),
-    summary: JSON.stringify(digest, null, 1),
-    snapshot,
-    snapshotDir,
-    matrix: readText(MATRIX_FILE),
-    catalog: readText(CATALOG_FILE),
-  });
-  const file = path.join(criticDir(), `${flags.job}-${stamp()}.json`);
-  if (flags["dry-run"]) {
-    process.stdout.write(`dry-run ${flags.job}: girdi ${Buffer.byteLength(prompt)} bayt, ${snapshot.files.length} dosya\n`);
-    fs.rmSync(base, { recursive: true, force: true });
-    process.exit(0);
-  }
-  const r = await runClaude({ prompt, model, workDir, addDir: snapshotDir });
-  fs.rmSync(base, { recursive: true, force: true });
-  fs.writeFileSync(file, JSON.stringify({ job: flags.job, model, createdAt: new Date().toISOString(), inputBytes: Buffer.byteLength(prompt), ...r }, null, 2) + "\n");
-  const usd = r.costUsd == null ? "?" : `$${r.costUsd.toFixed(3)}`;
-  if (r.infra) {
-    process.stdout.write(`eleştirmen ${flags.job}: altyapı hatası (${r.infra}) dosya=${file} maliyet=${usd} ilk-girdi=${r.firstRequestInput ?? "?"}\n`);
+  const { file: digestFile, digest } = writeDigest(flags.job);
+  if (!digestFile) {
+    process.stdout.write(`eleştirmen ${flags.job}: bu işin kaydı yok, model koşmadı\n`);
     process.exit(1);
   }
-  process.stdout.write(`eleştirmen ${flags.job}: karar=${r.output.verdict} öneri=${r.output.proposals.length} dosya=${file} maliyet=${usd} ilk-girdi=${r.firstRequestInput ?? "?"}\n`);
+  const { base, snapshotDir, workDir } = makeTemp();
+  try {
+    const snapshot = takeSnapshot("HEAD", snapshotDir);
+    const prompt = buildPrompt({
+      date: today(),
+      summary: JSON.stringify(digest, null, 1),
+      snapshot,
+      snapshotDir,
+      matrix: readText(MATRIX_FILE),
+      catalog: readText(CATALOG_FILE),
+    });
+    if (flags["dry-run"]) {
+      process.stdout.write(`dry-run ${flags.job}: girdi ${Buffer.byteLength(prompt)} bayt, ${snapshot.files.length} dosya\n`);
+    } else {
+      const file = path.join(criticDir(), `${flags.job}-${stamp()}.json`);
+      const r = await runClaude({ prompt, model, workDir, addDir: snapshotDir });
+      fs.writeFileSync(file, JSON.stringify({ job: flags.job, model, createdAt: new Date().toISOString(), inputBytes: Buffer.byteLength(prompt), ...r }, null, 2) + "\n");
+      const usd = r.costUsd == null ? "?" : `$${r.costUsd.toFixed(3)}`;
+      if (r.infra) {
+        process.stdout.write(`eleştirmen ${flags.job}: altyapı hatası (${r.infra.replace(/\s+/g, " ")}) dosya=${file} maliyet=${usd} ilk-girdi=${r.firstRequestInput ?? "?"}\n`);
+        process.exitCode = 1;
+      } else {
+        process.stdout.write(`eleştirmen ${flags.job}: karar=${r.output.verdict} öneri=${r.output.proposals.length} dosya=${file} maliyet=${usd} ilk-girdi=${r.firstRequestInput ?? "?"}\n`);
+      }
+    }
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
 }

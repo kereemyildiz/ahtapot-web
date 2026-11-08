@@ -9,7 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compute, firstPrompt, jobKeyFor, projectDirs, scan } from "./cost.mjs";
-import { listWorktrees, mainRoot, parseArgs, taskDir } from "./lib.mjs";
+import { fail, listWorktrees, mainRoot, parseArgs, taskDir } from "./lib.mjs";
 
 const MAX_REFS = 3;
 
@@ -188,9 +188,12 @@ export function buildDigest({ job, units, worktrees = [], brief = null, reviewPa
   };
 }
 
-/** Yan dosyaları ve kayıtları okuyup özeti üretir, digest.json'a yazar. */
+/** İşe ait hiçbir kayıt var mı: kendi agent'ları, görev tanımı, inceleme paketi ya da maliyet. Orkestratör eşleşmesi yaklaşıktır, sayılmaz. */
+export const hasRecord = (d) => Object.keys(d.agents).length > 0 || d.brief !== null || d.reviewer.packages > 0 || d.cost !== null;
+
+/** Yan dosyaları ve kayıtları okuyup özeti üretir, digest.json'a yazar. Kayıt yoksa klasör açmaz, `file: null` döner. */
 export function writeDigest(job, { root = mainRoot(), projectsRoot = process.env.CLAUDE_PROJECTS_DIR || path.join(os.homedir(), ".claude", "projects") } = {}) {
-  const dir = taskDir(job, { root });
+  const dir = taskDir(job, { root, create: false });
   const units = scan(projectDirs(projectsRoot, root));
   const worktrees = listWorktrees(root);
   let brief = null;
@@ -200,7 +203,7 @@ export function writeDigest(job, { root = mainRoot(), projectsRoot = process.env
   } catch {
     // görev tanımı yok: boş kalır
   }
-  const reviewPackages = fs.readdirSync(dir).filter((f) => /^review-.*\.md$/.test(f));
+  const reviewPackages = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^review-.*\.md$/.test(f)) : [];
   let cost = null;
   try {
     cost = JSON.parse(fs.readFileSync(path.join(dir, "cost.json"), "utf8"));
@@ -208,6 +211,8 @@ export function writeDigest(job, { root = mainRoot(), projectsRoot = process.env
     cost = compute(units, { worktrees }).jobs.find((j) => j.key === job) ?? null;
   }
   const digest = { ...buildDigest({ job, units, worktrees, brief, reviewPackages, cost }), generatedAt: new Date().toISOString() };
+  if (!hasRecord(digest)) return { file: null, digest };
+  fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, "digest.json");
   fs.writeFileSync(file, JSON.stringify(digest, null, 1) + "\n");
   return { file, digest };
@@ -221,5 +226,6 @@ if (isMain) {
     process.exit(2);
   }
   const { file, digest } = writeDigest(flags.job);
+  if (!file) fail(`${flags.job}: bu işin kaydı yok, özet yazılmadı`);
   process.stdout.write(`${file} (${fs.statSync(file).size} bayt, ${digest.toolErrors.total} araç hatası, ${digest.interruptions.count} kesinti)\n`);
 }

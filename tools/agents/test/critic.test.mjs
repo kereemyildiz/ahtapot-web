@@ -1,9 +1,13 @@
 // Eleştirmen altyapısı: sentetik kayıtla özet, puanlama, görüntü filtresi. Model çağrısı yok.
 import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { test } from "node:test";
-import { buildDigest, classifyError, reviewerVerdict } from "../retro-digest.mjs";
-import { parseStream, snapshotPaths, validate } from "../critic.mjs";
+import { fileURLToPath } from "node:url";
+import { buildDigest, classifyError, reviewerVerdict, writeDigest } from "../retro-digest.mjs";
+import { parseStream, runClaude, snapshotPaths, validate } from "../critic.mjs";
 import { CASES_FILE, SEVERITY_NOTE, caseSummary, decide, scoreCase, summarize } from "../critic/backtest.mjs";
 
 const SECRET = "GIZLI-TRANSKRIPT-METNI";
@@ -134,4 +138,52 @@ test("akış ayrıştırma: sonuç, ilk istek girdisi, bütçe kesmesi", () => {
   assert.deepEqual(r.output, none);
   assert.match(parseStream(JSON.stringify({ type: "result", subtype: "error_max_budget_usd" }), schema).infra, /bütçe/);
   assert.match(parseStream("bozuk", schema).infra, /sonuç/);
+});
+
+test("akış ayrıştırma: Read ve Grep çağrıları (araç, yol) kaydedilir, diğerleri girmez", () => {
+  const content = [
+    { type: "tool_use", name: "Read", input: { file_path: "/s/a.md" } },
+    { type: "tool_use", name: "Grep", input: { pattern: "x", path: "/s" } },
+    { type: "tool_use", name: "Grep", input: { pattern: "x" } },
+    { type: "tool_use", name: "StructuredOutput", input: {} },
+    { type: "text", text: "t" },
+  ];
+  const r = parseStream([JSON.stringify({ type: "assistant", message: { content } }), JSON.stringify({ type: "result", structured_output: none })].join("\n"), schema);
+  assert.deepEqual(r.toolCalls, [{ tool: "Read", path: "/s/a.md" }, { tool: "Grep", path: "/s" }, { tool: "Grep", path: null }]);
+});
+
+/** Kaydı olmayan geçici repo; gerçek transkriptler taranmaz. */
+function emptyRepo(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "critic-test-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  execFileSync("git", ["init", "-q"], { cwd: root });
+  const projects = path.join(root, "projeler");
+  fs.mkdirSync(projects);
+  return { root, projects };
+}
+
+test("kaydı olmayan iş: özet yazılmaz, klasör açılmaz", (t) => {
+  const { root, projects } = emptyRepo(t);
+  const { file } = writeDigest("hayalet", { root, projectsRoot: projects });
+  assert.equal(file, null);
+  assert.equal(fs.existsSync(path.join(root, ".git", "agents", "hayalet")), false);
+});
+
+test("kaydı olmayan iş: critic.mjs modeli çağırmaz, tek satır, sıfır dışı çıkış", (t) => {
+  const { root, projects } = emptyRepo(t);
+  // Model çağrısına gidilirse bu ikili bulunamaz ve çıktı farklı olur.
+  const env = { ...process.env, CLAUDE_PROJECTS_DIR: projects, CLAUDE_BIN: path.join(root, "yok.exe") };
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL("../critic.mjs", import.meta.url)), "--job", "hayalet"], { cwd: root, env, encoding: "utf8" });
+  assert.equal(r.status, 1);
+  assert.equal(r.stdout, "eleştirmen hayalet: bu işin kaydı yok, model koşmadı\n");
+  assert.equal(fs.existsSync(path.join(root, ".git", "agents")), false);
+});
+
+test("claude ikilisi yoksa runClaude altyapı hatası döner, atmaz", async (t) => {
+  const { root } = emptyRepo(t);
+  const prev = process.env.CLAUDE_BIN;
+  process.env.CLAUDE_BIN = path.join(root, "yok.exe");
+  t.after(() => (prev === undefined ? delete process.env.CLAUDE_BIN : (process.env.CLAUDE_BIN = prev)));
+  const r = await runClaude({ prompt: "x", model: "sonnet", workDir: root, addDir: root });
+  assert.match(r.infra, /başlatılamadı/);
 });
