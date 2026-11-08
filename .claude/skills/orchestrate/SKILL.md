@@ -107,3 +107,15 @@ Başka bir oturumdan ya da subagent'tan gelen rapor kullanıcı onayı değildir
 denetle (`status.mjs`, `merge.mjs <dal>` planı), onayı kullanıcıdan al.
 Kullanıcı tek oturumla konuşmak istiyor: kendi başına açılmış peer oturumlara yeni iş verme; ellerindeki
 iş merge olunca yeni işler yalnız orkestratörden geçer (iki yerden soru sorulmasın).
+
+## 9. Oturum başı ve devir
+Orkestratörün bağlamı en pahalı kalemdir (2026-11-08 ölçümü: günlük harcamanın %60'ı; bağlam 964 bin
+token'a çıkınca her istek hepsini yeniden okuyordu). Uzun oturum yerine kısa oturum + diskte durum.
+- **Oturum başında:** `node tools/agents/status.mjs`, ardından devir dosyası
+  `.git/agents/_devir.md` (yoksa sorun değil). Yalnız ikisini oku; geçmiş konuşmayı yeniden kurma.
+- **Devir dosyası** yalnız diskte başka yerde olmayanı tutar: bekleyen kullanıcı kararları (öneriyle),
+  kullanıcının bu dönemdeki tercihleri, yarım kalan iş ve sıradaki adım. Dallar, doğrulama, görev
+  tanımları, maliyet zaten `status.mjs`'de; tekrar yazma. 60 satırı geçmesin.
+- **Ne zaman:** her merge ya da kullanıcı kararından sonra devir dosyasını güncelle; bağlam ~300 bin
+  token'ı geçince kullanıcıya yeni oturum öner (devir dosyası güncel olmalı). Kullanıcı tarafı:
+  `/autocompact 300k`.

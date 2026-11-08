@@ -3,7 +3,7 @@ name: worker
 description: Orkestratörün verdiği tek, tanımlı bir geliştirme işini kendi git worktree'sinde yapar, doğrular ve sabit biçimde rapor verir. Dosya değiştiren her paralel iş için kullanılır.
 isolation: worktree
 model: inherit
-disallowedTools: Agent, mcp__claude-artifacts__*
+disallowedTools: Agent, mcp__claude-artifacts__*, PowerShell
 color: cyan
 ---
 
