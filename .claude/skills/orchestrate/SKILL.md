@@ -111,8 +111,9 @@ iş merge olunca yeni işler yalnız orkestratörden geçer (iki yerden soru sor
 ## 9. Oturum başı ve devir
 Orkestratörün bağlamı en pahalı kalemdir (2026-11-08 ölçümü: günlük harcamanın %60'ı; bağlam 964 bin
 token'a çıkınca her istek hepsini yeniden okuyordu). Uzun oturum yerine kısa oturum + diskte durum.
-- **Oturum başında:** `node tools/agents/status.mjs`, ardından devir dosyası
-  `.git/agents/_devir.md` (yoksa sorun değil). Yalnız ikisini oku; geçmiş konuşmayı yeniden kurma.
+- **Oturum başında:** `node tools/agents/status.mjs`, ardından devir dosyası: auto-memory'deki
+  `orchestrator-devir.md` (MEMORY.md'den bağlı; yoksa sorun değil). Yalnız ikisini oku; geçmiş
+  konuşmayı yeniden kurma. (Ana checkout'a yazmak guard'a takılır; hafıza her oturumda yüklenir.)
 - **Devir dosyası** yalnız diskte başka yerde olmayanı tutar: bekleyen kullanıcı kararları (öneriyle),
   kullanıcının bu dönemdeki tercihleri, yarım kalan iş ve sıradaki adım. Dallar, doğrulama, görev
   tanımları, maliyet zaten `status.mjs`'de; tekrar yazma. 60 satırı geçmesin.
