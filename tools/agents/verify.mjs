@@ -38,6 +38,7 @@ const steps = [
   { id: "lint", script: "lint" },
   { id: "typecheck", script: "typecheck" },
   { id: "test", script: "test:panel" },
+  { id: "test-agents", script: "test:agents" },
   ...(quick ? [] : [{ id: "build", script: "build", lock: true }]),
   ...(smoke ? [{ id: "smoke", script: "smoke", lock: true }] : []),
 ];
