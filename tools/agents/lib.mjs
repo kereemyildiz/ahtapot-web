@@ -4,6 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const BASE_BRANCH = "develop";
+/** preview.mjs'nin geçici birleşim dalı: açık iş sayılmaz, merge edilmez. */
+export const PREVIEW_BRANCH = "preview/birlesik";
 
 /** git'i çalıştırır, çıktıyı kırpılmış metin olarak döner; hata verirse fırlatır. */
 export function git(args, { cwd = process.cwd(), allowFail = false } = {}) {

@@ -14,7 +14,7 @@
 //      Dal geride ama çakışmıyorsa --yes ile bu script kendisi rebase + verify yapar (merge kuyruğu);
 //      yalnız gerçek çakışmada iş sahibi worktree'de rebase edip çözer.
 import path from "node:path";
-import { BASE_BRANCH, fail, findWorktree, git, isDirty, listWorktrees, mainRoot, parseArgs, readVerify, run } from "./lib.mjs";
+import { BASE_BRANCH, PREVIEW_BRANCH, fail, findWorktree, git, isDirty, listWorktrees, mainRoot, parseArgs, readVerify, run } from "./lib.mjs";
 
 const { flags, pos } = parseArgs(process.argv.slice(2));
 const log = (s) => process.stdout.write(`${s}\n`);
@@ -125,7 +125,7 @@ if (!flags.keep) {
 // merge'lerinde bu script rebase eder. Yalnız ÇAKIŞANLARIN sahibine haber verilir (erken çözüm =
 // küçük çakışma).
 const lagging = listWorktrees(root)
-  .filter((w) => !w.main && w.branch && w.branch !== branch)
+  .filter((w) => !w.main && w.branch && w.branch !== branch && w.branch !== PREVIEW_BRANCH)
   .map((w) => {
     const n = Number(git(["rev-list", "--count", `${w.branch}..${BASE_BRANCH}`], { cwd: root }));
     const clean = git(["merge-tree", "--write-tree", "--no-messages", BASE_BRANCH, w.branch], { cwd: root, allowFail: true }) !== null;

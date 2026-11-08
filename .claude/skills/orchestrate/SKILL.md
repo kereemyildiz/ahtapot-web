@@ -86,6 +86,8 @@ yaz, sonra kaydet). Bağlam sıkışsa da oturum kapansa da tanım `status.mjs`'
 7. Görsel işte worker'ın ekran görüntülerine bak; şüphe varsa kendin aç ve çek.
 
 ## 6. Kullanıcıya rapor
+**Önizleme tek adrestir:** kullanıcıya worker/reviewer portu verme. `node tools/agents/preview.mjs` açık dalların hepsini develop'a dokunmadan geçici dalda birleştirip 3000'de açar; yeni iş bitince yeniden çalıştır. Çakışan dal dışarıda kalır ve raporlanır.
+
 Kısa: ne yapıldı (kullanıcının diliyle), reviewer kararı, kararı gerekenler, önerim. Süre ve
 yaklaşık maliyet (bildirimdeki kullanım bilgisi) ekle. Ardından açık soru: merge edeyim mi?
 
