@@ -72,10 +72,15 @@ const phaseEnd = (u: number) => (Math.floor((u + 0.1) / STEP) + 1) * STEP - 0.05
 
 export function FieldService({ labels, steps, active }: { labels: FieldLabels; steps: string[]; active: boolean }) {
   const host = useRef<HTMLDivElement>(null);
+  // Hareketi azalt açıksa döngü hiç kurulmaz; sahne normal modun ilk
+  // oturumda durduğu karede (kurulum tamamlandı, çubuk dolu) hareketsiz
+  // açılır. ssr: false yüklendiği için ilk değer istemcide hesaplanabilir.
+  const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   // Birikmiş süre (sn); döngüdeki konum t = u mod PERIOD.
-  const [u, setU] = useState(0);
-  const uRef = useRef(0);
-  const [held, setHeld] = useState(false);
+  const [u, setU] = useState(() => (reduced ? phaseEnd(0) : 0));
+  const uRef = useRef(u);
+  // Son karede bekliyor; reduced-motion'da baştan beri (telemetri ve ışık durgun).
+  const [held, setHeld] = useState(reduced);
 
   // Oyna, sonra dinlen: her oturumda tek bir servis adımı (kurulum, eğitim,
   // kalibrasyon, güncelleme) oynar ve "tamamlandı" karesinde durur; hover
@@ -84,7 +89,7 @@ export function FieldService({ labels, steps, active }: { labels: FieldLabels; s
   const moving = running && !held;
 
   useEffect(() => {
-    if (!running || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!running || reduced) return;
     const begin = performance.now();
     const u0 = uRef.current;
     let stop = phaseEnd(u0);
@@ -101,7 +106,7 @@ export function FieldService({ labels, steps, active }: { labels: FieldLabels; s
       setHeld(done);
     }, 100);
     return () => window.clearInterval(id);
-  }, [running, hover]);
+  }, [running, hover, reduced]);
 
   const t = u % PERIOD;
   const phase = Math.floor(t / STEP);
