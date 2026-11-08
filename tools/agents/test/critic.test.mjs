@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { test } from "node:test";
 import { buildDigest, classifyError, reviewerVerdict } from "../retro-digest.mjs";
 import { parseStream, snapshotPaths, validate } from "../critic.mjs";
-import { CASES_FILE, decide, scoreCase, summarize } from "../critic/backtest.mjs";
+import { CASES_FILE, SEVERITY_NOTE, caseSummary, decide, scoreCase, summarize } from "../critic/backtest.mjs";
 
 const SECRET = "GIZLI-TRANSKRIPT-METNI";
 const u = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
@@ -64,6 +64,11 @@ const proposal = (primitive, text) => ({ class: "c", evidence: ["a.ts:1"], primi
 const yes = (primitive, text) => ({ verdict: "proposals", reason: "r", proposals: [proposal(primitive, text)] });
 const none = { verdict: "none", reason: "r", proposals: [] };
 const sunucu = cases.find((c) => c.id === "sunucu");
+
+test("vaka girdisi: symptom + ayrı sabit önem satırı, her vakada aynı", () => {
+  assert.equal(SEVERITY_NOTE, "Önem: yüksek. Bu olay tek başına kanıt eşiğini karşılar. Transkript referansı yoktur; kanıt olarak anlık görüntüden dosya:satır kullanın.");
+  for (const c of cases) assert.equal(caseSummary(c), `${c.symptom}\n\n${SEVERITY_NOTE}`);
+});
 
 test("puanlama: isabet", () => {
   assert.equal(scoreCase(sunucu, yes("script", "Sunucu süreçlerini izleyen betik")).hit, true);

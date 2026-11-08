@@ -13,6 +13,9 @@ import { BUDGET_USD, CATALOG_FILE, MATRIX_FILE, buildPrompt, criticDir, makeTemp
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const CASES_FILE = path.join(HERE, "cases.json");
+/** Her vakanın girdisine `symptom`'dan ayrı eklenen sabit satır (ek karar c). İlkel önermez; model yine `none` diyebilir. */
+export const SEVERITY_NOTE = "Önem: yüksek. Bu olay tek başına kanıt eşiğini karşılar. Transkript referansı yoktur; kanıt olarak anlık görüntüden dosya:satır kullanın.";
+export const caseSummary = (kase) => `${kase.symptom}\n\n${SEVERITY_NOTE}`;
 const MAX_ATTEMPTS = 3;
 const MD_FILE = path.resolve(HERE, "..", "..", "..", "docs", "agents", "backtest-sonuc.md");
 const FROZEN = ["docs/agents/ilkel-matrisi.md", "tools/agents/critic/system.md", "tools/agents/critic/schema.json", "tools/agents/critic/cases.json"];
@@ -51,6 +54,14 @@ function renderMd(run) {
   const L = [`# Eleştirmen geriye dönük test sonucu`, ``, `Koşu: ${run.createdAt}. Ham sonuç: \`${path.basename(run.file)}\` (\`.git/agents/_critic/\`, repoya girmez). Vakalar ve eşik \`tools/agents/critic/cases.json\` içinde önceden kayıtlıdır.`, ``];
   const d = run.decision;
   L.push(`**Sonuç: eşik ${d.held ? "TUTTU" : "TUTMADI"}.** Model seçimi kuralının sonucu: ${d.model}.`, ``);
+  L.push(
+    `## Önceden kayıttan sapmalar (ilk model koşusundan önce verildi)`,
+    ``,
+    `- **Şema (izinli istisna):** \`schema.json\`'da üst düzey \`allOf\` yerine üst düzey if/then/else, \`then\` dallarına \`"type":"array"\`. API üst düzey \`allOf\`'u, CLI'ın Ajv strict denetimi \`type\`'sız \`minItems\`/\`maxItems\`'ı reddediyordu. Anlam değişmedi.`,
+    `- **Girdi eki:** her vakanın girdisine \`symptom\`'dan ayrı şu sabit satır eklendi: "${SEVERITY_NOTE}" Neden: vakalar çözüm üretmiş gerçek olaylardır, önem bilgisi girdide yoktu; kanıt kapısı onları ölçümden bağımsız olarak \`verdict:none\`'a itebilirdi. Satır ilkel sınıfı önermez.`,
+    `- **Matristeki \`devir\`:** \`devirde-baglam-kaybi\` sınıfı ve "devir katmanlarından" ifadesi kör aşamada girdi, matris bu yüzden düzeltilmedi. \`baglam\` vakasının relevance regex'inde \`devir\` var: model bu sınıfı seçip \`skill\` ya da \`rule\` derse \`change\` metninden bağımsız isabet alır. Bu nedenle model başına "\`baglam\` hariç skor" bilgi olarak verilir, eşik kararına girmez.`,
+    ``,
+  );
   for (const [model, m] of Object.entries(run.models)) {
     const s = m.summary;
     L.push(`## ${model}`, ``, `| Vaka | Kova | Karar | İlk önerinin ilkeli | İsabet | Maliyet | Deneme |`, `|---|---|---|---|---|---|---|`);
@@ -58,7 +69,7 @@ function renderMd(run) {
       const c = m.runs[r.id];
       L.push(`| ${r.id} | ${r.bucket} | ${c.output?.verdict ?? "çıktı yok"} | ${r.primitive ?? "-"} | ${r.hit ? "evet" : "hayır"} | ${c.costUsd == null ? "?" : `$${c.costUsd.toFixed(3)}`} | ${c.attempts} |`);
     }
-    L.push(``, `- Ham skor: ${s.hits}/5 (en az 3 gerekli: ${s.rawOk ? "geçti" : "geçmedi"})`, `- Kova şartı: arac ${s.arac}, surec ${s.surec} (ikisinde de en az 1 gerekli: ${s.bucketOk ? "geçti" : "geçmedi"})`, `- Eşik: ${s.passed ? "geçti" : "geçmedi"}`, `- "Herhangi bir öneri" bilgi skoru (eşiğe girmez): ${s.anyHits}/5`, `- Toplam maliyet: $${m.totalUsd.toFixed(3)}`, ``);
+    L.push(``, `- Ham skor: ${s.hits}/5 (en az 3 gerekli: ${s.rawOk ? "geçti" : "geçmedi"})`, `- Kova şartı: arac ${s.arac}, surec ${s.surec} (ikisinde de en az 1 gerekli: ${s.bucketOk ? "geçti" : "geçmedi"})`, `- Eşik: ${s.passed ? "geçti" : "geçmedi"}`, `- "Herhangi bir öneri" bilgi skoru (eşiğe girmez): ${s.anyHits}/5`, `- \`baglam\` hariç skor (bilgi, eşiğe girmez; bkz. sapmalar): ${s.rows.filter((r) => r.hit && r.id !== "baglam").length}/4`, `- Toplam maliyet: $${m.totalUsd.toFixed(3)}`, ``);
   }
   L.push(`## Yeniden koşular`, ``);
   const re = Object.entries(run.models).flatMap(([model, m]) => Object.entries(m.runs).flatMap(([id, c]) => c.retries.map((why) => `- ${model} / ${id}: ${why}`)));
@@ -103,7 +114,7 @@ if (isMain) {
   const prepared = cases.map((kase) => {
     const tmp = makeTemp();
     const snapshot = takeSnapshot(kase.preSha, tmp.snapshotDir);
-    const prompt = buildPrompt({ date, summary: kase.symptom, snapshot, snapshotDir: tmp.snapshotDir, matrix, catalog });
+    const prompt = buildPrompt({ date, summary: caseSummary(kase), snapshot, snapshotDir: tmp.snapshotDir, matrix, catalog });
     fs.writeFileSync(path.join(outDir, `girdi-${kase.id}.txt`), prompt);
     return { kase, tmp, prompt, files: snapshot.files.length };
   });
