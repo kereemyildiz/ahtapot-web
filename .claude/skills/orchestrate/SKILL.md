@@ -29,6 +29,8 @@ Zevk ve ton işlerinde (metin, hareket, görsel dil) önce `auditor` → kullan�
 
 **İş paketi (inceleme birimi):** kullanıcının birlikte değerlendireceği her şey TEK pakettir: tek dal (`feature/<paket>`), tek önizleme, tek reviewer turu, tek onay. Yürütme nasıl bölünürse bölünsün (bir worker, sıralı ya da paralel worker'lar) bölünme kullanıcıya yansımaz: alt işler paket dalına orkestratör tarafından birleştirilir, kullanıcıdan onay istenmez. Ayrı paket yalnız kullanıcının birini kabul edip ötekini reddedebileceği bağımsız işlerdir. Soru: "kullanıcı bunlara ayrı ayrı mı karar verir?" Hayırsa tek paket. Bağımlı dal (stacked) gerekiyorsa bu, işlerin tek paket olduğunun işaretidir. Tek worker'ın bağlamına sığmayan paket bölünür (bir worker ~150 araç çağrısı/200-250 bin token civarında üretken).
 
+**Yapmadan önce araştır:** yeni bir skill, araç, agent rolü ya da süreç yazmadan önce mevcutları değerlendir: kurulu eklentiler (ör. superpowers skill'leri diskte), yaygın açık kaynak yaklaşımlar, resmi Claude Code dokümanı. Önemsiz değilse bir `auditor`a karşılaştırma yaptır (bizim kısıtlarımız: kullanıcı onay modeli, Windows, token yükü), sonra benimse, uyarla ya da gerekçeyle yaz. Projeye özgü deterministik kontroller (ör. `brief-lint.mjs`) özel olabilir, ama gerekçesi yazılır. Değerlendirmeden yazdıysan kullanıcıya açıkça söyle. (2026-11-08: `spec` skill'i değerlendirmeden yazıldı; kullanıcı haklı olarak sorguladı.)
+
 ## 2. Dağıtmadan önce
 1. `node tools/agents/status.mjs` → açık işler.
 2. Worker işi için: `node tools/agents/conflicts.mjs --files <dokunulacak dosyalar>`. Kesişme varsa
@@ -43,8 +45,9 @@ adları oradadır. Ayrı bir spec agent'ı kullanılmaz: kullanıcının niyetin
 orkestratördür; yeni bir agent bunları görmez.
 Worker kullanıcının konuşmasını görmez: kararı ve gerekçesini tanımın içine yaz.
 Başlatmadan önce kaydet: `node tools/agents/brief.mjs <ad> --file <geçici dosya>` (scratchpad'e
-yaz, sonra kaydet). Kayıt sırasında `brief-lint.mjs` denetler: eksik bölüm, ölçülemeyen kabul
-ölçütü, arayüz işinde unutulan reduced-motion ya da port varsa kaydetmez. Bağlam sıkışsa da oturum
+yaz, sonra kaydet). Kayıt sırasında `brief-lint.mjs` denetler: eksik bölüm, ölçülemeyen ya da
+belirsiz kabul ölçütü, arayüz işinde unutulan reduced-motion ya da port, `fix/` dalında kök neden
+hipotezi / önce-kırmızı maddesi / değişmeyen davranış yoksa kaydetmez. Bağlam sıkışsa da oturum
 kapansa da tanım `status.mjs`'de ve diskte kalır.
 
 ## 4. Başlatma ve bekleme
