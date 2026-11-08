@@ -9,10 +9,24 @@ Neden: 2026-11-08 deneyinde aynı hatayı tek cümleyle alan agent belirtiyi yam
 kare, dönüşte değişen içerik); ölçülebilir kabul ölçütü alan agent kök nedeni düzeltti. İkisi de
 testlerden geçti. Fark görev tanımından çıktı. İyi bir tanım, en ucuz kalite artışıdır.
 
-Kaynak: kendi yöntemimiz, dışarıdan dört parça alındı (değerlendirme 2026-11-08): Kiro'nun hata
-üçlüsü (şu an / beklenen / değişmeyen), TDD'nin "önce kırmızı"sı, Spec Kit'in soru sınırı, yamanın
-kendisini sınama adımı. Spec Kit / Kiro'nun belge zinciri (requirements → design → tasks) bu boyda
-işler için fazla; alınmadı.
+## Kaynaklar (değerlendirme 2026-11-08)
+Temel kendi yöntemimiz (deneyden). Dışarıdan alınanlar ve alınmayanlar:
+- **Anthropic best practices** (code.claude.com/docs/en/best-practices): "hatayı yeniden üreten
+  başarısız test" → *önce kırmızı* (bileşen test altyapısı yok; geçici Playwright/agent-browser
+  betiği); "kanıt iste" → worker raporunda önce/sonra ve madde madde ölçüm; incelemede "skip style"
+  → reviewer önce kabul ölçütüne bakar. "'Düzeldi' neye benzer söyle" ve "kodu okuyup bulabiliyorsa
+  sorma" zaten vardı.
+- **Karpathy kılavuzu** (andrej-karpathy-skills): "önce yeniden üreten test" (yukarıdakiyle aynı);
+  "her değişen satır isteğe bağlansın" → fark edilen ayrı hata Kapsam dışı'na adıyla, işe katılmaz.
+  *Alınmadı:* "belirsizse dur, sor" (worker "makul varsayımla ilerle, raporla" der; yerine
+  "Varsayım:" satırı), adım adım doğrulama planı (kabul ölçütü yetiyor).
+- **GitHub Spec Kit:** en çok 3 açık soru ve öncelik sırası (kapsam > mevzuat/gizlilik > UX >
+  teknik); Assumptions → "Varsayım:". *Alınmadı:* Given/When/Then, constitution → specify → plan →
+  tasks zinciri (bu boyda işler için ağır).
+- **Kiro:** hata üçlüsü (şu an / beklenen / değişmeyen). *Alınmadı:* EARS biçimi, üç ayrı dosya.
+- **superpowers:** systematic-debugging'den "kök neden olmadan düzeltme yok" → kök neden hipotezi;
+  brainstorming'in yaklaşım kıyası → "yamayı sına" adımı (4b). *Alınmadı:* her işe zorunlu kapı ve
+  bölüm bölüm onay, TDD'li ayrıntılı plan.
 
 ## Yöntem
 1. **Önce anla, sonra yaz.** İlgili kodu ve CLAUDE.md'nin ilgili bölümünü oku (yalnız gerekeni).
