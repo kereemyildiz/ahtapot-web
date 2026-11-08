@@ -2,13 +2,23 @@
 
 Koşu: 2026-11-08T16:04:45.881Z. Ham sonuç: `backtest-2026-11-08T16-04-45-790Z.json` (`.git/agents/_critic/`, repoya girmez). Vakalar ve eşik `tools/agents/critic/cases.json` içinde önceden kayıtlıdır.
 
-**Sonuç: eşik TUTTU.** Model seçimi kuralının sonucu: sonnet.
+**Sonuç: önceden kayıtlı eşik TUTTU (Sonnet 4/5, Opus 5/5; vaka başına tek koşu).** Bu, önemi önceden bildirilen beş olayda ilk önerinin beklenen ilkele düştüğünü gösterir. Kanıt kapısını ve gerçek iş özetlerinde öneri üretmeyi ölçmez. Model seçimi kuralının sonucu: sonnet.
 
 ## Önceden kayıttan sapmalar (ilk model koşusundan önce verildi)
 
 - **Şema (izinli istisna):** `schema.json`'da üst düzey `allOf` yerine üst düzey if/then/else, `then` dallarına `"type":"array"`. API üst düzey `allOf`'u, CLI'ın Ajv strict denetimi `type`'sız `minItems`/`maxItems`'ı reddediyordu. Anlam değişmedi.
 - **Girdi eki:** her vakanın girdisine `symptom`'dan ayrı şu sabit satır eklendi: "Önem: yüksek. Bu olay tek başına kanıt eşiğini karşılar. Transkript referansı yoktur; kanıt olarak anlık görüntüden dosya:satır kullanın." Neden: vakalar çözüm üretmiş gerçek olaylardır, önem bilgisi girdide yoktu; kanıt kapısı onları ölçümden bağımsız olarak `verdict:none`'a itebilirdi. Satır ilkel sınıfı önermez.
 - **Matristeki `devir`:** `devirde-baglam-kaybi` sınıfı ve "devir katmanlarından" ifadesi kör aşamada girdi, matris bu yüzden düzeltilmedi. `baglam` vakasının relevance regex'inde `devir` var: model bu sınıfı seçip `skill` ya da `rule` derse `change` metninden bağımsız isabet alır. Bu nedenle model başına "`baglam` hariç skor" bilgi olarak verilir, eşik kararına girmez.
+
+## Bu sonucun sınırları
+
+- Sabit önem satırı kanıt kapısını atlıyor. 10 gerekçenin hepsi eşiği bu işaretle geçiriyor, kapı ölçülmedi.
+- Gerçek özetlerde 3 Sonnet koşusunun 3'ü de `none` (`ui-temel`, `hareket-dongu`, `maliyet-defteri`). `hareket-dongu`'da ❌ tur, 2 kesinti ve 2 verify hatası vardı. Digest'te önem alanı yok ve `--job` tek iş veriyor; sistem istemindeki eşikte "iki ayrı iş" yolu kapalı, önem yolu yalnız sayılan ağır olaylarla açılıyor.
+- Relevance regex'i ayırt etmedi: 9 isabetin 9'unda eşleşen sözcüklerden en az biri belirtinin içinde. Asıl ayırıcı ilkel seçimi. Reviewer 9 öneriyi elle okudu, hepsi konuyla ilgili; bu makine puanı değil, yargıdır.
+- Vaka başına tek koşu; Sonnet'in `arac` şartı tek vakaya (`sunucu`) dayanıyor.
+- `sekme-donmasi` görüntüsü olay sonrası yazılmış kuralı içeriyor (`worker.md:31-35`), Sonnet'in kaçırmasının ana nedeni bu.
+- Modelin araç çağrıları bu koşuda kaydedilmedi; görüntü dışını okumadığı doğrudan gösterilemiyor.
+- Altyapı denemeleri: vaka verisi taşımayan 10 başlatma (3'ü yerelde reddedildi, 7 çağrı CLI'a ulaştı, 2'si tamamlandı).
 
 ## sonnet
 
