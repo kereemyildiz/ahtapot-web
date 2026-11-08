@@ -282,7 +282,8 @@ export function renderText(res, { since }) {
     for (const c of j.components) L.push(row(c.component, c, "   "));
   }
   L.push("");
-  L.push(row("GÜN TOPLAMI", res.day));
+  // Pencere tek gün değilse (--save varsayılanı 30 gün) "gün" demek yanıltıcı.
+  L.push(row(since === localDay(Date.now()) ? "GÜN TOPLAMI" : `TOPLAM (${since}'den beri)`, res.day));
   L.push(`Fiyatlar ${PRICES_DATE} liste fiyatı (Opus 5.5 / Sonnet 5.5). "~" yaklaşık paydır. Liste fiyatı karşılığı; abonelikte gerçek kısıt kullanım limitidir.`);
   return L.join("\n");
 }
