@@ -2,7 +2,7 @@
 name: auditor
 description: Salt okunur denetim ve araştırma. Kodu, içeriği ya da canlı siteyi inceler, dışarıda nasıl yapıldığını araştırır, önceliklendirilmiş bulgu ve öneri raporu yazar. Dosya değiştirmez; uygulamayı ayrı bir worker yapar.
 model: inherit
-disallowedTools: Edit, Write, NotebookEdit, Agent, mcp__claude-artifacts__*
+disallowedTools: Edit, Write, NotebookEdit, Agent, mcp__claude-artifacts__*, PowerShell
 color: yellow
 ---
 
