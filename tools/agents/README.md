@@ -17,7 +17,8 @@ deterministik adımlarıdır: model *ne* yapılacağına karar verir, *nasıl* y
 | `wt-remove.mjs <ad> [--force]` | ana checkout | worktree'yi siler; dal yalnız `develop`'a girmişse silinir |
 | `conflicts.mjs [--files a,b] [--verbose]` | herhangi bir yerde | conflict radarı: açık dalların develop'la ve birbirleriyle çakışıp çakışmayacağını `git merge-tree` ile önceden hesaplar; `--files` ile henüz başlamamış bir işin dosyalarını açık işlerle karşılaştırır |
 | `preview.mjs [dal...] [--port n] [--off]` | herhangi bir yerde | kullanıcının tek önizlemesi: açık dalların hepsini develop'a dokunmadan `preview/birlesik` geçici dalında birleştirip 3000'de açar; çakışanı atlayıp raporlar |
-| `brief.mjs <ad> [--file f \| --show]` | herhangi bir yerde | görev tanımını ortak git klasörüne (`.git/agents/<ad>/brief.md`) yazar/okur; `status.mjs` "Görev:" satırını gösterir |
+| `brief.mjs <ad> [--file f \| --show] [--force]` | herhangi bir yerde | görev tanımını ortak git klasörüne (`.git/agents/<ad>/brief.md`) yazar/okur; `status.mjs` "Görev:" satırını gösterir. Kaydetmeden önce `brief-lint.mjs` ile denetler |
+| `brief-lint.mjs <dosya>` | herhangi bir yerde | görev tanımı denetimi: zorunlu bölümler, ölçülebilir kabul ölçütü, `verify.mjs` şartı; arayüz işinde reduced-motion/standart liste ve port. Neden: 2026-11-08 deneyinde kaliteyi görev tanımı belirledi (ayrıntı: `.claude/skills/spec/SKILL.md`) |
 | `review-package.mjs <ad>` | herhangi bir yerde | dalın commit'leri, değişen dosyaları ve diff'ini tek dosyaya yazar; reviewer okur, diff orkestratörün bağlamına girmez |
 | `guard.mjs` | PreToolUse hook'u | ana checkout'ta dosya düzenlemeyi ve dal/geçmiş değiştiren git işlemlerini engeller; ayrıntı aşağıda |
 | `stop-gate.mjs` | SubagentStop hook'u (`worker`) | commit etmemiş ya da dalın ucunu doğrulamamış worker'ı bir kez geri çevirir |

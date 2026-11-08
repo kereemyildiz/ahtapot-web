@@ -8,6 +8,7 @@
 // İlk "Görev: …" satırı status.mjs'de işin başlığı olarak görünür.
 import fs from "node:fs";
 import path from "node:path";
+import { lintBrief } from "./brief-lint.mjs";
 import { fail, parseArgs, taskDir } from "./lib.mjs";
 
 const { flags, pos } = parseArgs(process.argv.slice(2));
@@ -27,6 +28,12 @@ else {
   for await (const chunk of process.stdin) text += chunk;
 }
 if (!text.trim()) fail("Boş görev tanımı.");
-if (!/^Görev:/m.test(text)) process.stderr.write("• Uyarı: 'Görev: …' satırı yok; status.mjs başlık gösteremez.\n");
+// Denetim (brief-lint.mjs): eksik bölüm, ölçülemeyen kabul ölçütü, arayüz işinde unutulan
+// reduced-motion. Worker'a gitmeden yakalanır; --force tek seferlik atlar (gerekçesini yazın).
+const problems = lintBrief(text);
+if (problems.length && !flags.force) {
+  fail(`Görev tanımı kaydedilmedi, ${problems.length} eksik:\n${problems.map((p) => `  - ${p}`).join("\n")}\n(spec skill'i: .claude/skills/spec/SKILL.md; tek seferlik atlamak için --force)`);
+}
+if (problems.length) process.stderr.write(`• --force ile kaydedildi, ${problems.length} eksik var.\n`);
 fs.writeFileSync(file, text.endsWith("\n") ? text : `${text}\n`);
 process.stdout.write(`${file}\n`);

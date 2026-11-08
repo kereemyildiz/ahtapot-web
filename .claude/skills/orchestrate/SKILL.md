@@ -37,21 +37,15 @@ Zevk ve ton işlerinde (metin, hareket, görsel dil) önce `auditor` → kullan�
 3. Aynı anda en çok 2-3 worker (build kilidi ve kullanıcının gözden geçirme hızı darboğaz).
 
 ## 3. Görev tanımı: yaz ve diske kaydet
-```
-Görev: <tek cümle>
-Dal adı: feature/<ad> | fix/<ad>           (yalnız worker)
-Bağlam: <neden; kullanıcının söylediği, ilgili kararlar; CLAUDE.md'de ilgili bölümler>
-Kapsam: <yapılacaklar>
-Kapsam dışı: <yapılmayacaklar>
-Dokunulacak dosyalar: <liste; conflicts.mjs'ye verilen liste ile aynı>
-Kabul ölçütü: <neye bakınca bitti sayılır>
-Port: 30xx                                  (görsel iş varsa; açık işlerinkiyle çakışmasın)
-Kullanılacak skill'ler: <varsa adları>
-Kontrol listesi: worker.md'deki standart liste (reduced-motion, 1440/390, iki tema, iki dil) + işe özel durumlar
-```
+Tanımı **`spec` skill'inin yöntemiyle** yaz (`.claude/skills/spec/SKILL.md`): belirti ile kök nedeni
+ayır, kabul ölçütünü gözlenebilir yaz, olmaması gerekeni ve kenar durumlarını ekle. Şablon ve alan
+adları oradadır. Ayrı bir spec agent'ı kullanılmaz: kullanıcının niyetini ve kararlarını bilen
+orkestratördür; yeni bir agent bunları görmez.
 Worker kullanıcının konuşmasını görmez: kararı ve gerekçesini tanımın içine yaz.
 Başlatmadan önce kaydet: `node tools/agents/brief.mjs <ad> --file <geçici dosya>` (scratchpad'e
-yaz, sonra kaydet). Bağlam sıkışsa da oturum kapansa da tanım `status.mjs`'de ve diskte kalır.
+yaz, sonra kaydet). Kayıt sırasında `brief-lint.mjs` denetler: eksik bölüm, ölçülemeyen kabul
+ölçütü, arayüz işinde unutulan reduced-motion ya da port varsa kaydetmez. Bağlam sıkışsa da oturum
+kapansa da tanım `status.mjs`'de ve diskte kalır.
 
 ## 4. Başlatma ve bekleme
 - Subagent: Agent aracı, `subagent_type: "worker" | "auditor" | "reviewer"`, `name: <ad>`,
