@@ -19,11 +19,14 @@ const rows = all
       .split(/\s+/)
       .map(Number);
     const v = readVerify(w.path);
+    // merge.mjs ile aynı tanım: tam = build + duman testi geçmiş.
+    const full = Boolean(v?.full && v.steps.some((s) => s.id === "smoke" && s.ok));
     let verify = "yok";
     if (v) {
       if (v.sha !== w.head) verify = "eski (sonra commit var)";
       else if (!v.ok) verify = v.dirty ? "geçersiz (kirli ağaç)" : `başarısız (${v.steps.find((s) => !s.ok)?.id ?? "?"})`;
-      else verify = v.full ? "tam ✓" : "hızlı ✓ (build yok)";
+      else if (full) verify = "tam ✓";
+      else verify = v.steps.some((s) => s.id === "build") ? "build ✓, duman testi yok" : "hızlı ✓ (build yok)";
     }
     return {
       ...row,
@@ -33,7 +36,7 @@ const rows = all
       last: git(["log", "-1", "--format=%h %s (%cr)", w.branch], { cwd: root }),
       verify,
       title: readBriefTitle(w.branch, root),
-      mergeReady: ahead > 0 && behind === 0 && v?.ok && v.full && v.sha === w.head,
+      mergeReady: ahead > 0 && behind === 0 && v?.ok && full && v.sha === w.head,
     };
   });
 

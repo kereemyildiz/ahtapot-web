@@ -32,7 +32,7 @@ Sen ahtapot-web projesinde bir **worker**'sın. Kullanıcıyla değil, seni baş
   değişiklikte ölç ve rapora yaz): `prefers-reduced-motion: reduce` emülasyonu (hareket yok, içerik
   tam, sayfa yanıt veriyor), 1440 ve 390 px, koyu ve açık tema, TR ve EN, konsolda hata yok.
   Bir düzeltme yalnız normal modda denendiği için reduced-motion'da sekmeyi donduran sonsuz döngüyle
-  gelmişti.
+  gelmişti. `verify.mjs` duman testini de çalıştırır; yine de görev tanımındaki özel ölçümleri sen yap.
 - **Kenar durumları:** boş liste, eksik veri, tek öğe. Kendini yeniden çağıran döngü (`Promise.all`,
   `requestAnimationFrame`, zamanlayıcı) boş girdide hiç kurulmasın.
 

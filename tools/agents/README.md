@@ -10,7 +10,8 @@ deterministik adımlarıdır: model *ne* yapılacağına karar verir, *nasıl* y
 | Script | Nerede çalışır | Ne yapar |
 |---|---|---|
 | `wt-new.mjs <ad>` | herhangi bir yerde | `ahtapot-web.worktrees/<ad>` worktree'sini `develop`'tan açar, dal `feature/<ad>` (`fix-…` ile başlarsa `fix/<ad>`), `.worktreeinclude` dosyalarını kopyalar, `pnpm install` |
-| `verify.mjs [--quick]` | worktree içinde | lint → typecheck → test → build; sonucu commit SHA'sıyla kaydeder |
+| `verify.mjs [--quick] [--no-smoke]` | worktree içinde | lint → typecheck → test → build → smoke; sonucu commit SHA'sıyla kaydeder. `--quick` build'i ve smoke'u, `--no-smoke` yalnız smoke'u atlar (Chrome olmayan ortam); ikisi de merge için sayılmaz |
+| `smoke.mjs [--url <adres>] [--concurrency n]` | worktree içinde | tarayıcı duman testi (`pnpm smoke`): `/sitemap.xml`'deki her sayfayı sistem Chrome'unda iki bağlamda açıp baştan sona kaydırır; ayrıntı aşağıda |
 | `status.mjs [--json]` | herhangi bir yerde | açık worktree'ler: develop'a göre önde/geride, kirli mi, son commit, doğrulama, merge'e hazır mı |
 | `merge.mjs <ad> [--yes] [--push] [--keep]` | ana checkout | kapıları denetler, planı gösterir; `--yes` ile `--no-ff` birleştirir, worktree'yi ve dalı siler, geride kalan açık işleri (ve çakışacak olanları) listeler |
 | `wt-remove.mjs <ad> [--force]` | ana checkout | worktree'yi siler; dal yalnız `develop`'a girmişse silinir |
@@ -61,7 +62,8 @@ hook'larıdır (aşağıda). Böylece subagent izolasyonu (`isolation: worktree`
 
 1. Ana checkout `develop`'ta ve temiz.
 2. Worktree temiz.
-3. Dalın **ucu** için tam doğrulama kaydı var ve geçmiş. Doğrulamadan sonra yeni commit atılırsa kayıt "eski" sayılır.
+3. Dalın **ucu** için tam doğrulama kaydı var ve geçmiş; tam = build **ve** duman testi (`--no-smoke`
+   kaydı ya da smoke adımı olmayan eski kayıt sayılmaz). Doğrulamadan sonra yeni commit atılırsa kayıt "eski" sayılır.
 4. `develop` dalın atası (dal `develop`'un son hâlinin üstünde). Böylece birleşen ağaç doğrulanan
    ağacın ta kendisi olur: iki iş ayrı ayrı geçip birlikte bozulamaz. Değilse worktree'de
    `git rebase develop` → `verify.mjs` → tekrar.
@@ -88,6 +90,30 @@ recognized` ile düşüyordu. Çözüm: `corepack enable --install-directory "%A
 (yönetici gerektirmez, `packageManager` sürümüne sabit). `verify.mjs` yine de komutları
 `package.json`'dan okuyup `node_modules/.bin` ile doğrudan çalıştırır: PATH'e bağımlı değil ve
 her adımda pnpm'in açılış + denetim süresini harcamaz.
+
+**Neden tarayıcı duman testi (`smoke.mjs`)?** Bir hareket düzeltmesi reduced-motion modunda
+`Promise.all([])` sonsuz döngüsüyle sekmeyi donduruyordu; worker yalnız normal modda bakmıştı, hatayı
+ancak iki tam inceleme turu (~280 bin token) yakaladı. lint/typecheck/build bunu göremez. Duman testi
+her tam doğrulamada, build'den sonra aynı kilit içinde çalışır:
+- Sunucu: worktree'nin üretim build'i `next start` ile 3200+ boş portta (kendi çocuğu; sonunda süreç
+  ağacıyla kapatılır). `--url http://localhost:3061` ile var olan bir sunucuya (ör. dev) karşı da çalışır.
+- Sayfalar `/sitemap.xml`'den okunur (elle liste yok; yeni ürün sayfası kendiliğinden girer).
+- Tarayıcı `playwright-core` + sistem Chrome'u (`channel: "chrome"`, headless; tarayıcı indirmez).
+- Her sayfa iki bağlamda: **masaüstü** 1440×900 normal ve **mobil-rm** 390×844 dokunmatik +
+  `prefers-reduced-motion: reduce`. ~0,8 ekranlık adımlarla sona kadar kaydırılır.
+- Kontroller: HTTP 200, `pageerror` yok, konsolda `error` yok (izin listesi `CONSOLE_ALLOW`, şu an
+  boş; eklenen her desen gerekçesiyle), aynı kökten 4xx/5xx yok, her adımda sayfa yanıt veriyor
+  (evaluate ≤ 2 sn ve sayfa içi zamanlayıcı + rAF sayacı ilerliyor; donmada adım ve bölüm yazılır),
+  mobilde yatay taşma yok (taşıran öğe yazılır), reduced-motion'da her adımda ~1 sn sonra
+  `document.getAnimations()`'ta çalışan animasyon yok (toplamı ≤ 250 ms olan, tam o an başlamış
+  geçiş hariç) ve `[data-reveal]` + başlıklar görünür.
+- Süre (2026-11-08, 10 sayfa × 2 bağlam, eşzamanlı 3 sayfa): üretim build'inde ~50 sn, dev'de ~55 sn.
+- Kanıt: `visuals.tsx`'teki `if (!anims.length) return;` geçici olarak silinince
+  `/tr [mobil-rm] donma: adım 6, y≈3376, #kabiliyet` ile düştü; geçici bir `console.error`'u,
+  sonsuz bir WAAPI animasyonunu ve reduced-motion'da gizli kalan `[data-reveal]`'i de yakaladı.
+- Dev'e karşı ilk çalıştırmada derlenmemiş sayfa eşzamanlı istekte 500 dönebilir (Turbopack'in
+  ilk derlemesi); ikinci çalıştırma temizdir. Üretim build'inde bu yok.
+- Görev tanımındaki özel ölçümlerin yerine geçmez: tema, dil, etkileşim ve görsel kontrol yine elle.
 
 **Neden kısa çıktı?** Worker'ın bağlamına binlerce satır log girmesin: geçen adım tek satır,
 kalan adımın son 40 satırı.
