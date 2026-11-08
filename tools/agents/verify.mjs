@@ -1,12 +1,14 @@
-// Worktree'deki commit'i doğrular: lint → tip denetimi → testler → build.
+// Worktree'deki commit'i doğrular: lint → tip denetimi → testler → build → duman testi (smoke.mjs).
 // Sonucu commit SHA'sıyla birlikte worktree'nin git klasörüne yazar; merge.mjs yalnız
-// "bu SHA için tam doğrulama geçti" kaydı varsa birleştirir.
+// "bu SHA için tam doğrulama (duman testi dahil) geçti" kaydı varsa birleştirir.
 //
-//   node tools/agents/verify.mjs [--quick]
-//     --quick: build'i atlar (hızlı geri bildirim; merge için sayılmaz).
+//   node tools/agents/verify.mjs [--quick] [--no-smoke]
+//     --quick:    build'i ve duman testini atlar (hızlı geri bildirim; merge için sayılmaz).
+//     --no-smoke: yalnız duman testini atlar; Chrome olmayan ortam için (merge için sayılmaz).
 //
-// Build aynı anda tek worktree'de çalışır (makine kilidi): next build birkaç GB bellek kullanıyor,
-// paralel ajanlar aynı anda build alınca makine kilitleniyordu.
+// Build ve duman testi aynı anda tek worktree'de çalışır, ikisi aynı makine kilidi içinde: next build
+// birkaç GB bellek kullanıyor, paralel ajanlar aynı anda build alınca makine kilitleniyordu; duman
+// testi de bir next start sunucusu ve Chrome açar.
 // Çıktı kısa tutulur: geçen adım tek satır, kalan adımın yalnız son satırları basılır
 // (ajanın bağlamına binlerce satır log girmesin).
 import fs from "node:fs";
@@ -15,6 +17,7 @@ import { VERIFY_FILE, fail, git, gitDir, isDirty, mainRoot, parseArgs, run } fro
 
 const { flags } = parseArgs(process.argv.slice(2));
 const quick = Boolean(flags.quick);
+const smoke = !quick && !flags["no-smoke"];
 const cwd = git(["rev-parse", "--show-toplevel"]);
 const root = mainRoot(cwd);
 const log = (s) => process.stdout.write(`${s}\n`);
@@ -36,6 +39,7 @@ const steps = [
   { id: "typecheck", script: "typecheck" },
   { id: "test", script: "test:panel" },
   ...(quick ? [] : [{ id: "build", script: "build", lock: true }]),
+  ...(smoke ? [{ id: "smoke", script: "smoke", lock: true }] : []),
 ];
 for (const s of steps) if (!scripts[s.script]) fail(`package.json'da "${s.script}" script'i yok.`);
 process.env.PATH = `${path.join(cwd, "node_modules", ".bin")}${path.delimiter}${process.env.PATH}`;
@@ -86,11 +90,12 @@ process.on("SIGINT", () => process.exit(130));
 log(`Doğrulama: ${branch || "(ayrık HEAD)"} @ ${sha.slice(0, 7)}${dirty ? "  ⚠ commit edilmemiş değişiklik var" : ""}`);
 const results = [];
 let ok = true;
-for (const step of steps) {
-  if (step.lock) await acquireLock();
+for (const [i, step] of steps.entries()) {
+  // Ardışık kilitli adımlar (build → smoke) tek kilit içinde: araya başka bir worktree'nin build'i girmesin.
+  if (step.lock && !steps[i - 1]?.lock) await acquireLock();
   const t0 = Date.now();
   const res = await run(scripts[step.script], [], { cwd });
-  if (step.lock) releaseLock();
+  if (step.lock && (res.code !== 0 || !steps[i + 1]?.lock)) releaseLock();
   const secs = Math.round((Date.now() - t0) / 1000);
   results.push({ id: step.id, ok: res.code === 0, secs });
   if (res.code === 0) {
@@ -114,7 +119,7 @@ const record = {
   sha,
   branch,
   ok: ok && !dirty,
-  full: !quick,
+  full: smoke, // merge yalnız build + duman testi çalışmış kaydı "tam" sayar
   dirty,
   steps: results,
   at: new Date().toISOString(),
@@ -123,5 +128,7 @@ fs.writeFileSync(path.join(gitDir(cwd), VERIFY_FILE), JSON.stringify(record, nul
 
 if (dirty) log("✗ Commit edilmemiş değişiklik var: sonuç merge için GEÇERSİZ. Commit edip tekrar çalıştırın.");
 else if (!ok) log("✗ Doğrulama başarısız.");
-else log(quick ? "✓ Hızlı doğrulama geçti (build yok; merge için tam doğrulama gerekir)." : "✓ Tam doğrulama geçti; bu commit merge'e hazır.");
+else if (quick) log("✓ Hızlı doğrulama geçti (build yok; merge için tam doğrulama gerekir).");
+else if (!smoke) log("✓ Doğrulama geçti ama duman testi atlandı (--no-smoke); merge için sayılmaz.");
+else log("✓ Tam doğrulama geçti; bu commit merge'e hazır.");
 process.exit(record.ok ? 0 : 1);

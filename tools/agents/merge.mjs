@@ -8,7 +8,7 @@
 // Kapılar (hepsi geçmeden birleştirmez):
 //   1. Ana checkout develop'ta ve temiz.
 //   2. Worktree temiz (commit edilmemiş değişiklik yok).
-//   3. Dalın ucu için TAM doğrulama kaydı var ve geçmiş (verify.mjs).
+//   3. Dalın ucu için TAM doğrulama kaydı var ve geçmiş (verify.mjs: build + tarayıcı duman testi).
 //   4. Dal develop'un en son hâlinin üstünde (develop dalın atası). Böylece birleşen ağaç,
 //      doğrulanan ağacın ta kendisi olur; "ayrı ayrı geçti, birlikte bozuldu" olmaz.
 //      Dal geride ama çakışmıyorsa --yes ile bu script kendisi rebase + verify yapar (merge kuyruğu);
@@ -66,8 +66,13 @@ const tip = git(["rev-parse", branch], { cwd: root });
 const v = readVerify(wt.path);
 if (!v) problems.push("Doğrulama kaydı yok → worktree'de: node tools/agents/verify.mjs");
 else if (v.sha !== tip) problems.push(`Doğrulama eski (${v.sha.slice(0, 7)}), dalın ucu ${tip.slice(0, 7)} → tekrar doğrulayın.`);
-else if (!v.full) problems.push("Yalnız hızlı doğrulama var (build yok) → --quick olmadan çalıştırın.");
+else if (!v.steps.some((s) => s.id === "build")) problems.push("Yalnız hızlı doğrulama var (build yok) → --quick olmadan çalıştırın.");
 else if (!v.ok) problems.push("Doğrulama başarısız → hatayı düzeltin, tekrar doğrulayın.");
+// Tam doğrulama = build + tarayıcı duman testi. --no-smoke ile ya da duman testinden önceki
+// verify.mjs ile alınmış kayıt sayılmaz.
+else if (!v.full || !v.steps.some((s) => s.id === "smoke" && s.ok)) {
+  problems.push("Duman testi çalışmamış (--no-smoke ya da eski kayıt) → worktree'de: node tools/agents/verify.mjs");
+}
 
 const upToDate = git(["merge-base", "--is-ancestor", BASE_BRANCH, branch], { cwd: root, allowFail: true }) !== null;
 if (!upToDate && !(behind && cleanMerge)) {
