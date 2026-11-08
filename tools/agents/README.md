@@ -25,6 +25,10 @@ deterministik adımlarıdır: model *ne* yapılacağına karar verir, *nasıl* y
 | `stop-gate.mjs` | SubagentStop hook'u (`worker`) | commit etmemiş ya da dalın ucunu doğrulamamış worker'ı bir kez geri çevirir |
 | `notify.mjs` | Notification hook'u | Claude Code bildirimini Windows bildirimi olarak gösterir |
 | `servers.mjs [--stop <port\|worktree> \| --stop-all]` | herhangi bir yerde | bu repo'nun worktree'lerinden başlatılmış dev sunucularını listeler/kapatır (yalnız komut satırı bu repo'da olan ve port dinleyen süreçler; ana checkout'takini `--stop-all` kapatmaz). `wt-remove.mjs` silmeden önce o worktree'nin sunucusunu kendisi kapatır. Neden: auto mode ham `taskkill /PID`'i haklı olarak engelliyor (yanlış PID ilgisiz programı kapatır); bu script aynı işi dar kapsamda yapar ve `node tools/agents/*` izin kuralıyla önceden onaylıdır |
+| `retro-digest.mjs --job <anahtar>` | herhangi bir yerde | işin sürtünme özeti: reviewer kararları, tur, kesinti, sıkıştırma, verify/merge hataları, sınıflı araç hataları, maliyet; `.git/agents/<iş>/digest.json`. Transkript metni alıntılanmaz, yalnız uuid. Model yok |
+| `transcript-slice.mjs --job <anahtar> --uuid <id> [--around N]` | herhangi bir yerde | özetteki bir olayın çevresini sınırlı boyda basar |
+| `critic.mjs --job <anahtar> [--model sonnet\|opus] [--dry-run]` | herhangi bir yerde | sistem eleştirmeni: repo dışından `claude -p` (koşu başına en çok $0,50), salt öneri; sonuç `.git/agents/_critic/`, stdout tek satır. İstem `critic/system.md`, şema `critic/schema.json`, karar tablosu `docs/agents/ilkel-matrisi.md`, katalog `docs/agents/katalog.md` |
+| `critic/backtest.mjs --model sonnet\|opus\|both [--dry-run]` | herhangi bir yerde | eleştirmenin geriye dönük testi; vakalar ve eşik `critic/cases.json`'da önceden kayıtlı, sonuç `docs/agents/backtest-sonuc.md` |
 
 ## Roller
 
