@@ -156,6 +156,11 @@ dosya yazma) karşı değil.
 olmalı, çünkü komut `${CLAUDE_PROJECT_DIR}` altındaki dosyayı çalıştırır. Sonra
 `hooks.example.json`'daki üç bloğu `.claude/settings.json`'ın `hooks` nesnesine, mevcut
 `WorktreeCreate`/`WorktreeRemove`'un yanına ekleyin. Yeni oturumda geçerli olur.
+Dosya repoda izlendiği için değişikliği **bir worktree'de** yapın ve dal üzerinden birleştirin:
+ana checkout'ta commit edilmemiş kalırsa `merge.mjs` durur, Claude da guard yüzünden orada commit
+edemez. Kurulumdan sonra ilk worker'ın worktree'de commit atabildiğini kontrol edin; hook girdisindeki
+`cwd`'nin subagent'ta worktree olduğu dolaylı kanıtla biliniyor, canlı ölçülmedi. Sorun çıkarsa acil
+çıkışı kullanın.
 
 **Acil çıkış:** Claude Code'u `AHTAPOT_GUARD=off` ortam değişkeniyle başlatın; guard ve stop-gate
 hiçbir şeyi engellemez. (Model bunu kendisi açamaz: hook'lar Claude Code'un ortamını görür.)

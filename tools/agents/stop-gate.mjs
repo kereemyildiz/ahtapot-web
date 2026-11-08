@@ -20,7 +20,10 @@ function hasFullVerify(record, tip) {
 /** Worker'ın worktree'si. Girdideki cwd ana checkout'u gösteriyorsa Claude Code'un açtığı
  *  `agent-<agent_id>` worktree'sine bakılır; o da yoksa worker worktree'de değildir. */
 function workerTree(input) {
-  const top = git(["rev-parse", "--show-toplevel"], { cwd: input.cwd });
+  // Git Bash biçimi (/c/work/...) Windows'ta çalışma dizini olarak geçersiz; git hata verir ve kapı
+  // sessizce açılırdı. guard.mjs'deki canon ile aynı dönüşüm.
+  const cwd = process.platform === "win32" ? input.cwd.replace(/^\/([a-zA-Z])(?:\/|$)/, "$1:/") : input.cwd;
+  const top = git(["rev-parse", "--show-toplevel"], { cwd });
   const root = mainRoot(top);
   if (!same(top, root)) return top;
   if (!input.agent_id) return null;

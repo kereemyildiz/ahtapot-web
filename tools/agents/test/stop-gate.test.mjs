@@ -77,6 +77,13 @@ describe("stop-gate", () => {
     assert.equal(res.status, 2);
     assert.match(res.stderr, /tam doğrulama kaydı yok/);
   });
+  test("Git Bash biçimli cwd (/c/...) de engellenir", { skip: process.platform !== "win32" }, () => {
+    commit(wt, "a.txt");
+    const bash = wt.replace(/\\/g, "/").replace(/^([a-zA-Z]):/, (_, d) => `/${d.toLowerCase()}`);
+    const res = stop(bash);
+    assert.equal(res.status, 2);
+    assert.match(res.stderr, /tam doğrulama kaydı yok/);
+  });
   test("stop_hook_active true → hep geçer", () => {
     commit(wt, "a.txt");
     fs.writeFileSync(path.join(wt, "kirli.txt"), "x\n");
