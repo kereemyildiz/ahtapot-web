@@ -16,6 +16,7 @@ deterministik adımlarıdır: model *ne* yapılacağına karar verir, *nasıl* y
 | `merge.mjs <ad> [--yes] [--push] [--keep]` | ana checkout | kapıları denetler, planı gösterir; `--yes` ile `--no-ff` birleştirir, worktree'yi ve dalı siler, geride kalan açık işleri (ve çakışacak olanları) listeler |
 | `wt-remove.mjs <ad> [--force]` | ana checkout | worktree'yi siler; dal yalnız `develop`'a girmişse silinir |
 | `conflicts.mjs [--files a,b] [--verbose]` | herhangi bir yerde | conflict radarı: açık dalların develop'la ve birbirleriyle çakışıp çakışmayacağını `git merge-tree` ile önceden hesaplar; `--files` ile henüz başlamamış bir işin dosyalarını açık işlerle karşılaştırır |
+| `preview.mjs [dal...] [--port n] [--off]` | herhangi bir yerde | kullanıcının tek önizlemesi: açık dalların hepsini develop'a dokunmadan `preview/birlesik` geçici dalında birleştirip 3000'de açar; çakışanı atlayıp raporlar |
 | `brief.mjs <ad> [--file f \| --show]` | herhangi bir yerde | görev tanımını ortak git klasörüne (`.git/agents/<ad>/brief.md`) yazar/okur; `status.mjs` "Görev:" satırını gösterir |
 | `review-package.mjs <ad>` | herhangi bir yerde | dalın commit'leri, değişen dosyaları ve diff'ini tek dosyaya yazar; reviewer okur, diff orkestratörün bağlamına girmez |
 | `guard.mjs` | PreToolUse hook'u | ana checkout'ta dosya düzenlemeyi ve dal/geçmiş değiştiren git işlemlerini engeller; ayrıntı aşağıda |

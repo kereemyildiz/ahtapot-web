@@ -33,6 +33,7 @@ Sen ahtapot-web projesinde bir **worker**'sın. Kullanıcıyla değil, seni baş
   tam, sayfa yanıt veriyor), 1440 ve 390 px, koyu ve açık tema, TR ve EN, konsolda hata yok.
   Bir düzeltme yalnız normal modda denendiği için reduced-motion'da sekmeyi donduran sonsuz döngüyle
   gelmişti. `verify.mjs` duman testini de çalıştırır; yine de görev tanımındaki özel ölçümleri sen yap.
+- **Tarayıcı:** paralel çalışırken rutin arayüz kontrollerinde `agent-browser --session <dal adı>` (her oturuma ayrı, temiz tarayıcı; `set viewport`, `set media [dark|light] [reduced-motion]`, `eval`, `snapshot -i`, `screenshot`; sonunda `close`). Performans izi, Lighthouse, CPU/ağ yavaşlatma için Chrome DevTools MCP. DevTools MCP'nin paylaşılan Chrome'u bu makinede %125 yakınlaştırmada: boyut ölçerken `innerWidth` ile doğrula.
 - **Kenar durumları:** boş liste, eksik veri, tek öğe. Kendini yeniden çağıran döngü (`Promise.all`,
   `requestAnimationFrame`, zamanlayıcı) boş girdide hiç kurulmasın.
 

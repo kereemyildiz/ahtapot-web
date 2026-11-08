@@ -10,12 +10,12 @@
 //
 // "Aynı dosya" uyarıdır (ayrı satırlarsa git kendisi birleştirir); "çakışma" kesindir.
 import { execFileSync } from "node:child_process";
-import { BASE_BRANCH, git, listWorktrees, mainRoot, parseArgs } from "./lib.mjs";
+import { BASE_BRANCH, PREVIEW_BRANCH, git, listWorktrees, mainRoot, parseArgs } from "./lib.mjs";
 
 const { flags } = parseArgs(process.argv.slice(2));
 const root = mainRoot();
 const branches = listWorktrees(root)
-  .filter((w) => !w.main && w.branch)
+  .filter((w) => !w.main && w.branch && w.branch !== PREVIEW_BRANCH)
   .map((w) => w.branch);
 
 const changed = (branch) =>

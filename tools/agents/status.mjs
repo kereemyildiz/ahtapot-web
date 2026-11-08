@@ -3,7 +3,7 @@
 // Orkestratörün "kim ne durumda" bilgisi buradan gelir, hafızadan değil.
 //
 //   node tools/agents/status.mjs [--json]
-import { BASE_BRANCH, git, isDirty, listWorktrees, mainRoot, parseArgs, readBriefTitle, readVerify } from "./lib.mjs";
+import { BASE_BRANCH, PREVIEW_BRANCH, git, isDirty, listWorktrees, mainRoot, parseArgs, readBriefTitle, readVerify } from "./lib.mjs";
 
 const { flags } = parseArgs(process.argv.slice(2));
 const root = mainRoot();
@@ -11,7 +11,7 @@ const all = listWorktrees(root);
 const main = all.find((w) => w.main);
 
 const rows = all
-  .filter((w) => !w.main)
+  .filter((w) => !w.main && w.branch !== PREVIEW_BRANCH)
   .map((w) => {
     const row = { branch: w.branch, path: w.path };
     if (!w.branch) return { ...row, note: "ayrık HEAD" };

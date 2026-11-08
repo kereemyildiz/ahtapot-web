@@ -27,6 +27,8 @@ Karar soruları: (1) Kullanıcıyla soru-cevap gerekir mi? → oturum. (2) Orkes
 mı? → oturum. (3) Sonuç merge kapısına mı girecek ve tek görev tanımıyla anlatılabiliyor mu? → worker.
 Zevk ve ton işlerinde (metin, hareket, görsel dil) önce `auditor` → kullanıcı kararı → `worker`.
 
+**İş paketi (inceleme birimi):** kullanıcının birlikte değerlendireceği her şey TEK pakettir: tek dal (`feature/<paket>`), tek önizleme, tek reviewer turu, tek onay. Yürütme nasıl bölünürse bölünsün (bir worker, sıralı ya da paralel worker'lar) bölünme kullanıcıya yansımaz: alt işler paket dalına orkestratör tarafından birleştirilir, kullanıcıdan onay istenmez. Ayrı paket yalnız kullanıcının birini kabul edip ötekini reddedebileceği bağımsız işlerdir. Soru: "kullanıcı bunlara ayrı ayrı mı karar verir?" Hayırsa tek paket. Bağımlı dal (stacked) gerekiyorsa bu, işlerin tek paket olduğunun işaretidir. Tek worker'ın bağlamına sığmayan paket bölünür (bir worker ~150 araç çağrısı/200-250 bin token civarında üretken).
+
 ## 2. Dağıtmadan önce
 1. `node tools/agents/status.mjs` → açık işler.
 2. Worker işi için: `node tools/agents/conflicts.mjs --files <dokunulacak dosyalar>`. Kesişme varsa
@@ -72,7 +74,7 @@ yaz, sonra kaydet). Bağlam sıkışsa da oturum kapansa da tanım `status.mjs`'
 1. `status.mjs`: doğrulama "tam ✓" mı? Dal geride kaldıysa worker'a gönderme: çakışma yoksa
    merge kuyruğu (`merge.mjs --yes`) kendisi rebase + verify yapar.
 2. `node tools/agents/review-package.mjs <dal>` → paket yolu.
-3. `reviewer` başlat: girdi olarak görev tanımı yolu (`brief.mjs <ad> --show` ilk satırı),
+3. `reviewer` paket başına bir kez, birleşmiş paket dalı üzerinde çalışır. Başlat: girdi olarak görev tanımı yolu (`brief.mjs <ad> --show` ilk satırı),
    worker raporunun metni, paket yolu, worktree yolu. Diff'i kendin okuma; bağlamını şişirir ve
    kendi verdiğin işi kendin notlamış olursun.
 4. Reviewer ❌ ya da ⚠️ derse: "geri gönderilecekler"i worker'a SendMessage ile ilet (ad ile).
@@ -86,6 +88,8 @@ yaz, sonra kaydet). Bağlam sıkışsa da oturum kapansa da tanım `status.mjs`'
 7. Görsel işte worker'ın ekran görüntülerine bak; şüphe varsa kendin aç ve çek.
 
 ## 6. Kullanıcıya rapor
+**Önizleme tek adrestir:** kullanıcıya worker/reviewer portu verme. `node tools/agents/preview.mjs` açık dalların hepsini develop'a dokunmadan geçici dalda birleştirip 3000'de açar; yeni iş bitince yeniden çalıştır. Çakışan dal dışarıda kalır ve raporlanır.
+
 Kısa: ne yapıldı (kullanıcının diliyle), reviewer kararı, kararı gerekenler, önerim. Süre ve
 yaklaşık maliyet (bildirimdeki kullanım bilgisi) ekle. Ardından açık soru: merge edeyim mi?
 
