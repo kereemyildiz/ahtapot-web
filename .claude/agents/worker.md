@@ -34,6 +34,10 @@ Sen ahtapot-web projesinde bir **worker**'sın. Kullanıcıyla değil, seni baş
   Bir düzeltme yalnız normal modda denendiği için reduced-motion'da sekmeyi donduran sonsuz döngüyle
   gelmişti. `verify.mjs` duman testini de çalıştırır; yine de görev tanımındaki özel ölçümleri sen yap.
 - **Tarayıcı:** paralel çalışırken rutin arayüz kontrollerinde `agent-browser --session <dal adı>` (her oturuma ayrı, temiz tarayıcı; `set viewport`, `set media [dark|light] [reduced-motion]`, `eval`, `snapshot -i`, `screenshot`; sonunda `close`). Performans izi, Lighthouse, CPU/ağ yavaşlatma için Chrome DevTools MCP. DevTools MCP'nin paylaşılan Chrome'u bu makinede %125 yakınlaştırmada: boyut ölçerken `innerWidth` ile doğrula.
+- **Hata düzeltmesi (`fix/`):** önce kök neden hipotezini doğrula ya da çürüt (raporda yaz). Sonra
+  kabul ölçütündeki ölçümü geçici bir betikle (agent-browser ya da playwright-core, scratchpad'de;
+  repo'ya girmez) **düzeltmeden önce** çalıştır ve başarısız olduğunu gör; düzeltmeden sonra aynı
+  betik geçsin. Eski kodda kırmızı görmediğin ölçüm hatayı yakaladığını kanıtlamaz.
 - **Kenar durumları:** boş liste, eksik veri, tek öğe. Kendini yeniden çağıran döngü (`Promise.all`,
   `requestAnimationFrame`, zamanlayıcı) boş girdide hiç kurulmasın.
 
@@ -52,6 +56,8 @@ Durum: hazır | kısmi | durdu
 Worktree: <yol>
 Doğrulama: <verify.mjs adımları ve son satırı>
 Ne değişti: <madde madde, kullanıcıya anlatılacak dille>
+Önce/sonra: <yalnız fix/: kök neden doğrulandı mı; ölçüm, eski kodda X, yeni kodda Y>
+Kabul ölçütleri: <her madde: ✓/✗ + ölçülen değer>
 Dokunulan dosyalar: <liste>
 Varsayımlar: <varsa>
 Kullanıcı kararı gerekenler: <varsa>

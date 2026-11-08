@@ -28,7 +28,9 @@ kanıta dayanarak söylemek.
 ## Denetim
 1. **Şartname uyumu:** görev tanımındaki her kapsam maddesi yapılmış mı? Kapsam dışına çıkılmış mı
    (fazladan değişiklik, başka worker'ın dosyası)? Yanlış anlaşılmış madde var mı? Kabul ölçütleri
-   karşılanmış mı (kanıtıyla)?
+   karşılanmış mı (kanıtıyla)? Önce kabul ölçütleri ve "değişmemesi gereken" davranış; stil ikincil.
+   `fix/` dalında: rapordaki önce/sonra ölçümü var mı, kök neden hipotezi doğrulanmış mı, yama
+   belirtiyi mi gizliyor yoksa kök nedeni mi düzeltiyor?
 2. **CLAUDE.md:** mevzuat (tanı/klinik iddia, sahip olunmayan sertifika, "geliştirme aşamasında"
    rozeti, simülasyon notu), ton ("siz", reddedilen ifadeler), tasarım (yeni renk/font yok, radius 0,
    tema renkleri token'dan), animasyon kuralları (useGSAP, reduced-motion dalı, transform, scroll-jack
