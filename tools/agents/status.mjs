@@ -3,12 +3,25 @@
 // Orkestratörün "kim ne durumda" bilgisi buradan gelir, hafızadan değil.
 //
 //   node tools/agents/status.mjs [--json]
-import { BASE_BRANCH, PREVIEW_BRANCH, git, isDirty, listWorktrees, mainRoot, parseArgs, readBriefTitle, readVerify } from "./lib.mjs";
+import fs from "node:fs";
+import path from "node:path";
+import { statusLine } from "./cost.mjs";
+import { BASE_BRANCH, PREVIEW_BRANCH, git, isDirty, listWorktrees, mainRoot, parseArgs, readBriefTitle, readVerify, taskDir } from "./lib.mjs";
 
 const { flags } = parseArgs(process.argv.slice(2));
 const root = mainRoot();
 const all = listWorktrees(root);
 const main = all.find((w) => w.main);
+
+// `cost.mjs --save` bir işin maliyetini cost.json'a yazar; yoksa satır çıkmaz.
+function readCost(branch) {
+  try {
+    const cost = JSON.parse(fs.readFileSync(path.join(taskDir(branch, { root, create: false }), "cost.json"), "utf8"));
+    return statusLine(cost);
+  } catch {
+    return null;
+  }
+}
 
 const rows = all
   .filter((w) => !w.main && w.branch !== PREVIEW_BRANCH)
@@ -35,6 +48,7 @@ const rows = all
       dirty: isDirty(w.path),
       last: git(["log", "-1", "--format=%h %s (%cr)", w.branch], { cwd: root }),
       verify,
+      cost: readCost(w.branch),
       title: readBriefTitle(w.branch, root),
       mergeReady: ahead > 0 && behind === 0 && v?.ok && full && v.sha === w.head,
     };
@@ -64,5 +78,6 @@ for (const r of rows) {
   );
   out.push(`    son: ${r.last}`);
   out.push(`    doğrulama: ${r.verify}`);
+  if (r.cost) out.push(`    ${r.cost}`);
 }
 process.stdout.write(out.join("\n") + "\n");

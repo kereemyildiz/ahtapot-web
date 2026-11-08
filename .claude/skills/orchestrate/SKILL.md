@@ -27,7 +27,7 @@ Karar soruları: (1) Kullanıcıyla soru-cevap gerekir mi? → oturum. (2) Orkes
 mı? → oturum. (3) Sonuç merge kapısına mı girecek ve tek görev tanımıyla anlatılabiliyor mu? → worker.
 Zevk ve ton işlerinde (metin, hareket, görsel dil) önce `auditor` → kullanıcı kararı → `worker`.
 
-**İş paketi (inceleme birimi):** kullanıcının birlikte değerlendireceği her şey TEK pakettir: tek dal (`feature/<paket>`), tek önizleme, tek reviewer turu, tek onay. Yürütme nasıl bölünürse bölünsün (bir worker, sıralı ya da paralel worker'lar) bölünme kullanıcıya yansımaz: alt işler paket dalına orkestratör tarafından birleştirilir, kullanıcıdan onay istenmez. Ayrı paket yalnız kullanıcının birini kabul edip ötekini reddedebileceği bağımsız işlerdir. Soru: "kullanıcı bunlara ayrı ayrı mı karar verir?" Hayırsa tek paket. Bağımlı dal (stacked) gerekiyorsa bu, işlerin tek paket olduğunun işaretidir. Tek worker'ın bağlamına sığmayan paket bölünür (bir worker ~150 araç çağrısı/200-250 bin token civarında üretken).
+**İş paketi (inceleme birimi):** kullanıcının birlikte değerlendireceği her şey TEK pakettir: tek dal (`feature/<paket>`), tek önizleme, tek reviewer turu, tek onay. Yürütme nasıl bölünürse bölünsün (bir worker, sıralı ya da paralel worker'lar) bölünme kullanıcıya yansımaz: alt işler paket dalına orkestratör tarafından birleştirilir, kullanıcıdan onay istenmez. Ayrı paket yalnız kullanıcının birini kabul edip ötekini reddedebileceği bağımsız işlerdir. Soru: "kullanıcı bunlara ayrı ayrı mı karar verir?" Hayırsa tek paket. Bağımlı dal (stacked) gerekiyorsa bu, işlerin tek paket olduğunun işaretidir. Tek worker'ın bağlamına sığmayan paket bölünür (bir worker ~150 araç çağrısı ve ~200 bin token bağlam boyu civarında üretken).
 
 **Yapmadan önce araştır:** yeni bir skill, araç, agent rolü ya da süreç yazmadan önce mevcutları değerlendir: kurulu eklentiler (ör. superpowers skill'leri diskte), yaygın açık kaynak yaklaşımlar, resmi Claude Code dokümanı. Önemsiz değilse bir `auditor`a karşılaştırma yaptır (bizim kısıtlarımız: kullanıcı onay modeli, Windows, token yükü), sonra benimse, uyarla ya da gerekçeyle yaz. Projeye özgü deterministik kontroller (ör. `brief-lint.mjs`) özel olabilir, ama gerekçesi yazılır. Değerlendirmeden yazdıysan kullanıcıya açıkça söyle. (2026-11-08: `spec` skill'i değerlendirmeden yazıldı; kullanıcı haklı olarak sorguladı.)
 
@@ -52,11 +52,12 @@ kapansa da tanım `status.mjs`'de ve diskte kalır.
 
 ## 4. Başlatma ve bekleme
 - Subagent: Agent aracı, `subagent_type: "worker" | "auditor" | "reviewer"`, `name: <ad>`,
-  `prompt`: görev tanımı. **Worker çağrısında `isolation: "worktree"` parametresini açıkça ver**:
+  `prompt`: görev tanımı; **ilk satırı `İş: <anahtar>`** (maliyet defteri işi buradan tanır). `name`: worker'da `<anahtar>`, reviewer'da `inceleme-<anahtar>`. **Worker çağrısında `isolation: "worktree"` parametresini açıkça ver**:
   agent teams bir gün açılırsa adla çağrılan subagent teammate olarak başlar ve frontmatter'daki
   izolasyonu almaz, ana checkout'ta çalışırdı. Model §1'e göre: `model: "sonnet"` ya da `"opus"`.
 - Arka plan oturumu: `node tools/agents/wt-new.mjs <ad>`, sonra o klasörde
   `claude --bg --name <ad> --agent worker "<görev tanımı>"`. İzleme: `claude agents --json`.
+- İş bitince (reviewer turu dahil) `node tools/agents/cost.mjs --job <anahtar> --save`: işin token maliyeti `.git/agents/<anahtar>/cost.json`'a yazılır (kayıtlar 30 günde silinir), `status.mjs` gösterir. Fiyatlar liste fiyatıdır; abonelikte gerçek kısıt kullanım limitidir. `--startup` her subagent'ın başlangıç yükünü ölçer.
 - Beklerken yoklama yapma; bitiş bildirimi gelir. Kullanıcı sorarsa "sürüyor" de.
 - **Kesinti:** kullanıcı orkestratörün turunu kesince (Esc/Ctrl+C) arka plandaki subagent'lar da
   durur ve SendMessage ile uyandırılamaz. Commit'ler dalda kalır, açtıkları dev sunucuları sahipsiz
@@ -79,7 +80,7 @@ kapansa da tanım `status.mjs`'de ve diskte kalır.
 5. **Orantılı inceleme:** reviewer'ın birebir tarif ettiği küçük düzeltme (birkaç satır, diff'ten
    okunarak doğrulanabilir, worker kabul ölçütünü ölçmüş) için tam inceleme tekrarlanmaz; diff'i
    kendin oku. Davranış değiştiren, yeni dosyaya yayılan ya da reviewer'ın tarif etmediği düzeltme
-   yine tam incelenir. Tam tur ~90-190 bin token, ~10-17 dk.
+   yine tam incelenir. Tam tur ~10-17 dk; bağlam boyu ~100-200 bin token (tüketim değil; gerçek maliyet için `cost.mjs`).
 6. **Son ayar karşılıklıdır:** zevk işinde (metin, ton) reviewer bulgusu ve kullanıcı cevapları
    geldikten sonra kalan küçük ayarı yeni worker'a değil, orkestratör kendisi worktree'de yapar.
 7. Görsel işte worker'ın ekran görüntülerine bak; şüphe varsa kendin aç ve çek.

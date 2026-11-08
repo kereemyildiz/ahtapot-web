@@ -12,6 +12,7 @@ deterministik adımlarıdır: model *ne* yapılacağına karar verir, *nasıl* y
 | `wt-new.mjs <ad>` | herhangi bir yerde | `ahtapot-web.worktrees/<ad>` worktree'sini `develop`'tan açar, dal `feature/<ad>` (`fix-…` ile başlarsa `fix/<ad>`), `.worktreeinclude` dosyalarını kopyalar, `pnpm install` |
 | `verify.mjs [--quick] [--no-smoke]` | worktree içinde | lint → typecheck → test → build → smoke; sonucu commit SHA'sıyla kaydeder. `--quick` build'i ve smoke'u, `--no-smoke` yalnız smoke'u atlar (Chrome olmayan ortam); ikisi de merge için sayılmaz |
 | `smoke.mjs [--url <adres>] [--concurrency n]` | worktree içinde | tarayıcı duman testi (`pnpm smoke`): `/sitemap.xml`'deki her sayfayı sistem Chrome'unda iki bağlamda açıp baştan sona kaydırır; ayrıntı aşağıda |
+| `cost.mjs [--since YYYY-MM-DD] [--job <anahtar>] [--json] [--save] [--startup]` | herhangi bir yerde | iş başına token maliyeti (Claude Code kayıtlarından; subagent'lar iş ve rol bazında, `~` yaklaşık orkestratör payı; liste fiyatı). `--save` işin `cost.json`'unu yazar, `status.mjs` satır olarak gösterir |
 | `status.mjs [--json]` | herhangi bir yerde | açık worktree'ler: develop'a göre önde/geride, kirli mi, son commit, doğrulama, merge'e hazır mı |
 | `merge.mjs <ad> [--yes] [--push] [--keep]` | ana checkout | kapıları denetler, planı gösterir; `--yes` ile `--no-ff` birleştirir, worktree'yi ve dalı siler, geride kalan açık işleri (ve çakışacak olanları) listeler |
 | `wt-remove.mjs <ad> [--force]` | ana checkout | worktree'yi siler; dal yalnız `develop`'a girmişse silinir |
@@ -98,7 +99,7 @@ her adımda pnpm'in açılış + denetim süresini harcamaz.
 
 **Neden tarayıcı duman testi (`smoke.mjs`)?** Bir hareket düzeltmesi reduced-motion modunda
 `Promise.all([])` sonsuz döngüsüyle sekmeyi donduruyordu; worker yalnız normal modda bakmıştı, hatayı
-ancak iki tam inceleme turu (~280 bin token) yakaladı. lint/typecheck/build bunu göremez. Duman testi
+ancak iki tam inceleme turu (tüketim ~12 M token, ≈$4,9 liste fiyatı; bildirimlerdeki token sayısı bağlam boyudur, tüketim değil) yakaladı. lint/typecheck/build bunu göremez. Duman testi
 her tam doğrulamada, build'den sonra aynı kilit içinde çalışır:
 - Sunucu: worktree'nin üretim build'i `next start` ile 3200+ boş portta (kendi çocuğu; sonunda süreç
   ağacıyla kapatılır). `--url http://localhost:3061` ile var olan bir sunucuya (ör. dev) karşı da çalışır.

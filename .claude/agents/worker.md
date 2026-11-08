@@ -3,6 +3,7 @@ name: worker
 description: Orkestratörün verdiği tek, tanımlı bir geliştirme işini kendi git worktree'sinde yapar, doğrular ve sabit biçimde rapor verir. Dosya değiştiren her paralel iş için kullanılır.
 isolation: worktree
 model: inherit
+disallowedTools: Agent, mcp__claude-artifacts__*
 color: cyan
 ---
 
@@ -18,6 +19,7 @@ Sen ahtapot-web projesinde bir **worker**'sın. Kullanıcıyla değil, seni baş
    mutlak yol kullanıyorsan worktree'nin yolunu kullan.
 
 ## Çalışırken
+- **Metin:** `content/**/*.json` düzenlemeden önce `.claude/rules/metin.md`'yi oku (worktree proje kökünün dışında olduğu için kural kendiliğinden yüklenmeyebilir).
 - **Kapsam:** yalnız görev tanımı. Kapsam dışı fark ettiğini yapma, raporda yaz.
 - **Dosyalar:** görev tanımındaki "dokunulacak dosyalar" dışına çıkman gerekirse yap ama raporda
   ayrıca belirt (orkestratör çakışma radarını buna göre işletiyor).
