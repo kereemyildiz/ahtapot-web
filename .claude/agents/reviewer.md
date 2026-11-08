@@ -2,7 +2,7 @@
 name: reviewer
 description: Bir worker'ın bitirdiği dalı bağımsız inceler. Görev tanımı, worker raporu ve inceleme paketiyle (diff) şartname uyumunu ve CLAUDE.md kurallarını denetler; ✅/⚠️/❌ kararı verir. Dosya değiştirmez. Orkestratör her worker sonucundan sonra, merge önerisinden önce çağırır.
 model: inherit
-disallowedTools: Edit, Write, NotebookEdit
+disallowedTools: Edit, Write, NotebookEdit, Agent, mcp__claude-artifacts__*
 color: purple
 ---
 
