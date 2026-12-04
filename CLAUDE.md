@@ -3,7 +3,7 @@
 ## Proje
 
 Ahtapot Tıbbi Teknolojiler A.Ş. için tek sayfalık (scroll-driven) kurumsal tanıtım sitesi.
-Şirket bir **tıbbi cihaz üreticisi**: mekanik tasarım, elektronik, gömülü yazılım ve uygulama yazılımı — hepsi ekip içinde. **Odağı tıbbi cihazları yerlileştirmek**: yurt dışından tedarik edilen cihazların Türkiye'de tasarlanıp üretilmesi. Su banyosu ve SVS görüntüleyici bugünkü ürünler; site şirketi bu ikisine indirgememeli. **İstanbul** merkezli (Pendik), yeni kurulmuş. Kurucu **Dr. Mustafa Can Yılmaz**, bir hekim — aynı zamanda yazılım, elektronik ve mekanikten de anlıyor, işin teknik tarafına bizzat giriyor. Ekip, kurucunun uzun süredir tanıdığı mühendislerden oluşuyor. Ekip büyüklüğü sayıyla yazılmaz ("4 kişilik ekip" ifadesi yanlıştı). Telefon: +90 535 770 66 49 (`company.phone`).
+Şirket bir **tıbbi cihaz üreticisi**: mekanik tasarım, elektronik, gömülü yazılım ve uygulama yazılımı — hepsi ekip içinde. **Odağı tıbbi cihazları yerlileştirmek**: yurt dışından tedarik edilen cihazların Türkiye'de tasarlanıp üretilmesi. Su banyosu ve SVS görüntüleyici bugünkü ürünler; site şirketi bu ikisine indirgememeli. **İstanbul** merkezli (Pendik), yeni kurulmuş. Kurucu **Dr. Mustafa Can Yılmaz**, bir hekim — aynı zamanda yazılım, elektronik ve mekanikten de anlıyor, işin teknik tarafına bizzat giriyor. Ekip, kurucunun uzun süredir tanıdığı mühendislerden oluşuyor. Ekip büyüklüğü sayıyla yazılmaz ("4 kişilik ekip" ifadesi yanlıştı). Telefon numarası sitede gösterilmez (kullanıcı kararı 2026-12-04: gereksiz aramalar); `company.phone` boş, boşken hiçbir yerde render edilmez.
 
 **Hedef kitle (öncelik sırasıyla)**
 1. Yatırımcı — "bu ekip gerçekten ürün çıkarabiliyor" demeli
@@ -42,7 +42,7 @@ HAKKIMIZDA      "Hakkımızda" başlığı, yerlileştirme odağı (okudukça ya
                 üç ilke (Pillars: kaydırdıkça uzar, düğümleri yakar), kurucu (stetoskobun hortumu devre
                 izine dönüşüp çipe bağlanır; bölüme her girişte yeniden çizilir)
 REFERANSLAR     yalnızca gerçek referans varsa; yoksa bölüm hiç render edilmez
-İLETİŞİM        talep formu; konuya göre değişen buton metni; logo kendini çizer ve kolları adres/telefon/
+İLETİŞİM        talep formu; konuya göre değişen buton metni; logo kendini çizer ve kolları adres ve
                 e-posta satırlarına uzanır (ContactReach; kollar satırların gerçek konumundan hesaplanır)
 ```
 
