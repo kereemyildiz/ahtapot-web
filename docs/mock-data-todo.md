@@ -6,7 +6,7 @@ Gerçek veri geldikçe ilgili dosyada değiştirilip buradan silinmeli.
 
 - **Şirket hikâyesi:** Tıbbi cihaz üreticisi; odak tıbbi cihazları yerlileştirmek. Kurucu hekim; yazılım/elektronik/mekanikten anlıyor, teknik işe bizzat giriyor. Ekip, kurucunun uzun süredir tanıdığı mühendis arkadaşları.
 - **Kurucu:** Dr. Mustafa Can Yılmaz (`content/*.json` → `about.founder.name`).
-- **Telefon:** +90 535 770 66 49 (`company.phone`; iletişim bölümü ve footer).
+- **Telefon:** sitede gösterilmiyor (kullanıcı kararı 2026-12-04); `company.phone` boş, doldurulursa iletişim bölümü ve footer'da yeniden görünür.
 - **E-posta:** info@ahtapot.ink (`company.email`; iletişim bölümü ve footer). Cloudflare Email Routing ile yönlendiriliyor.
 - **Adres:** Ahmet Yesevi Mah. Kerem Sok. A Blok No:9 İç Kapı No:404, 34903 Pendik/İstanbul (`content/*.json` → `company.address`).
   Merkez İstanbul (kullanıcı onayladı).
