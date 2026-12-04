@@ -25,7 +25,7 @@ function facts(locale: AppLocale) {
     `- ${c.company.legalName}`,
     `- ${c.contact.addressLabel}: ${c.company.address.join(", ")}`,
     `- ${c.contact.emailLabel}: ${c.company.email}`,
-    `- ${c.contact.phoneLabel}: ${c.company.phone}`,
+    ...(c.company.phone ? [`- ${c.contact.phoneLabel}: ${c.company.phone}`] : []),
     `- ${c.about.founder.label}: ${c.about.founder.name} (${c.about.founder.role})`,
     ...c.about.facts.map((f) => `- ${f.label}: ${f.value}`),
     ...c.footer.badges.flatMap((b) => (b.award ? [`- ${b.award}`] : [])),
@@ -133,7 +133,7 @@ function fullFor(locale: AppLocale) {
     "",
     `- ${c.contact.addressLabel}: ${c.company.address.join(", ")}`,
     `- ${c.contact.emailLabel}: ${c.company.email}`,
-    `- ${c.contact.phoneLabel}: ${c.company.phone}`,
+    ...(c.company.phone ? [`- ${c.contact.phoneLabel}: ${c.company.phone}`] : []),
     `- ${SITE_URL}/${locale}#iletisim`,
     "",
   );
