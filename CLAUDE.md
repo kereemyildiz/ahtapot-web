@@ -11,7 +11,7 @@ Ahtapot Tıbbi Teknolojiler A.Ş. için tek sayfalık (scroll-driven) kurumsal t
 3. Distribütör
 4. Üniversite / araştırmacı
 
-**Sayfanın tek işi:** Ziyaretçiyi, bu şirketin bir tıbbi cihazı mekaniğinden uygulama yazılımına kadar Türkiye'de uçtan uca geliştirip üretebildiğine ikna etmek ve talep formunu doldurtmak.
+**Sayfanın tek işi:** Ziyaretçiyi, bu şirketin bir tıbbi cihazı mekaniğinden uygulama yazılımına kadar Türkiye'de geliştirip üretebildiğine ikna etmek ve talep formunu doldurtmak.
 
 **Sitenin konusu tek bir ürün değil, kabiliyettir.** Yatırımcının satın aldığı şey bir cihaz değil, ürün çıkarabilme yeteneğidir. Ürünler bunun kanıtı olarak durur, sitenin merkezi olarak değil. Bu yüzden hero görseli bir ürün değil, şirketin kendisidir (aşağıya bak).
 
@@ -29,23 +29,25 @@ Bu bir jenerik "stack diyagramı" değil — markanın kendi logosundan türetil
 ### Bölüm akışı
 
 ```
-HERO            "Tıbbi cihaz, uçtan uca." + logodaki ahtapot, kolları 4 disipline uzanır (HeroNetwork);
+HERO            "Tıbbi cihaz tasarımı ve üretimi" + logodaki ahtapot, kolları 4 disipline uzanır (HeroNetwork);
                 modüle tıklayınca koldan sinyal akar, sayfa o yetkinlik adımına kayar (#kabiliyet-<katman>)
-ÇÖZÜMLER        5 katman: solda adımlar, sağda sabit sahne; her katman bir mühendislik aracının çalışma ekranı
+ÇALIŞMA ALANLARIMIZ  5 katman: solda adımlar, sağda sabit sahne; her katman bir mühendislik aracının çalışma ekranı
                 mekanik (CAD: dönen tel kafes gövde, gizli kenarlar, ölçüler, kesit, model ağacı, komut satırı)
                 → elektronik (kart tasarımı: katmanlar, ayak izleri, 45° izler, net vurgusu, kural denetimi)
                 → gömülü (IDE: adım adım çalışan kod, izleme paneli, grafik, seri terminal; canlı PI modeli)
                 → uygulama (gerçek AhtaPatolog ekranları, sırayla öne gelen pencereler)
-                → saha (izometrik kurum: üç farklı tıbbi cihaz, servis hatları, kurulum/eğitim/kalibrasyon/güncelleme)
+                → teknik destek (izometrik kurum: üç farklı tıbbi cihaz, servis hatları, kurulum/eğitim/kalibrasyon/güncelleme)
 ÜRÜNLER         eşit ağırlıkta, veri odaklı, genişleyebilir (aşağıya bak)
 HAKKIMIZDA      "Hakkımızda" başlığı, yerlileştirme odağı (okudukça yanan paragraf), tek çizgiyle bağlı
                 üç ilke (Pillars: çizgi kaydırdıkça uzar ve düğümleri yakar; metin düğümle bir kez belirir,
                 geri kaydırınca kaybolmaz), kurucu (stetoskobun hortumu devre izine dönüşüp çipe bağlanır;
                 sayfa başına bir kez çizilir)
 REFERANSLAR     yalnızca gerçek referans varsa; yoksa bölüm hiç render edilmez
-İLETİŞİM        talep formu; konuya göre değişen buton metni; logo kendini çizer ve kolları adres ve
+İLETİŞİM        talep formu (9 konu, tek "Gönder" düğmesi); logo kendini çizer ve kolları adres ve
                 e-posta satırlarına uzanır (ContactReach; kollar satırların gerçek konumundan hesaplanır)
 ```
+
+**İçerik revizyonu (2026-12-23):** kullanıcı bir iş arkadaşının talimatını iletti ("dediklerini yap ve canlıya al"); talimat birebir `docs/icerik-revizyonu-2026-12.md`'de ve aşağıdaki eski kararların üstündedir. Metinler oradaki TR cümlelerle aynı kalır.
 
 Ekip bölümü kullanıcı isteğiyle kaldırıldı; yalnız kurucu anlatılır (Hakkımızda içinde). Kişi listesi geri eklenmez.
 
@@ -61,7 +63,7 @@ Kimlik (tek çizgi, gerçekçi araç ekranları) korunur ama sürekliliği alın
 - **Sert yanıp sönme yok.**
 - Her hareket değişikliği `prefers-reduced-motion` emülasyonunda da ölçülür (bir düzeltme reduced-motion'da sonsuz döngüyle sekmeyi donduruyordu).
 
-Bölüm başlığı bölümün adıdır, tek kelimedir ve menüdeki adla aynıdır: Çözümler, Ürünler, Hakkımızda, İletişim (EN: Solutions, Products, About, Contact). Slogan başlık konmaz. "Çözümler" adını kullanıcı 14 seçenek arasından seçti.
+Bölüm başlığı bölümün adıdır ve menüdeki adla aynıdır: Çalışma Alanlarımız, Ürünlerimiz, Hakkımızda, İletişim (EN: What We Do, Products, About Us, Contact). Slogan başlık konmaz. (2026-12-23: "Çözümler" ve tek kelime kuralı içerik revizyonuyla kalktı.) Ürünler bölümünde başlığın altında giriş paragrafı yok.
 
 Kullanıcının reddettikleri (tekrar ekleme): "Yetkinlikler" adı (alışılmış değil) ve "Uzmanlık alanları" (iki kelime); slogan başlıklar "Fikirden sahaya, beş katman tek ekipte" ("beş katman tek ekip" söylemi) ve "Mekanik tasarımdan saha desteğine"; kurucu açıklamasının altındaki alan çipleri (Klinik gereksinimler · Yazılım · …); kurucu görselinde tıp artısı/sağlık işareti; yetkinliklerde basit çizimler (araç ekranları gibi gerçekçi ve hareketli olmalı); saha görselinde tek bir su banyosu çizimi (şirket tıbbi cihaz üreticisi); Yetkinlikler'in giriş paragrafı; 1850 ↔ bugün karşılaştırması.
 
@@ -100,17 +102,21 @@ Bilinmeyen `interaction` değeri gelirse `gallery`'ye düş, hata verme. Bilinme
 
 `assets.compare` (opsiyonel): ürünün altında mikroskop (oküler, temsili) ↔ dijital slayt karşılaştırması (`products/ScopeCompare.tsx`); kaydırdıkça perde çekilir, fareyle üzerine gelince ayraç imleci izler, dokunmatikte sürüklenir, klavyede ok tuşlarıyla kayar. Metinleri `products.<slug>.compare`.
 
-`layers` alanı ürün kartındaki katman düğmelerini belirler; fiziksel cihazda bir katmana gelince model açılıp o katmanı vurgular. Bu bağ sitenin tezini kanıtlayan şeydir: aynı ekip, farklı katman kombinasyonları.
+`layers` verisi şemada durur ama ziyaretçiye gösterilmez: ürün kartındaki ve ürün sayfasındaki katman düğmeleri ("Üründeki katmanlar") ve katmana gelince modelin vurgulanması 2026-12-23'te kaldırıldı; geri eklenmez.
+
+Ürün metninde isteğe bağlı alanlar (`content/*.json` → `products.<slug>`): `subtitle` (adın altındaki tür satırı), `description` paragraf dizisi, `featuresHeading` (ör. "Teknik Özellikler"), `interactionNote` (etkileşimin hemen üstünde nasıl kullanılacağı), `notice` (ana metinden ayrı bilgilendirme kutusu; AhtaPatolog'un tanısal kullanım sınırı burada, paragrafın içinde değil).
+
+**Birincil düğme ve distribütörler (2026-12-23):** Ahtapot üreticidir, satış distribütörler aracılığıyla; sitede fiyat/teklif dili yok. `status: available` ürünün düğmesi "Distribütör Bilgisi" (EN "Find a Distributor"), `in-development` ürününki "Demo Talebi" → form konusu "Demo talebi". Distribütörler `content/distributors.json`'da (şema `distributorSchema`: name, country, region?, phone?, email?, website?, products: slug dizisi; yükleyici `content/distributors.ts`, bilinmeyen slug build'i kırar). Ürüne eşleşen kayıt yoksa düğme iletişim formuna gider ve konu "Ürün temini" seçilir (`?tur=urun-temini`); varsa aynı düğme listeyi `products/DistributorPanel.tsx` penceresinde açar. Liste şimdilik boş; gerçek olmayan kayıt eklenmez. Ürün sayfasında satıştaki ürün için "Ürün Temini" notu durur. "Ürün temini" (satın almak isteyen) ile "Distribütörlük" (distribütör olmak isteyen) ayrı konulardır.
 
 ### Şu anki ürünler
 
-**1. SB-9K doku yüzdürme su banyosu** — `status: available`, `interaction: simulator`, `layers: [mekanik, elektronik, gomulu]`
-Histopatolojide mikrotomdan alınan parafin kesitlerini su yüzeyinde germek için; piyasada. Kaynaklar: ürünün kullanma kılavuzu ve SolidWorks montajı (yerelde `Su Isıtıcı SB-9K/`, `.git/info/exclude` ile repo'ya girmez). Simülatör ürünün **gerçek CAD modelini** WebGL'de gösterir (`device/SB9KViewer.tsx`, kenar çizgili gölgeli görünüm — SolidWorks çizimi gibi; kullanıcı "çözünürlük kötü, profesyonel durmuyor" dedi: en az 2x çizilir (1x ekranda süper örnekleme), kontrolcü tuvali 10 px/mm, masaüstünde sahne kare ve cihaz kadrajı büyük): kontrolcü yüzünde 7 segment PV/SV, ışıklı düğmeler, LED camı, su ve yüzen kesit modelin üstünde gerçek ölçüde; güç/LED/SET/▲/▼ izdüşürülen gerçek HTML düğmeleri; "İçini gösterin" gerçek parçaları ayırır (hazne, alt tepsi, ısı transfer plakası, silikon ısıtıcı, taban, SSR, güç kaynağı); katmana gelince diğerleri saydamlaşır. Renk/katman/ayrışma tablosu ürün JSON'unda (`model3d.parts`; parça kimlikleri nötr: `govde`, `hazne`, `dugme`… → `tools/cad` `WEB_PARTS`). Renkler ürün fotoğrafından: mor gövde, siyah çerçeve/tutamak, cihazdaki logo **beyaz baskı** (fotoğraftaki gibi; mavi logo mor gövdede okunmuyordu). Hazne kılavuzdaki gibi mat siyah teflon (ürün metni de bunu söylüyor). Kontrolcü bir **ENDA ET2011** (satın alınan PID kontrolcü); ön yüzü ve davranışı ENDA kılavuzundan: tek 4 haneli kırmızı ekran (ölçülen değer), °F · C/A2 · SSR ışıkları, sağda ▲ üstte, SET ve ▼ altta. SET → "C1.SE.", ilk ▲/▼ ayarı gösterir, sonrakiler 0,1 değiştirir, basılı tutunca hızlanır (`lib/holdRepeat`), 3 sn sonra ölçüme döner. İki ayrı PV/SV ekranı yok; ekleme. Önde temsili bir lam tepsisi var: lama tıklayınca çalışma prensibi oynar (kılavuz Ek-1 adım 5: lam açılı daldırılır, kesitin altından geçirilip kesitle çıkarılır; kamera kesite yaklaşır), sonuç kesitin o anki durumuna göre (düz / kırışık / dağılmış), yeni kesit suya bırakılır. Kullanıcı "oyuncak gibi değil, çizimdeki gibi" istedi; CSS çizimine geri dönülmez, yalnız yedek olarak kalır. Yedek CSS 3B model (`device/WaterBathModel.tsx`) montajın ölçüleriyle çizildi (1 em = 12 mm): 310 × 347 × 91 mm gövde, altta dik şerit ve ~49° yatık ön panel (solda logo, ortada güç ve LED ışıklı düğmeleri, sağda PV/SV kontrolcü), mat siyah teflon hazne, arka iç duvarda LED aydınlatma camı. "İçini gösterin" hazneyi, 150 × 150 mm silikon ısıtıcıyı, 12 V güç kaynağını, SSR'ı, EMI filtresini ve kontrol yazılımını ayırır. Simülatör (`products/simulator/waterBathPhysics.ts`): güç/LED düğmeleri ve kontrolcünün SET/▲/▼ tuşları gerçek düğmeler; hazır ayarlar parafin türüne göre (kılavuz Ek-1); su azsa rezistans ısınır, 150 °C'de ikincil termostat ısıtıcıyı keser ve kontrolcü bunu bilmez (OUT yanar; kılavuz §2.2.2); su yüzeyinde temsili bir parafin kesiti sıcaklığa göre kırışık → düz → dağılma riski. Gerçek üründe kapak, sirkülasyon pompası ve zamanlayıcı yok; eklenmez. Parametreler temsilidir ve ekranda bu açıkça yazar. Kılavuzdaki CE uygunluğu, ±0,1 °C hassasiyet ve 10 yıl yedek parça ifadeleri doğrulanmadan siteye konmaz.
+**1. SB-9K Doku Yüzdürme Su Banyosu** — `status: available`, `interaction: simulator`, `layers: [mekanik, elektronik, gomulu]`
+Histopatolojide mikrotomdan alınan parafin kesitlerini su yüzeyinde germek için; piyasada. Kaynaklar: ürünün kullanma kılavuzu ve SolidWorks montajı (yerelde `Su Isıtıcı SB-9K/`, `.git/info/exclude` ile repo'ya girmez). Simülatör ürünün **gerçek CAD modelini** WebGL'de gösterir (`device/SB9KViewer.tsx`, kenar çizgili gölgeli görünüm — SolidWorks çizimi gibi; kullanıcı "çözünürlük kötü, profesyonel durmuyor" dedi: en az 2x çizilir (1x ekranda süper örnekleme), kontrolcü tuvali 10 px/mm, masaüstünde sahne kare ve cihaz kadrajı büyük): kontrolcü yüzünde 7 segment PV/SV, ışıklı düğmeler, LED camı, su ve yüzen kesit modelin üstünde gerçek ölçüde; güç/LED/SET/▲/▼ izdüşürülen gerçek HTML düğmeleri; "İçini gösterin" gerçek parçaları ayırır (hazne, alt tepsi, ısı transfer plakası, silikon ısıtıcı, taban, SSR, güç kaynağı); katmana gelince diğerleri saydamlaşır. Renk/katman/ayrışma tablosu ürün JSON'unda (`model3d.parts`; parça kimlikleri nötr: `govde`, `hazne`, `dugme`… → `tools/cad` `WEB_PARTS`). Renkler ürün fotoğrafından: mor gövde, siyah çerçeve/tutamak, cihazdaki logo **beyaz baskı** (fotoğraftaki gibi; mavi logo mor gövdede okunmuyordu). Hazne kılavuzdaki gibi mat siyah teflon (ürün metni de bunu söylüyor). Kontrolcü bir **ENDA ET2011** (satın alınan PID kontrolcü); ön yüzü ve davranışı ENDA kılavuzundan: tek 4 haneli kırmızı ekran (ölçülen değer), °F · C/A2 · SSR ışıkları, sağda ▲ üstte, SET ve ▼ altta. SET → "C1.SE.", ilk ▲/▼ ayarı gösterir, sonrakiler 0,1 değiştirir, basılı tutunca hızlanır (`lib/holdRepeat`), 3 sn sonra ölçüme döner. İki ayrı PV/SV ekranı yok; ekleme. Önde temsili bir lam tepsisi var: lama tıklayınca çalışma prensibi oynar (kılavuz Ek-1 adım 5: lam açılı daldırılır, kesitin altından geçirilip kesitle çıkarılır; kamera kesite yaklaşır), sonuç kesitin o anki durumuna göre (düz / kırışık / dağılmış), yeni kesit suya bırakılır. Kullanıcı "oyuncak gibi değil, çizimdeki gibi" istedi; CSS çizimine geri dönülmez, yalnız yedek olarak kalır. Yedek CSS 3B model (`device/WaterBathModel.tsx`) montajın ölçüleriyle çizildi (1 em = 12 mm): 310 × 347 × 91 mm gövde, altta dik şerit ve ~49° yatık ön panel (solda logo, ortada güç ve LED ışıklı düğmeleri, sağda PV/SV kontrolcü), mat siyah teflon hazne, arka iç duvarda LED aydınlatma camı. "İçini gösterin" hazneyi, 150 × 150 mm silikon ısıtıcıyı, 12 V güç kaynağını, SSR'ı, EMI filtresini ve kontrol yazılımını ayırır. Simülatör (`products/simulator/waterBathPhysics.ts`): güç/LED düğmeleri ve kontrolcünün SET/▲/▼ tuşları gerçek düğmeler; hazır ayarlar parafin türüne göre (kılavuz Ek-1); su azsa rezistans ısınır, 150 °C'de ikincil termostat ısıtıcıyı keser ve kontrolcü bunu bilmez (OUT yanar; kılavuz §2.2.2); su yüzeyinde temsili bir parafin kesiti sıcaklığa göre kırışık → düz → dağılma riski. Gerçek üründe kapak, sirkülasyon pompası ve zamanlayıcı yok; eklenmez. Çalışma aralığı ortam sıcaklığı – 75 °C (2026-12-23, eski 65 °C; ürün metinleri ve simülatörde `maxC: 75`). Parametreler temsilidir ve ekranda bu açıkça yazar. Kılavuzdaki CE uygunluğu, ±0,1 °C hassasiyet ve 10 yıl yedek parça ifadeleri doğrulanmadan siteye konmaz.
 
 **2. AhtaPatolog (dijital patoloji yazılımı)** — `status: in-development`, `interaction: deepzoom`, `layers: [uygulama]`
 Whole-slide image (WSI/SVS) görüntüleme, annotation, vaka yönetimi. Geliştirme aşamasında. Görüntüleyicide gerçek uygulamadaki gibi araçlar: gezin/seç, poligon, dikdörtgen, iki nokta arası mesafe (alan ve uzunluk gerçek µm/px'ten), seçileni sil, mini harita, ölçek çubuğu (`products/DeepZoom.tsx`, `products/deepzoom/annotations.tsx`). Ölçümler araçtır; klinik yorum üretmez.
 
-`status: in-development` olan her ürün görünür bir "Geliştirme aşamasında" rozeti taşır. Bu rozet gizlenemez, küçültülemez, opsiyonel değildir.
+`status: in-development` olan her ürün görünür bir "Geliştiriliyor" (EN "In Development") rozeti taşır; satıştaki ürünün etiketi "Üretimde" (EN "In Production"). Bu rozet gizlenemez, küçültülemez, opsiyonel değildir.
 
 Yan yana duran çalışan bir cihaz ve yakınlaşılan bir doku, "hem donanım hem yazılım yapıyoruz" cümlesini yazmadan kanıtlar. İki etkileşimin görsel simetrisini koru.
 
@@ -188,9 +194,9 @@ Unbounded kullanıcı isteğiyle bırakıldı ("d" eğik, geniş yuvarlak formla
 Üçü de `next/font/google`, `subsets: ['latin', 'latin-ext']` — **latin-ext zorunlu**. Büyük harf CSS ile ve doğru `lang` altında uygulanır (Türkçe i→İ). `µm` gibi birimler uppercase'e sokulmaz.
 
 ### İkonlar
-Tek set: `components/brand/Icon.tsx` (24'lük ızgara, 1.75 çizgi, kare uç, sivri köşe — meander diliyle aynı). Bağımlılık yok; yeni ikon gerekirse oraya path olarak eklenir. Ölçülü kullanılır: birincil aksiyonlarda ok, geri bağlantılarında sol ok, yeni sekmede açılan bağlantıda çapraz ok, iletişim ayrıntılarında (adres/e-posta/telefon), menü düğmesi, dil seçicide küre. Disiplin ikonları (`LAYER_ICON`: küp, devre, kod, pencere, harita) hem yetkinlik adımı başlığında hem ürün kartının katman çiplerinde aynıdır: aynı ekip, farklı katmanlar. Uyarı ikonu durumu renkten bağımsız da anlatır (form hataları, su az, ikincil termostat, kırışık/dağılmış kesit); başarıda onay işareti. Simülatör kontrollerinde ampul, damla, katmanlar, termometre. İlkeler bölümüne ikon konmaz (üç sütun × ikon kalıbı jeneriktir). İkon tek başına anlam taşımaz; yanında metin ya da `aria-label` olur.
+Tek set: `components/brand/Icon.tsx` (24'lük ızgara, 1.75 çizgi, kare uç, sivri köşe — meander diliyle aynı). Bağımlılık yok; yeni ikon gerekirse oraya path olarak eklenir. Ölçülü kullanılır: birincil aksiyonlarda ok, geri bağlantılarında sol ok, yeni sekmede açılan bağlantıda çapraz ok, iletişim ayrıntılarında (adres/e-posta/telefon), menü düğmesi, dil seçicide küre. Disiplin ikonları (`LAYER_ICON`: küp, devre, kod, pencere, harita) yetkinlik adımı başlığında kullanılır (ürün kartındaki katman çipleri 2026-12-23'te kalktı). Uyarı ikonu durumu renkten bağımsız da anlatır (form hataları, su az, ikincil termostat, kırışık/dağılmış kesit); başarıda onay işareti. Simülatör kontrollerinde ampul, damla, katmanlar, termometre. İlkeler bölümüne ikon konmaz (üç sütun × ikon kalıbı jeneriktir). İkon tek başına anlam taşımaz; yanında metin ya da `aria-label` olur.
 
-Tema ve dil düğmeleri başlıkta en sağda, "Görüşme talep edin"den sonra ince bir çizgiyle ayrı ve birbirinden aralıklı (kullanıcı: bitişik duruyordu). Dil seçici: küre + `TR | EN` anahtarı, etkin dil dolu. Ürün adı logodaki mavi çubukla tabela gibi durur (`ProductExhibit`).
+Tema ve dil düğmeleri başlıkta en sağda, "İletişim" düğmesinden sonra ince bir çizgiyle ayrı ve birbirinden aralıklı (kullanıcı: bitişik duruyordu). Dil seçici: küre + `TR | EN` anahtarı, etkin dil dolu. Ürün adı logodaki mavi çubukla tabela gibi durur (`ProductExhibit`).
 
 ### Yasaklı liste
 Inter. Mor/menekşe gradyan. Glassmorphism. `rounded-2xl` + `p-6` + `shadow-lg` üçlü kart ızgarası. Emoji ikon. Stok "iş insanları el sıkışıyor" görseli. Sebepsiz 01/02/03 numaralandırma. Jenerik 3D küre/parçacık arka planı. Eyebrow etiketleri (başlık üstü küçük etiket). Sayfayı kaplayan dekoratif dev yazılar. Gerçek ürün/ekip fotoğrafıymış gibi sunulan stok görsel. Katman anlatısını jenerik bir infografiğe çevirme — logodaki çizgiden türemeli.
@@ -264,14 +270,15 @@ Pazarlık konusu değil. Chrome DevTools MCP ile ölç, tahmin etme.
 - ❌ "…hekim liderliğindeki tek bir mühendislik ekibiyle geliştiriyoruz." (kullanıcı: saçma; "tek ekip" vurgusu yapılmaz)
 - ❌ "…gövdesinden devresine, kodundan ekranına." (kullanıcı beğenmedi)
 - ❌ "Tıbbi cihazları yerlileştiriyoruz: …" (kullanıcı önceki cümleyi daha iyi buldu)
-- ✅ "Klinikte tarif edilen bir ihtiyacı sahada çalışan bir cihaza dönüştürüyoruz." ("uçtan uca" yalnız hero başlığı ve footer'da; kullanıcı kararı 2026-11-08)
+- ❌ "Tıbbi cihaz, uçtan uca." / "Klinikte tarif edilen bir ihtiyacı sahada çalışan bir cihaza dönüştürüyoruz." (2026-12-23: "uçtan uca", "sahada çalışan" gibi jenerik ifadeler sitenin hiçbir yerinde kullanılmaz; hero ve footer satırı "Tıbbi cihaz tasarımı ve üretimi")
+- ❌ Yanıt süresi taahhüdü ("iki iş günü içinde yanıt veriyoruz"); 2026-12-23'te kaldırıldı.
 - Yapay zekâ yazımı izleri (aralık kalıbı, üçlü sıralama, noktalı virgülle yapıştırma, listeyi tekrar eden cümle, her şirkete uyan ifade, kaynaksız yeni iddia): `.claude/rules/metin.md` (yalnız `content/**/*.json` düzenlenirken yüklenir). Metin yeniden yazılırken hiçbir cümle, önceki onaylı metinden güçlü bir iddia taşımaz.
 
-Şirketin adı **Ahtapot Tıbbi Teknolojiler** (“Teknolojileri” değil); footer'da logonun yanında yazar.
+Şirketin adı **Ahtapot Tıbbi Teknolojiler** (“Teknolojileri” değil); footer'da logonun yanında ve telif satırında tam unvanıyla ("Ahtapot Tıbbi Teknolojiler A.Ş.") yazar.
 
 Ürün adı **AhtaPatolog** (AhtaPatoloji değil). Türkçe eklerde ünlü uyumuna dikkat: AhtaPatolog'da, AhtaPatolog'un.
 
-Buton metinleri ne olacağını söyler: "Teklif isteyin", "Demo talep edin", "Görüşme talep edin" — "Gönder" veya "Daha fazla" değil. Aksiyon adı akış boyunca değişmez.
+Buton metinleri (2026-12-23): başlıkta ve hero'da "İletişim", hero'da ayrıca "Ürünlerimiz", ürünlerde "Distribütör Bilgisi" / "Demo Talebi" / "Ürünü İncele". Formun gönderim düğmesi tek ve sabit: "Gönder" (EN "Send"); konuya göre değişen düğme metni kalktı. "Teklif isteyin" kullanılmaz. Form konuları (9): Genel, Ürün bilgisi, Ürün temini, Teknik destek, Demo talebi, Distribütörlük, İş birliği, Kariyer ve staj, Diğer; anahtarlar `lib/contact/validate.ts`'te istemci ve sunucuda ortak.
 
 Boş/hata durumları yön verir, özür dilemez.
 
