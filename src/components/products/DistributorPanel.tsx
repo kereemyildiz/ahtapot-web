@@ -70,10 +70,10 @@ export function DistributorPanel({
                 <p className="mt-1 text-small text-muted">{[d.region, d.country].filter(Boolean).join(", ")}</p>
                 <dl className="mt-3 grid gap-1.5 text-small">
                   {d.phone && (
-                    <div className="flex gap-2">
+                    <div>
                       <dt className="sr-only">{labels.phone}</dt>
-                      <Icon name="phone" className="mt-[0.15em] size-4 shrink-0 text-muted" />
-                      <dd>
+                      <dd className="flex gap-2">
+                        <Icon name="phone" className="mt-[0.15em] size-4 shrink-0 text-muted" />
                         <a href={`tel:${d.phone.replace(/\s/g, "")}`} className="link">
                           {d.phone}
                         </a>
@@ -81,10 +81,10 @@ export function DistributorPanel({
                     </div>
                   )}
                   {d.email && (
-                    <div className="flex gap-2">
+                    <div>
                       <dt className="sr-only">{labels.email}</dt>
-                      <Icon name="mail" className="mt-[0.15em] size-4 shrink-0 text-muted" />
-                      <dd>
+                      <dd className="flex gap-2">
+                        <Icon name="mail" className="mt-[0.15em] size-4 shrink-0 text-muted" />
                         <a href={`mailto:${d.email}`} className="link break-all">
                           {d.email}
                         </a>
@@ -92,10 +92,10 @@ export function DistributorPanel({
                     </div>
                   )}
                   {d.website && (
-                    <div className="flex gap-2">
+                    <div>
                       <dt className="sr-only">{labels.website}</dt>
-                      <Icon name="arrowUpRight" className="mt-[0.15em] size-4 shrink-0 text-muted" />
-                      <dd>
+                      <dd className="flex gap-2">
+                        <Icon name="arrowUpRight" className="mt-[0.15em] size-4 shrink-0 text-muted" />
                         <a href={d.website} target="_blank" rel="noopener noreferrer" className="link break-all">
                           {d.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                         </a>
