@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { REQUEST_TYPES } from "./validate";
 
-// Talep türleri — 5 sabit değer. Liste validate.ts'te, istemciyle ortak.
+// Talep türleri — 9 sabit değer. Liste validate.ts'te, istemciyle ortak.
 export const requestTypeSchema = z.enum(REQUEST_TYPES);
 export type { RequestType } from "./validate";
 

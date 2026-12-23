@@ -19,9 +19,9 @@ Kullanıcı sitedeki yazıları "AI slop" buldu. Sorun kelimeden çok cümle kal
 ## Kelime
 - Her şirkete uyan genel ifade yok: "yanında olmak", "tek muhatap", "ihtiyaca göre kurgulamak", "baştan gözeterek", "değer katmak".
 - Edilgen/öznesiz "-ır/-ilir" yerine etken çatı ("Görüntüleyici ölçümleri … hesaplar"). Soyut isim (ihtiyaç, süreç, bakış açısı, sorumluluk) yerine somut şey (çizim, kaynak kod, parça, hazne).
-- Çeviri kokan kalıp yok: "görünür kılar", "dönüş yapmak" (→ "yanıt vermek"), "kurgulamak", "Arayüzden" (→ "Ekranlar"), EN "Layers inside".
-- Tezi cümleyle iddia etme, göster ("Aynı ekipten iki ürün…" yerine katman çiplerine yönlendir). Sayıya bağlı cümle yazma; üçüncü ürün eklenince yanlış kalır.
-- "Uçtan uca" yalnız `hero.title` ve `footer.tagline`'da.
+- Çeviri kokan kalıp yok: "görünür kılar", "dönüş yapmak" (→ "yanıt vermek"), "kurgulamak", "Arayüzden" (→ "Ekran Görüntüleri"), EN "Layers inside".
+- Tezi cümleyle iddia etme, göster ("Aynı ekipten iki ürün…" gibi cümle yazma). Sayıya bağlı cümle yazma; üçüncü ürün eklenince yanlış kalır.
+- "Uçtan uca", "sahada çalışan", "yenilikçi çözümler" kullanılmaz (2026-12-23 içerik revizyonu; EN "end to end" de yok).
 - Uzun tire, "âdeta", "yadsınamaz", abartı sıfatı, emoji yok.
 
 ## İngilizce
@@ -30,6 +30,8 @@ Kullanıcı sitedeki yazıları "AI slop" buldu. Sorun kelimeden çok cümle kal
 - Kurucu için zamir yok; gerekirse "Dr. Yılmaz".
 
 ## Değişmeyenler
-- Bölüm başlıkları (Çözümler, Ürünler, Hakkımızda, İletişim / Solutions, Products, About, Contact) ve buton metinleri ("Görüşme talep edin", "Teklif isteyin", "Demo talep edin").
-- "Siz" hitabı. İletişimdeki "iki iş günü" taahhüdü.
-- Mevzuat (CLAUDE.md → "Mevzuat kısıtları"): tanı ya da klinik performans iddiası yok, sahip olunmayan sertifika yok, simülatörün "temsili" notu anlamıyla kalır, "geliştirme aşamasında" ifadeleri korunur. Yeni olgu, sayı ya da iddia ekleme.
+- 2026-12-23 içerik revizyonunun metinleri (`docs/icerik-revizyonu-2026-12.md`) kullanıcı onaylıdır ve AYNEN kalır; yukarıdaki kalıp kurallarına takılsalar da yeniden yazılmaz.
+- Bölüm başlıkları (Çalışma Alanlarımız, Ürünlerimiz, Hakkımızda, İletişim / What We Do, Products, About Us, Contact) ve buton metinleri ("İletişim", "Distribütör Bilgisi", "Demo Talebi", "Ürünü İncele", form "Gönder").
+- Durum etiketleri "Üretimde" / "Geliştiriliyor" (EN In Production / In Development).
+- "Siz" hitabı. Yanıt süresi taahhüdü ("iki iş günü" vb.) yazılmaz.
+- Mevzuat (CLAUDE.md → "Mevzuat kısıtları"): tanı ya da klinik performans iddiası yok, sahip olunmayan sertifika yok, simülatörün "temsili" notu anlamıyla kalır, "Geliştiriliyor" rozeti korunur. Yeni olgu, sayı ya da iddia ekleme.

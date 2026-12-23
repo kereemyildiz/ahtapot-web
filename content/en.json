@@ -1,9 +1,12 @@
 {
   "meta": {
     "siteTitle": "Ahtapot Medical Technologies",
-    "homeTitle": "Ahtapot Medical Technologies · Medical device design and manufacturing",
-    "siteDescription": "Ahtapot Medical Technologies designs and manufactures medical devices in Istanbul. Its own engineers handle the mechanical design, electronics, firmware and application software.",
-    "llms": { "pages": "Pages", "fullText": "Full site text (Turkish and English)" },
+    "homeTitle": "Ahtapot Medical Technologies | Medical Device Design and Manufacturing",
+    "siteDescription": "Ahtapot Medical Technologies is an Istanbul-based technology company that designs and manufactures medical devices in Türkiye.",
+    "llms": {
+      "pages": "Pages",
+      "fullText": "Full site text (Turkish and English)"
+    },
     "knowsAbout": [
       "Medical device design",
       "Medical device manufacturing",
@@ -20,17 +23,24 @@
     "legalName": "Ahtapot Tıbbi Teknolojiler A.Ş.",
     "shortName": "Ahtapot",
     "brandSub": "Medical Technologies",
-    "address": ["Ahmet Yesevi Mah. Kerem Sok.", "A Blok No:9 İç Kapı No:404", "34903 Pendik/İstanbul", "Türkiye"],
+    "address": [
+      "Ahmet Yesevi Mah. Kerem Sok.",
+      "A Blok No: 9 İç Kapı No: 404",
+      "34903 Pendik / İstanbul",
+      "Türkiye"
+    ],
     "email": "info@ahtapot.ink",
     "phone": "",
-    "sameAs": ["https://teknopolistanbul.com/firma/ahtapot-tibbi-teknolojiler-a-s/"]
+    "sameAs": [
+      "https://teknopolistanbul.com/firma/ahtapot-tibbi-teknolojiler-a-s/"
+    ]
   },
   "nav": {
-    "kabiliyet": "Solutions",
+    "kabiliyet": "What We Do",
     "urunler": "Products",
-    "hakkimizda": "About",
+    "hakkimizda": "About Us",
     "iletisim": "Contact",
-    "cta": "Book a meeting",
+    "cta": "Contact",
     "menu": "Menu",
     "close": "Close",
     "skip": "Skip to content",
@@ -42,10 +52,10 @@
     "navLabel": "Main menu"
   },
   "hero": {
-    "title": "Medical devices, end to end.",
-    "lead": "We take a need described in the clinic and turn it into a device that works in the field.",
-    "primaryCta": "Book a meeting",
-    "secondaryCta": "Explore the products",
+    "title": "Medical Device Design and Manufacturing",
+    "lead": "We develop and manufacture medical devices in Türkiye. The mechanical, electronic and software design of our products is done in-house.",
+    "primaryCta": "Products",
+    "secondaryCta": "Contact",
     "visualAlt": "The meander mark from the Ahtapot logo, its four arms reaching into mechanics, electronics, firmware and software.",
     "callouts": {
       "mekanik": "Enclosure and mechanism",
@@ -62,61 +72,61 @@
     "saha": "Field"
   },
   "capability": {
-    "heading": "Solutions",
+    "heading": "What We Do",
     "progressLabel": "Layer",
     "items": {
       "mekanik": {
-        "title": "Mechanical design",
-        "sentence": "We design each enclosure around how it will be made and how a technician will open it.",
+        "title": "Mechanical Design",
+        "sentence": "We design the mechanics of our devices in-house. Materials, manufacturing methods and ease of use are part of the design from the very first sketch.",
         "deliverables": [
-          "3D CAD modelling",
-          "Drawings and tolerancing",
-          "Prototyping and production readiness"
+          "3D modelling",
+          "Technical drawings",
+          "Prototype manufacturing"
         ],
         "caption": "3D CAD model and dimensioning (sample enclosure)",
         "alt": "A wireframe model of a device enclosure rotating in a CAD workspace, with dimension lines, a model tree and a command line."
       },
       "elektronik": {
-        "title": "Electronics design",
-        "sentence": "Our boards are drawn for the space they occupy inside the enclosure.",
+        "title": "Electronic Design",
+        "sentence": "We design circuits around what each device needs, then build and test the prototypes.",
         "deliverables": [
-          "Schematic design",
-          "PCB layout",
-          "Prototype boards and testing"
+          "Circuit design",
+          "Printed circuit board (PCB) design",
+          "Prototyping and testing"
         ],
         "caption": "Board layout and routing (sample board)",
         "alt": "Component placement on two copper layers in a board design tool, with routed traces and a design rule check."
       },
       "gomulu": {
-        "title": "Firmware",
-        "sentence": "We write the code that runs on the device's processor, including what it does when a sensor reports something unexpected.",
+        "title": "Embedded Software",
+        "sentence": "We write the software that reads the sensors, controls the device and runs its safety functions.",
         "deliverables": [
+          "Microcontroller firmware",
           "Control algorithms",
-          "Hardware drivers",
-          "Safety interlocks"
+          "Hardware drivers"
         ],
         "caption": "Control firmware, debugging and live data (sample)",
         "alt": "A control loop stepping through a code editor, a watch panel, a serial terminal and a live temperature plot."
       },
       "uygulama": {
-        "title": "Application software",
-        "sentence": "We design each screen together with the people who will use it.",
+        "title": "Application Software",
+        "sentence": "We build device interfaces and software for healthcare. How people already work, and what they need, shapes the design.",
         "deliverables": [
-          "Device interface",
-          "Web application",
-          "Data and case management"
+          "User interfaces",
+          "Web applications",
+          "Data management"
         ],
         "caption": "AhtaPatolog: gallery, review and compare screens",
         "alt": "Three AhtaPatolog screens: the slide gallery, a tissue section open with annotation tools, and two slides compared side by side."
       },
       "saha": {
-        "title": "Field support",
-        "sentence": "We install the device on site and show the people who will use it how it works. Maintenance and software updates come from us as well.",
+        "title": "Technical Support",
+        "sentence": "We support the installation, use, maintenance and repair of our products.",
         "deliverables": [
           "Installation",
-          "Training",
-          "Maintenance",
-          "Updates"
+          "User training",
+          "Maintenance and repair",
+          "Software updates"
         ],
         "caption": "Devices in the field: remote monitoring, maintenance and updates (illustrative)",
         "alt": "Different medical devices in a healthcare facility, each linked to a service centre. Installation, training, calibration and an update run on them in turn."
@@ -200,17 +210,26 @@
   },
   "product": {
     "heading": "Products",
-    "intro": "Under each product name you can see which layers went into it.",
-    "statusAvailable": "On the market",
-    "inDevelopmentBadge": "In development",
-    "layersLabel": "Layers in this product",
-    "detailsCta": "Explore the product",
-    "quoteCta": "Request a quote",
-    "demoCta": "Request a demo",
+    "statusAvailable": "In Production",
+    "inDevelopmentBadge": "In Development",
+    "detailsCta": "View Product",
+    "distributorCta": "Find a Distributor",
+    "demoCta": "Request a Demo",
+    "supply": {
+      "heading": "Product Availability",
+      "body": "Our products are sold through our distributors."
+    },
+    "distributors": {
+      "heading": "Distributors",
+      "close": "Close",
+      "phone": "Phone",
+      "email": "Email",
+      "website": "Website"
+    },
     "dragHint": "Drag to rotate",
     "featuresHeading": "Features",
     "backToProducts": "Back to products",
-    "screensHeading": "Screens",
+    "screensHeading": "Screenshots",
     "modelAlt": "A rotatable drawing of the SB-9K tissue flotation bath.",
     "viewer": {
       "sampleNote": "A 6144 × 6144 pixel crop from a real H&E slide.",
@@ -283,19 +302,25 @@
   },
   "products": {
     "su-banyosu": {
-      "name": "SB-9K tissue flotation bath",
-      "tagline": "Stretches paraffin sections from the microtome on a water surface held at a constant temperature, ready to be picked up on a slide.",
+      "name": "SB-9K Tissue Flotation Water Bath",
+      "tagline": "Developed for histopathology laboratories, for floating paraffin sections out on the water surface and picking them up on slides.",
       "metaTitle": "SB-9K histology water bath · tissue flotation bath",
       "metaDescription": "Tissue flotation water bath for histopathology and histology labs. Stretches paraffin sections on a temperature-controlled water surface; PTFE-coated reservoir, LED lighting, PID control.",
-      "description": "A tissue flotation water bath for histopathology labs. Translucent sections only a few microns thick stand out against the matte black PTFE-coated aluminium reservoir, and LED illumination makes wrinkles easy to spot. A PID controller drives the silicone heater beneath the reservoir. In the simulation you can change the setpoint, watch the section flatten and pick it up on a slide.",
-      "features": [
-        "PID temperature control with a digital LED display",
-        "Matte black PTFE-coated aluminium reservoir",
-        "Silicone heater beneath the reservoir, on a heat transfer plate",
-        "LED illumination",
-        "Secondary safety thermostat protecting the heater",
-        "Working range from ambient to 65 °C"
+      "description": [
+        "The SB-9K is a tissue flotation water bath with adjustable temperature.",
+        "Its matte black reservoir and LED illumination make thin tissue sections easy to see on the water. Digital temperature control holds the water at the set value."
       ],
+      "featuresHeading": "Specifications",
+      "features": [
+        "PID temperature control",
+        "Digital temperature display",
+        "Matte black PTFE-coated aluminium reservoir",
+        "Silicone heating element",
+        "LED illumination",
+        "Independent safety thermostat",
+        "Working range from ambient to 75 °C"
+      ],
+      "interactionNote": "Change the temperature and watch how the section opens out on the water surface.",
       "screens": [],
       "sections": [
         {
@@ -344,7 +369,7 @@
             },
             {
               "label": "Working range",
-              "value": "Ambient to 65 °C"
+              "value": "Ambient to 75 °C"
             },
             {
               "label": "Lighting",
@@ -417,23 +442,29 @@
     },
     "dijital-patoloji": {
       "name": "AhtaPatolog",
-      "tagline": "Viewing, annotation and case management for the pathologist's review.",
+      "subtitle": "Digital Pathology Software",
+      "tagline": "A web-based application we are building for viewing, annotating and archiving digital pathology images.",
       "metaTitle": "AhtaPatolog digital pathology software · WSI and SVS viewer",
-      "metaDescription": "Digital pathology software that opens whole-slide images (WSI) in the browser, with viewing, annotation and case management for the pathologist's review. In development.",
-      "description": "Opens whole-slide images in the browser so the pathologist can examine tissue at high magnification, annotate it and keep cases organised. Diagnostic decisions remain with the pathologist; the software supports the review.",
-      "features": [
-        "Whole-slide images: SVS, TIFF, NDPI",
-        "Polygon, rectangle and point annotations",
-        "Case and slide management",
-        "Synchronised side-by-side comparison of two slides"
+      "metaDescription": "AhtaPatolog is a web-based application we are building for viewing, annotating and archiving digital pathology images. It opens SVS, TIFF and NDPI files in the browser. In development.",
+      "description": [
+        "With AhtaPatolog you can examine digital slides straight from your web browser, mark the regions that interest you and compare different slides side by side.",
+        "Case and slide management keeps your images organised, and the annotations you made earlier are there when you come back."
       ],
+      "features": [
+        "SVS, TIFF and NDPI file support",
+        "High-resolution slide viewing",
+        "Region and point annotation",
+        "Case and slide management",
+        "Synchronised comparison of two slides"
+      ],
+      "notice": "Diagnostic decisions remain with the pathologist. The software supports the review.",
       "screens": [
-        "Gallery: uploaded slides and their annotation counts",
-        "Compare: two slides side by side with synchronised navigation"
+        "Slide gallery",
+        "Side-by-side review"
       ],
       "compare": {
-        "heading": "From microscope to screen",
-        "caption": "Today, tissue is mostly examined at the microscope, through the eyepiece. AhtaPatolog brings the same section to the screen.",
+        "heading": "From Microscope to Screen",
+        "caption": "Compare how the same tissue section looks under the microscope and on screen.",
         "microscopeLabel": "Microscope · eyepiece view",
         "digitalLabel": "AhtaPatolog · digital slide",
         "microscopeAlt": "An illustrative, circular view of the tissue section as seen through a microscope eyepiece.",
@@ -506,48 +537,58 @@
     }
   },
   "about": {
-    "heading": "About",
-    "lead": "A physician founded Ahtapot Medical Technologies so that the medical devices hospitals and laboratories now import could be designed and built in Türkiye.",
-    "body": "Because we develop our devices ourselves, the drawings and the source code stay with us. Changing a part or releasing an update does not wait on another company.",
+    "heading": "About Us",
+    "lead": "Ahtapot Medical Technologies was founded in Istanbul to design and manufacture medical devices in Türkiye.",
+    "body": [
+      "We believe many of the devices used in healthcare can be developed here, with our own resources. That is why we work across mechanical design, electronics and software.",
+      "We started with devices used in pathology laboratories. Over time, we aim to develop products for other fields of medicine as well.",
+      "Our research and development is based at Teknopol İstanbul, the technology park of the University of Health Sciences."
+    ],
     "facts": [
       {
-        "label": "Based in",
-        "value": "Istanbul"
+        "label": "Headquarters",
+        "value": "Istanbul, Türkiye"
+      },
+      {
+        "label": "Field",
+        "value": "Medical device design and manufacturing"
       },
       {
         "label": "Disciplines",
-        "value": "Mechanics, electronics, firmware and software"
+        "value": "Mechanical, electronics and software"
       },
       {
-        "label": "Teknopol İstanbul",
-        "value": "Incubator company with an R&D project approved by the technology park"
+        "label": "Technology park",
+        "value": "Teknopol İstanbul"
       }
     ],
     "pillars": [
       {
-        "title": "Designed and built in Türkiye",
-        "text": "Because the device is designed and built here, spare parts and repairs depend less on suppliers abroad."
+        "title": "Designed and Made in Türkiye",
+        "text": "We design our products in Türkiye and use local manufacturing wherever we can."
       },
       {
-        "title": "Designed for where it is used",
-        "text": "Before we draw anything, we work out where the device will stand and whose hands it will be in. The SB-9K reservoir is matte black so that a translucent section shows up on the water."
+        "title": "Clinical Experience",
+        "text": "We ask physicians and other healthcare professionals for their views while we develop our devices."
       },
       {
-        "title": "The designers maintain it",
-        "text": "The engineers who designed the device also maintain it. When you call about a fault or an update, you speak to someone who knows it."
+        "title": "Technical Support",
+        "text": "Because we develop our products ourselves, we follow their maintenance, repair and improvement first-hand."
       }
     ],
     "founder": {
       "label": "Founder",
       "name": "Dr. Mustafa Can Yılmaz",
       "role": "Founder · Physician",
-      "bio": "Dr. Yılmaz writes the clinical requirements for each device, then works on its circuits, code and enclosure with the engineers."
+      "bio": [
+        "A graduate of Marmara University School of Medicine, Dr. Yılmaz works in electronics, software and mechanical design alongside medicine.",
+        "Dr. Yılmaz founded Ahtapot Medical Technologies to develop and manufacture medical devices in Türkiye."
+      ]
     }
   },
   "contact": {
     "heading": "Contact",
-    "promptLine1": "Product information, demos, distribution or partnerships.",
-    "promptLine2": "We reply within two working days.",
+    "prompt": "Write to us with your questions, suggestions or partnership enquiries.",
     "next": "Your message comes straight to our team by email. We do not keep it in a database.",
     "detailsHeading": "Contact details",
     "addressLabel": "Address",
@@ -561,27 +602,24 @@
       "message": "Your message"
     },
     "requestTypes": {
+      "genel": "General",
       "urunBilgisi": "Product information",
-      "demo": "Demo",
-      "distributorluk": "Distribution",
-      "isBasvurusu": "Job application",
+      "urunTemini": "Product availability",
+      "teknikDestek": "Technical support",
+      "demo": "Demo request",
+      "distributorluk": "Becoming a distributor",
+      "isBirligi": "Partnership",
+      "isBasvurusu": "Careers and internships",
       "diger": "Other"
     },
-    "submitByType": {
-      "urunBilgisi": "Request a quote",
-      "demo": "Request a demo",
-      "distributorluk": "Book a meeting",
-      "isBasvurusu": "Send application",
-      "diger": "Send message"
-    },
+    "submit": "Send",
     "consent": {
       "label": "I consent to my personal data being processed for this request.",
-      "linkText": "Privacy notice (KVKK)"
+      "linkText": "KVKK Privacy Notice"
     },
     "submitting": "Sending…",
     "success": {
-      "title": "Your request has been received.",
-      "body": "We will reply within two working days."
+      "title": "Your request has been received."
     },
     "errors": {
       "nameRequired": "Please enter your full name.",
@@ -596,9 +634,9 @@
     }
   },
   "footer": {
-    "tagline": "Medical devices, end to end.",
-    "kvkk": "KVKK notice",
-    "privacy": "Privacy",
+    "tagline": "Medical device design and manufacturing",
+    "kvkk": "KVKK Privacy Notice",
+    "privacy": "Privacy Policy",
     "backToTop": "Back to top",
     "badges": [
       {
@@ -618,7 +656,7 @@
     "intro": "Product and screen images belong to Ahtapot. The photographs below are openly licensed and shown colour-adjusted on this site."
   },
   "kvkk": {
-    "title": "Privacy notice (KVKK)",
+    "title": "KVKK Privacy Notice",
     "legalReviewNote": "This is a draft and must be reviewed by legal counsel before publication.",
     "body": [
       "This notice is issued by Ahtapot Tıbbi Teknolojiler A.Ş. (\"the Company\") as data controller under Turkish Personal Data Protection Law No. 6698 (\"KVKK\").",
@@ -629,7 +667,7 @@
     ]
   },
   "privacy": {
-    "title": "Privacy",
+    "title": "Privacy Policy",
     "legalReviewNote": "This is a draft and must be reviewed by legal counsel before publication.",
     "body": [
       "This site uses no analytics or tracking cookies.",

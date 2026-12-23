@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getProductBySlug, getProducts } from "@/content/products";
+import { getDistributorsFor } from "@/content/distributors";
 import Link from "next/link";
 import { localeHref } from "@/i18n/href";
 import { PageMotion } from "@/components/motion/PageMotion";
@@ -66,6 +67,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/urunl
             product={product}
             copy={copy}
             ui={{ ...ui, interaction: { ...ui.interaction, screens } }}
+            distributors={getDistributorsFor(product.slug)}
             headingLevel="h1"
             showDetailsLink={false}
           />

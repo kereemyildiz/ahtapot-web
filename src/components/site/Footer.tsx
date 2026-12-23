@@ -26,11 +26,11 @@ export async function Footer() {
     <footer className="frame overflow-hidden pb-8 pt-[clamp(4rem,8vw,7rem)] text-small text-muted">
       <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-center">
         <p>
-          {/* Logo ve şirketin adı yan yana; altında slogan ve telefon. */}
+          {/* Logo ve şirketin tam adı yan yana; altında satır, e-posta (ve varsa telefon). */}
           <span className="mb-3 flex items-center gap-3">
             <LogoMark className="h-9 w-auto shrink-0" strokeWidth={44} gradientId="logo-footer" />
             <span className="font-display text-[1.05rem] font-medium tracking-[-0.02em] text-ink">
-              {tCompany("shortName")} {tCompany("brandSub")}
+              {tCompany("legalName")}
             </span>
           </span>
           {t("tagline")}
@@ -80,7 +80,9 @@ export async function Footer() {
               })}
             </ul>
           )}
-          <p>© {year}</p>
+          <p>
+            © {year} {tCompany("legalName")}
+          </p>
         </div>
       </div>
     </footer>
