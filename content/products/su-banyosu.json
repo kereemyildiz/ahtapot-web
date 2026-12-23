@@ -22,7 +22,7 @@
         "ambientC": 22,
         "lossWK": 1.6,
         "minC": 25,
-        "maxC": 65,
+        "maxC": 75,
         "startC": 22,
         "initialSetC": 40,
         "timeScale": 90,

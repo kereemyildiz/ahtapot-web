@@ -30,13 +30,13 @@ export async function Hero() {
           {t("lead")}
         </p>
         <div className="hero-rise mt-10 flex flex-wrap gap-3">
-          <a href="#iletisim" className="btn btn-primary">
+          <a href="#urunler" className="btn btn-primary">
             {t("primaryCta")}
             <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M2 8h11M9 4l4 4-4 4" />
             </svg>
           </a>
-          <a href="#urunler" className="btn btn-quiet">
+          <a href="#iletisim" className="btn btn-quiet">
             {t("secondaryCta")}
           </a>
         </div>

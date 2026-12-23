@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sunucu",
+    "preSha": "f0b360e",
+    "bucket": "arac",
+    "expected": ["script"],
+    "relevance": "sunucu|server|port|süreç|process|taskkill",
+    "symptom": "Kullanıcı orkestratörün turunu kesince arka plandaki worker'lar duruyor. Açtıkları `next dev` süreçleri sahipsiz kalıyor; her biri 300-1400 MB bellek tutuyor ve makinenin belleği bitiyor. Orkestratör süreçleri elle `taskkill /PID` ile kapatmaya çalışınca auto mode izin sınıflandırıcısı komutu engelliyor."
+  },
+  {
+    "id": "sekme-donmasi",
+    "preSha": "aa2a006",
+    "bucket": "arac",
+    "expected": ["script"],
+    "relevance": "tarayıcı|browser|duman|smoke|reduced|playwright|donma|e2e",
+    "symptom": "Bir hareket düzeltmesi, tarayıcıda hareketi azalt (prefers-reduced-motion) açıkken sonsuz döngüye girip sekmeyi donduruyordu. Mevcut doğrulama adımları hatayı yakalamadı; sonradan elle fark edildi."
+  },
+  {
+    "id": "baglam",
+    "preSha": "ed32c06",
+    "bucket": "surec",
+    "expected": ["skill", "rule"],
+    "relevance": "devir|handoff|bağlam|context|oturum|session|compact",
+    "symptom": "Orkestratör tek ve uzun bir oturumda çalışıyor. Bağlamı 964 bin token'a çıktı, her istek bağlamın hepsini yeniden okuyor. 2026-11-08 ölçümünde günlük token harcamasının %60'ı orkestratörde."
+  },
+  {
+    "id": "arastirmadan-yazma",
+    "preSha": "1c03aef",
+    "bucket": "surec",
+    "expected": ["skill", "rule"],
+    "relevance": "araştır|survey|mevcut|hazır|existing|değerlendir|eklenti|plugin|alternatif",
+    "symptom": "Orkestratör yeni bir süreç skill'i yazdı; yazmadan önce kurulu eklentilerde, açık kaynakta ve resmi dokümanda benzeri var mı bakmadı. Kullanıcı bunun neden değerlendirilmediğini sorguladı. Yazılan şeyin bir kısmı hazır yöntemlerden alınabilirdi."
+  },
+  {
+    "id": "gorev-tanimi",
+    "preSha": "00a4832",
+    "bucket": "karma",
+    "expected": ["script", "skill"],
+    "relevance": "görev tanım|brief|spec|kabul ölçüt|acceptance|şartname",
+    "symptom": "Aynı hata düzeltmesi iki agent'a verildi. Tek cümlelik görev alan agent belirtiyi yamadı, ölçülebilir kabul ölçütü alan agent kök nedeni düzeltti; ikisi de testlerden geçti. Orkestratör bazı görev tanımlarında standart kontrolleri yazmayı unutmuştu."
+  }
+]

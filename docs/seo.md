@@ -1,19 +1,36 @@
 # SEO — arama motorunda görünme
 
-## Durum (22 Ekim 2026)
+## Durum (23 Ekim 2026)
 
-Google'da yalnız ana sayfa dizinde (`https://ahtapot.ink` adresiyle; kök `/tr`'ye 307 ile yönlendiği
-için Google kök adresi gösteriyor, sorun değil). Ürün sayfaları henüz dizinde değildi.
+Google'da 7 sayfa dizinde: ana sayfa (`https://ahtapot.ink` adresiyle; kök `/tr`'ye 307 ile yönlendiği
+için Google kök adresi gösteriyor, sorun değil), `/en`, iki dilde iki ürün sayfası, `/en/gizlilik`.
+22 Ekim'de yalnız ana sayfa vardı. Ana sayfanın sonuçtaki başlığı henüz eskisi; yeniden taramayla
+değişir. Search Console'da veri henüz çok az (28 günde 2 gösterim).
 
 | Arama | Durum | Gerçekçi hedef |
 |---|---|---|
-| ahtapot tıbbi | 1. sıra | korunur |
-| ahtapot medikal | yokuz; Teknopol kaydı çıkıyor | 1. sayfa: açıklamada artık "medikal" geçiyor, İşletme Profili ile güçlenir |
+| ahtapot tıbbi | 1. ve 3. sıra | korunur |
+| ahtapot tıbbi teknolojiler | 1., 3., 4. ve 9. sıra; 2. sırada Teknopol kaydı | korunur |
+| ahtapot medikal | 1. sıra (22 Ekim'de yoktuk) | korunur |
+| ahtapot teknolojileri | 7. sıra | üst sıralar: İşletme Profili, LinkedIn, bağlantılar |
+| ahtapot teknoloji | ilk 20'de yokuz; Teknopol kaydımız 6. sırada | aşağıya bakın |
 | ahtapot elektronik | yokuz; ASELSAN'ın AHTAPOT sistemi ve tripodlar | zor; marka bilinirliği ve bağlantılarla uzun vadede |
 | ahtapot | hayvan, yemek, başka firmalar | kısa vadede gerçekçi değil; marka paneli İşletme Profili ile gelebilir |
 | doku yüzdürme su banyosu | distribütörler (Lauda, Biobase…) | 1. sayfa: SB-9K sayfası dizine girince |
 | dijital patoloji yazılımı | Virasoft, Roche, Leica… | ürün sayfası başlığında artık bu ifade var; üst sıralar içerik ve bağlantı ister |
 | medikal / tıbbi cihaz üretimi, tıbbi cihazlar | dernekler, TİTCK, büyük firmalar + **harita sonuçları** | harita kutusu (İşletme Profili); organik için ayrı içerik sayfası gerekir |
+
+**"ahtapot teknoloji"**: bu ad başka bir firmanın. Ahtapot Yazılım Teknolojileri'nin alan adı
+`ahtapotteknoloji.com`, Instagram hesabı `@ahtapot.teknoloji`; ilk sayfanın çoğu bu firmanın sitesi,
+Instagram'ı, LinkedIn'i ve Ahtapot Robotik. Bu aramada 1. sıra gerçekçi değil; 1. sayfa gerçekçi.
+Bunun için sitede yapılacak bir şey kalmadı. İlk sayfaya giren sonuçlar sitenin dışındaki kayıtlar:
+- Google İşletme Profili: marka aramalarında sağda şirket kutusu çıkar.
+- LinkedIn şirket sayfası: bu aramada Ahtapot Yazılım'ın LinkedIn sayfası ilk sayfada.
+- Teknopol kaydı: bu aramada zaten 6. sırada. Kayıtta sitemize bağlantı yoksa eklettirin.
+- İsteğe bağlı Instagram hesabı: bu aramada Instagram profilleri iki kez ilk sayfada.
+
+"Ahtapot Teknoloji" adını sitede ya da yapılandırılmış veride diğer ad (`alternateName`) olarak
+kullanmayın. Başka bir firmanın markası; Google iki şirketi tek şirket sanabilir.
 
 ## Sitede yapılanlar (kod)
 
@@ -79,8 +96,8 @@ Sizin yapacaklarınız (önem sırasıyla):
 6. **Video** (fikir listesindeki tanıtım filmi): YouTube başlığı ve açıklamasında ürün adları ve
    "doku yüzdürme su banyosu" gibi ifadeler; asistanlar videonun yazılı kısmını okur.
 
-Karışma riski: "Ahtapot" adı ASELSAN'ın AHTAPOT sistemi, TÜBİTAK/Pardus'un Ahtapot güvenlik yazılımı ve
-Ahtapot Robotik gibi başka işlerle ortak. Bunlarla bağınız yoksa `/llms.txt`'ye bunu söyleyen bir
+Karışma riski: "Ahtapot" adı ASELSAN'ın AHTAPOT sistemi, TÜBİTAK/Pardus'un Ahtapot güvenlik yazılımı,
+Ahtapot Robotik ve Ahtapot Yazılım Teknolojileri (ahtapotteknoloji.com) gibi başka işlerle ortak. Bunlarla bağınız yoksa `/llms.txt`'ye bunu söyleyen bir
 cümle eklenebilir (onayınızla).
 
 Takip: ayda bir aşağıdaki soruları ChatGPT, Gemini, Claude ve Perplexity'ye 3'er kez sorup
@@ -146,6 +163,9 @@ Bunlar hesap açma, kimlik doğrulama veya şirket adına beyan gerektiriyor; Cl
    - Gerçek fotoğraflar: logo, ofis/atölye, ürün. Doğrulama genelde video ile.
 2. **Teknopol İstanbul kaydını düzelttirin** (https://teknopolistanbul.com/firma/ahtapot-tibbi-teknolojiler-a-s/):
    ad "Ahtapot Tıbb**ı**" yazılmış → "Ahtapot Tıbbi Teknolojiler A.Ş."; e-posta boş → `info@ahtapot.ink`.
+   Kayıtta sitemize bağlantı yoksa `https://ahtapot.ink` eklensin. Kayıt "ahtapot teknoloji", "ahtapot medikal" ve
+   "ahtapot tıbbi teknolojiler" aramalarında ilk sayfada; bu sayfadan gelen bağlantı siteye doğrudan
+   güç verir. (23 Ekim'de Teknopol sitesi kapalıydı, 522 hatası verdi; bağlantı kontrol edilemedi.)
    Açıklama esas sözleşmedeki faaliyet konusundan alınmış (doğru ama çok geniş: yapay zekâ, robotik,
    biyoinformatik…); isterseniz sitedeki kısa tanımla değiştirilmesini isteyebilirsiniz.
 3. **Bing Webmaster Tools** (https://www.bing.com/webmasters): Google hesabıyla girip "Search
@@ -157,13 +177,108 @@ Bunlar hesap açma, kimlik doğrulama veya şirket adına beyan gerektiriyor; Cl
    üniversite iş birlikleri, distribütör sayfaları, haberler. "Medikal cihaz üretimi" gibi genel
    aramalarda sıralamayı en çok bunlar belirler.
 
-## Sonraki adım (karar sizde)
+## Strateji güncellemesi (8 Kasım 2026): yeni sayfa yok, önce ürün sayfaları
 
-Genel aramalarda organik sıralama için tek sayfa yetmez: aramayı karşılayan ayrı sayfalar gerekir.
-Örnekler: "Tıbbi cihaz yerlileştirme" (şirketin odağı; yurt dışından gelen bir cihazın Türkiye'de
-yeniden tasarlanıp üretilmesi nasıl işler), "Doku yüzdürme su banyosu nedir, nasıl kullanılır"
-(SB-9K'ya bağlanır), "Dijital patoloji nedir" (AhtaPatolog'a bağlanır). Metinler doğrulanmış
-bilgiyle yazılmalı (mevzuat kısıtları geçerli).
+Kullanıcı sordu: "Tek sayfalık site SEO sorunu mu, yeni sayfalara gerek var mı?" Cevap: Google
+sayfa sıralar; tek sayfa yalnız marka aramasında çıkar. Ama bu site zaten tek sayfa değil: iki ürün
+sayfası var ve dizinde (`site:ahtapot.ink` → 10 sayfa). Eksik olan bu sayfaların metniydi. Aşağıdaki
+plandaki "Yeni sayfalar" maddesi **ertelendi**: ürün sayfaları genişletildikten 6–8 hafta sonra
+sıralar ölçülüp karar verilecek.
+
+Bir arama niyeti, bir sayfa:
+
+| Sayfa | Hedef aramalar |
+|---|---|
+| `/tr` | ahtapot tıbbi, ahtapot medikal, tıbbi cihaz tasarımı ve üretimi |
+| `/tr/urunler/su-banyosu` | patoloji su banyosu, doku yüzdürme su banyosu, doku banyosu, parafin / flotasyon / histoloji su banyosu |
+| `/tr/urunler/dijital-patoloji` | dijital patoloji yazılımı, dijital patoloji sistemi, WSI / SVS görüntüleyici, dijital patoloji nedir |
+
+"su banyosu" tek başına (7 Kasım): Google bunu genel laboratuvar su banyosu (tüp ve numune bekletme,
+çalkalamalı, sirkülasyonlu) sanıyor. İlk sırada "su banyosu nedir" yazıları (beyanlab, labakademi),
+satıcı kategori sayfaları (labor, labevreni, interlab), Nüve ve Elektro-mag var. SB-9K başka bir
+cihaz; bu arama uzun vadeli ve garanti edilemez. Ürün sayfasındaki "genel su banyosuyla farkı" SSS'si
+bu aramaya cevap veriyor. Patoloji aramaları (7 Kasım): "patoloji su banyosu" → 1. nflsaglik
+(bölümlü, SSS'li ürün sayfası), 2. Türk Patoloji Derneği'nin laboratuvar rehberi; "doku banyosu" →
+Lauda, Toron, Kayralab, Sağlık Bakanlığı şartnamesi; "doku yüzdürme su banyosu" → biz 7.
+
+Yapılan (kod): ürün metinlerine `sections` alanı (`content/schema.ts`; paragraf, madde, adım,
+özellik tablosu, SSS, not), sunucuda çizilen `components/products/ProductSections.tsx`, SSS'den
+`FAQPage` JSON-LD (`lib/seo.ts` → `faqJsonLd`), `/llms-full.txt`'de bölümler, ana sayfadaki
+"Ürünü inceleyin" bağlantısına ekran okuyucu metni olarak ürün adı. İki dilde bölüm yapısı aynı
+olmalı (`content/index.ts` denetler). SB-9K metni kılavuzdan; kılavuzdaki doğrulanmamış değerler
+(CE, ±0,1 / ±1 °C, Δt < 0,5 °C, 50–450 W, 1,5–2,5 L, 10 yıl yedek parça, PV/SV iki ekran,
+"Ahtapot Elektronik" adı) bilinçli olarak yazılmadı.
+
+Site dışı, su banyosu için: SB-9K'yı satan tedarikçilerin ürün sayfalarından bağlantı, Türk Patoloji
+Derneği / patoloji teknikerleri, gerçek ürün fotoğrafı ve kısa kullanım videosu (YouTube).
+
+## Sıralama planı (23 Ekim 2026)
+
+Hedef (kullanıcı): "ahtapot teknoloji", "dijital patoloji yazılımı", "yerli tıbbi cihaz",
+"medikal / tıbbi cihaz üretimi" aramalarında en üstte çıkmak.
+
+Her aramada eksik olan ne (sayfa mı, tanınırlık ve bağlantı mı):
+
+| Arama | Bugün | İlk sayfada kimler var | Eksik |
+|---|---|---|---|
+| ahtapot teknoloji | ilk 20'de yokuz | aynı adlı başka firma (Ro Paket), Ahtapot Robotik, Pardus Ahtapot | tanınırlık: Google bu adı başka firmanın sanıyor |
+| dijital patoloji yazılımı | yokuz | Virasoft, Roche, Leica, Memorial, Siemens (ürün ve çözüm sayfaları) | sayfa ve bağlantı: AhtaPatolog sayfası 141 kelime, ana başlığında "dijital patoloji" geçmiyor |
+| yerli tıbbi cihaz | yokuz | TRT Haber, MASSİAD, TÜSEB, KOSGEB, üretici firmalar | konu sayfası, haber, dernek kaydı |
+| medikal / tıbbi cihaz üretimi | yokuz | Karel'in fason üretim (EMS) sayfası, OSTİM Medikal Küme, TİTCK, SEİS, MASSİAD, TÜMDEF; harita kutusu | hizmet sayfası, dernek kaydı, İşletme Profili |
+
+Google'ın arama önerileri (insanların gerçekte ne yazdığı): "dijital patoloji nedir / sistemleri /
+cihazı / yapay zeka / slayt tarama cihazı"; "tıbbi cihaz üretimi yapan firmalar / için gerekli
+belgeler / nedir"; "yerli tıbbi cihaz üretimi"; "tıbbi cihaz üreticileri derneği". "dijital patoloji
+yazılımı" için öneri çıkmıyor: az aranıyor, "dijital patoloji sistemi" ve "nedir" daha çok aranıyor.
+
+### Sitede (Claude yapar, metni kullanıcı doğrular)
+1. **AhtaPatolog sayfasını genişletmek.** Ana başlığın altında "dijital patoloji yazılımı" ifadesi
+   geçer. Bölümler: ne işe yarar; özellikler (WSI/SVS görüntüleme, işaretleme, alan ve uzunluk ölçümü,
+   vaka yönetimi); iş akışı; sık sorulanlar ("Tanı koyar mı?" Hayır, patoloğun incelemesi için bir
+   araçtır); geliştirme durumu. Sayfadaki, tarayıcıda çalışan gerçek WSI görüntüleyici rakiplerde yok.
+2. **SB-9K sayfasını genişletmek.** "doku yüzdürme su banyosu" aramasında 3. sıradayız. Metin
+   kılavuzdan alınır: parafin türüne göre sıcaklık, LED aydınlatma, teflon hazne, ikincil termostat.
+   Doğrulanmamış CE, ±0,1 °C ve 10 yıl yedek parça ifadeleri yazılmaz.
+3. **Yeni sayfalar.** Menüde tek kelimelik bir bölümün altında toplanır (ör. "Rehber"):
+   - "Dijital patoloji nedir?": AhtaPatolog'a bağlanır.
+   - "Tıbbi cihaz yerlileştirme / yerli tıbbi cihaz üretimi": şirketin odağı, SB-9K örneğiyle.
+     Yerlilik oranı gibi sayılar ancak belgeyle yazılır.
+   - "Tıbbi cihaz tasarım ve üretim hizmeti": yalnız şirket başka firmalara veya hastanelere tasarım
+     ve üretim hizmeti veriyorsa (kullanıcıya soruldu).
+   - İsteğe bağlı: "Doku yüzdürme su banyosu nedir, nasıl kullanılır?"
+4. Ana sayfadan ve ürün sayfalarından bu sayfalara iç bağlantı verilir. Her sayfa iki dilde olur,
+   site haritasına, hreflang'e ve içerik yoluna (breadcrumb) eklenir.
+
+### Site dışında (kullanıcı yapar; öncelik sırasıyla)
+1. **Google İşletme Profili**: "medikal cihaz üretimi" aramasındaki harita kutusu ve marka
+   aramalarında sağdaki şirket kutusu için (bilgiler aşağıda, "Sizin yapmanız gerekenler").
+2. **Teknopol kaydı**: siteye bağlantı eklenir, ad düzeltilir. Kayıt üç marka aramasında ilk sayfada.
+3. **LinkedIn şirket sayfası** ve gönderiler (Teknogirişim Rozeti, ürünler).
+4. **Dernek üyeliği**: MASSİAD (Marmara bölgesindeki tıbbi cihaz üreticileri; massiad.org.tr) ve
+   TÜMDEF (federasyon; tumdef.org). Üye listeleri "medikal cihaz üretimi" ve "tıbbi cihaz üreticileri"
+   aramalarında ilk sayfada; listede siteye bağlantı istenir. OSTİM Medikal Küme Ankara'da.
+5. **Haber**: SB-9K'nın Türkiye'de tasarlanıp üretilmesi üzerine bir basın bülteni. Gönderilecek
+   yerler: Teknopol haberleri, sektör yayınları (Medikal Akademi, Ekonomi Gazetesi sektör haberleri),
+   ajanslar. "yerli tıbbi cihaz" aramasında 1. sırada bir haber var (TRT Haber).
+6. **Yerli Malı Belgesi** (bu bir iş kararı): yerli katkı oranı %51 ve üzeri olan ürüne oda verir.
+   Kamu ihalelerinde %15 fiyat avantajı sağlar; sanayi sicil belgesi ve kapasite raporu ister. Alınırsa
+   belge numarasıyla sitede yazılabilir.
+7. **Dijital patoloji tarafı**: patoloji kongrelerinde (Türk Patoloji Derneği) görünürlük,
+   üniversitelerin patoloji bölümleriyle gerçek iş birlikleri ve bunların duyuruları.
+8. Bing Webmaster, Yandex Webmaster, Wikidata (aşağıdaki listede).
+
+Kural: bağlantı satın alınmaz (Google'ın bağlantı spam politikası). Ücretli bir yerleşim varsa
+bağlantısı `nofollow` ya da `sponsored` olmalı. Bağlantı metnini karşı taraf seçer.
+
+### Beklenti
+- **ahtapot teknoloji**: profiller açıldıktan sonra haftalar ile aylar içinde 1. sayfa. Bu adın
+  sahibi başka bir firma; 1. sıra gerçekçi değil.
+- **dijital patoloji yazılımı**: sayfa genişletmesi ve birkaç bağlantıyla 3–6 ayda 1. sayfa hedefi.
+  Üst sıralar ürün piyasaya çıkıp referans aldıkça gelir.
+- **yerli tıbbi cihaz, medikal cihaz üretimi**: 6–12 ay. Rakipler devlet kurumları, dernekler, büyük
+  firmalar ve haber siteleri. Dernek listeleri, harita kutusu ve haberle ilk sayfa mümkün; 1. sıra
+  garanti edilemez.
+- Ölçüm: Search Console ayda bir; aynı aramaların sırası 30. ve 90. günde yeniden kontrol edilir.
 
 ## Beklenti
 

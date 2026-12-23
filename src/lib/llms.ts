@@ -42,7 +42,7 @@ export function llmsSummary() {
     "",
     `> ${tr.meta.siteDescription}`,
     "",
-    `${tr.about.lead} ${tr.about.body}`,
+    [tr.about.lead, ...tr.about.body].join(" "),
     "",
     `${en.meta.siteDescription} ${en.about.lead}`,
     "",
@@ -90,36 +90,48 @@ function fullFor(locale: AppLocale) {
     const it = c.capability.items[k];
     out.push(`### ${it.title}`, "", it.sentence, "", ...it.deliverables.map((d) => `- ${d}`), "");
   }
-  out.push(`## ${c.product.heading}`, "", c.product.intro, "");
+  out.push(`## ${c.product.heading}`, "");
   for (const p of getProducts()) {
     const pc = c.products[p.slug];
     out.push(
       `### ${pc.name}`,
       "",
+      ...(pc.subtitle ? [pc.subtitle, ""] : []),
       `${status(locale, p.status)} · ${SITE_URL}/${locale}/urunler/${p.slug}`,
       "",
       pc.tagline,
       "",
-      pc.description,
-      "",
-      `${c.product.featuresHeading}:`,
+      ...pc.description.flatMap((d) => [d, ""]),
+      ...(pc.notice ? [pc.notice, ""] : []),
+      `${pc.featuresHeading ?? c.product.featuresHeading}:`,
       "",
       ...pc.features.map((f) => `- ${f}`),
       "",
     );
     // Mevzuat: simülasyon değerleri spesifikasyon değildir; özet de bunu söyler.
     if (p.interaction === "simulator") out.push(c.product.simulator.disclaimer, "");
+    if (p.status === "available") out.push(`${c.product.supply.heading}: ${c.product.supply.body}`, "");
+    // Ürün sayfasındaki metin bölümleri (sayfada ne varsa o).
+    for (const s of pc.sections ?? []) {
+      out.push(`#### ${s.heading}`, "");
+      if (s.body) out.push(...s.body.flatMap((b) => [b, ""]));
+      if (s.items) out.push(...s.items.map((i) => `- ${i}`), "");
+      if (s.steps) out.push(...s.steps.map((i, n) => `${n + 1}. ${i}`), "");
+      if (s.specs) out.push(...s.specs.map((r) => `- ${r.label}: ${r.value}`), "");
+      if (s.faq) out.push(...s.faq.flatMap((f) => [`**${f.q}**`, "", f.a, ""]));
+      if (s.note) out.push(s.note, "");
+    }
   }
-  out.push(`## ${c.about.heading}`, "", c.about.lead, "", c.about.body, "", ...facts(locale), "");
+  out.push(`## ${c.about.heading}`, "", c.about.lead, "", ...c.about.body.flatMap((b) => [b, ""]), ...facts(locale), "");
   for (const pillar of c.about.pillars) out.push(`### ${pillar.title}`, "", pillar.text, "");
   out.push(
     `### ${c.about.founder.label}: ${c.about.founder.name}`,
     "",
-    `${c.about.founder.role}. ${c.about.founder.bio}`,
+    `${c.about.founder.role}. ${c.about.founder.bio.join(" ")}`,
     "",
     `## ${c.contact.heading}`,
     "",
-    `${c.contact.promptLine1} ${c.contact.promptLine2}`,
+    c.contact.prompt,
     "",
     `- ${c.contact.addressLabel}: ${c.company.address.join(", ")}`,
     `- ${c.contact.emailLabel}: ${c.company.email}`,

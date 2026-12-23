@@ -1,0 +1,2 @@
+{"type":"user","timestamp":"2026-11-08T10:00:00.000Z","message":{"role":"user","content":"İş: eski-is"}}
+{"type":"assistant","requestId":"rO1","timestamp":"2026-11-01T10:00:00.000Z","version":"9.9.9","message":{"id":"mrO1","role":"assistant","model":"claude-opus-5-5","usage":{"input_tokens":1,"output_tokens":1,"cache_read_input_tokens":100,"cache_creation_input_tokens":100,"cache_creation":{"ephemeral_5m_input_tokens":100,"ephemeral_1h_input_tokens":0}},"content":[{"type":"text","text":"x"}]}}

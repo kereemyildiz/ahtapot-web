@@ -6,7 +6,7 @@ import { Words } from "@/components/motion/Words";
 import { FounderMark } from "./FounderMark";
 import { Pillars } from "./Pillars";
 
-type Founder = { label: string; name: string; role: string; bio: string };
+type Founder = { label: string; name: string; role: string; bio: string[] };
 type Pillar = { title: string; text: string };
 
 /**
@@ -18,6 +18,7 @@ export async function About() {
   const facts = t.raw("facts") as { label: string; value: string }[];
   const pillars = t.raw("pillars") as Pillar[];
   const founder = t.raw("founder") as Founder;
+  const body = t.raw("body") as string[];
 
   return (
     <section id="hakkimizda" aria-labelledby="hakkimizda-title" className="frame py-[clamp(7rem,14vw,13rem)]">
@@ -32,9 +33,11 @@ export async function About() {
           <LogoMark className="mt-1 h-[clamp(3.5rem,2.5rem+3vw,6rem)] w-auto shrink-0" strokeWidth={34} gradientId="logo-about" />
           <div className="min-w-0">
             <ScrubText className="max-w-[34ch] text-[clamp(1.4rem,0.9rem+1.6vw,2.35rem)] leading-[1.25] tracking-[-0.01em] text-ink" text={t("lead")} />
-            <p data-reveal="" className="mt-8 max-w-[52ch] text-lead leading-snug text-muted">
-              {t("body")}
-            </p>
+            <div data-reveal="" className="mt-8 max-w-[52ch] space-y-5 text-lead leading-snug text-muted">
+              {body.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -66,9 +69,11 @@ export async function About() {
           <p data-reveal="" className="mt-3 text-body text-accent">
             {founder.role}
           </p>
-          <p data-reveal="" className="mt-8 max-w-[46ch] text-lead leading-snug text-ink/90">
-            {founder.bio}
-          </p>
+          <div data-reveal="" className="mt-8 max-w-[46ch] space-y-4 text-lead leading-snug text-ink/90">
+            {founder.bio.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
         </div>
       </div>
     </section>

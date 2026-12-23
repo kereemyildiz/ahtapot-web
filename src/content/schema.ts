@@ -61,26 +61,56 @@ const SIMULATOR_KEYS = [
   "chartTitle", "chartTemp", "chartSet", "panelHint", "panelHintSlides", "disclaimer",
 ] as const;
 
+// Form konuları; anahtarlar lib/contact/validate.ts → REQUEST_TYPE_KEY ile aynı.
 const requestTypeRecord = z
   .object({
+    genel: z.string(),
     urunBilgisi: z.string(),
+    urunTemini: z.string(),
+    teknikDestek: z.string(),
     demo: z.string(),
     distributorluk: z.string(),
+    isBirligi: z.string(),
     isBasvurusu: z.string(),
     diger: z.string(),
   })
   .strict();
 
+const productSectionSchema = z
+  .object({
+    heading: z.string(),
+    body: z.array(z.string()).optional(),
+    items: z.array(z.string()).optional(),
+    // Sırası anlamlı adımlar (kullanım akışı gibi); <ol> olarak çizilir.
+    steps: z.array(z.string()).optional(),
+    specs: z.array(z.object({ label: z.string(), value: z.string() }).strict()).optional(),
+    // Soru-cevap; sayfada <details>, yapılandırılmış veride FAQPage.
+    faq: z.array(z.object({ q: z.string(), a: z.string() }).strict()).optional(),
+    // Bölümün altında küçük not (kaynak, sınırlama).
+    note: z.string().optional(),
+  })
+  .strict();
+export type ProductSection = z.infer<typeof productSectionSchema>;
+
 const productCopySchema = z
   .object({
     name: z.string(),
+    // Adın altındaki kısa tür satırı (ör. "Dijital Patoloji Yazılımı").
+    subtitle: z.string().optional(),
     tagline: z.string(),
     // Ürün sayfasının arama sonucu: başlık (yoksa ad) ve açıklama (yoksa tagline).
     metaTitle: z.string().optional(),
     metaDescription: z.string().optional(),
+    // Paragraflar.
+    description: z.array(z.string()).min(1),
+    // Özellik listesinin başlığı ürüne göre değişebilir (yoksa product.featuresHeading).
+    featuresHeading: z.string().optional(),
     // TODO(mock-data): gerçek spesifikasyon değil, nitel özellikler.
-    description: z.string(),
     features: z.array(z.string()),
+    // Etkileşimin (simülatör, görüntüleyici) hemen üstünde, nasıl kullanılacağını söyleyen tek satır.
+    interactionNote: z.string().optional(),
+    // Ana metinden ayrı bilgilendirme kutusu (ör. tanısal kullanım sınırı).
+    notice: z.string().optional(),
     // assets.gallery ile aynı sırada, görsel başına bir açıklama.
     screens: z.array(z.string()),
     // assets.compare varsa: mikroskop ↔ dijital karşılaştırmasının metinleri.
@@ -96,6 +126,9 @@ const productCopySchema = z
       })
       .strict()
       .optional(),
+    // Ürün sayfasında sergiden sonra gelen düz metin bölümleri (arama motoru ve okuyucu için).
+    // Her bölüm bir h2; içinde paragraf, madde, sıralı adım, özellik tablosu ya da SSS olabilir.
+    sections: z.array(productSectionSchema).optional(),
   })
   .strict();
 
@@ -233,14 +266,19 @@ export const localeContentSchema = z
     product: z
       .object({
         heading: z.string(),
-        intro: z.string(),
         statusAvailable: z.string(),
         // Bu rozet gizlenemez, küçültülemez, opsiyonel değildir.
         inDevelopmentBadge: z.string(),
-        layersLabel: z.string(),
         detailsCta: z.string(),
-        quoteCta: z.string(),
+        // Satıştaki ürün: distribütör listesi (content/distributors.json) ya da boşsa iletişim formu.
+        distributorCta: z.string(),
         demoCta: z.string(),
+        // Ürün sayfasında: satışın distribütörler aracılığıyla yapıldığı notu.
+        supply: z.object({ heading: z.string(), body: z.string() }).strict(),
+        // Distribütör paneli etiketleri.
+        distributors: z
+          .object({ heading: z.string(), close: z.string(), phone: z.string(), email: z.string(), website: z.string() })
+          .strict(),
         dragHint: z.string(),
         featuresHeading: z.string(),
         backToProducts: z.string(),
@@ -255,8 +293,9 @@ export const localeContentSchema = z
     about: z
       .object({
         heading: z.string(),
+        // Okudukça yanan ilk paragraf; body onu izleyen paragraflar.
         lead: z.string(),
-        body: z.string(),
+        body: z.array(z.string()),
         facts: z.array(z.object({ label: z.string(), value: z.string() }).strict()),
         pillars: z.array(z.object({ title: z.string(), text: z.string() }).strict()),
         founder: z
@@ -264,7 +303,7 @@ export const localeContentSchema = z
             label: z.string(),
             name: z.string(),
             role: z.string(),
-            bio: z.string(),
+            bio: z.array(z.string()).min(1),
           })
           .strict(),
       })
@@ -272,8 +311,7 @@ export const localeContentSchema = z
     contact: z
       .object({
         heading: z.string(),
-        promptLine1: z.string(),
-        promptLine2: z.string(),
+        prompt: z.string(),
         next: z.string(),
         detailsHeading: z.string(),
         addressLabel: z.string(),
@@ -289,11 +327,12 @@ export const localeContentSchema = z
           })
           .strict(),
         requestTypes: requestTypeRecord,
-        // Buton metni ne olacağını söyler; konuya göre değişir.
-        submitByType: requestTypeRecord,
+        // Tek, sabit gönderim düğmesi (kullanıcı kararı 2026-12-23).
+        submit: z.string(),
         consent: z.object({ label: z.string(), linkText: z.string() }).strict(),
         submitting: z.string(),
-        success: z.object({ title: z.string(), body: z.string() }).strict(),
+        // Yanıt süresi taahhüdü yok (2026-12-23); body boş kalabilir.
+        success: z.object({ title: z.string(), body: z.string().optional() }).strict(),
         errors: z
           .object({
             nameRequired: z.string(),
@@ -469,3 +508,25 @@ export const productSchema = z
   .strict();
 
 export type Product = z.infer<typeof productSchema>;
+
+// ---------------------------------------------------------------------------
+// content/distributors.json — ürün başına distribütörler. Liste boşsa ürünün
+// "Distribütör Bilgisi" düğmesi iletişim formunu "Ürün temini" konusuyla açar;
+// bir ürüne eşleşen kayıt varsa aynı düğme listeyi panelde gösterir.
+// Gerçek olmayan kayıt eklenmez.
+// ---------------------------------------------------------------------------
+
+export const distributorSchema = z
+  .object({
+    name: z.string().min(1),
+    country: z.string().min(1),
+    region: z.string().optional(),
+    phone: z.string().optional(),
+    email: z.string().email().optional(),
+    website: z.string().url().optional(),
+    // Ürün slug'ları (content/products/<slug>.json).
+    products: z.array(z.string()).min(1),
+  })
+  .strict();
+export const distributorsSchema = z.array(distributorSchema);
+export type Distributor = z.infer<typeof distributorSchema>;
