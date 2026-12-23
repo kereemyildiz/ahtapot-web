@@ -7,7 +7,7 @@ import { Icon } from "@/components/brand/Icon";
 import { ContactSuccess } from "./ContactSuccess";
 import type { LocaleContent } from "@/content/schema";
 import { CONTACT_EVENT } from "@/lib/contact/request";
-import { REQUEST_TYPES as TYPES, REQUEST_TYPE_KEY as TYPE_KEY, isRequestType, validateContact, type FieldCodes, type RequestType } from "@/lib/contact/validate";
+import { DEFAULT_REQUEST_TYPE, REQUEST_TYPES as TYPES, REQUEST_TYPE_KEY as TYPE_KEY, isRequestType, validateContact, type FieldCodes, type RequestType } from "@/lib/contact/validate";
 
 type Labels = LocaleContent["contact"];
 type FieldErrors = Partial<Record<keyof FieldCodes, string>>;
@@ -16,7 +16,7 @@ export function ContactForm({ labels: t, kvkkHref }: { labels: Labels; kvkkHref:
   const tErr = t.errors;
   const searchParams = useSearchParams();
   const fromUrl = searchParams.get("tur");
-  const [type, setType] = useState<RequestType>(isRequestType(fromUrl) ? fromUrl : "urun-bilgisi");
+  const [type, setType] = useState<RequestType>(isRequestType(fromUrl) ? fromUrl : DEFAULT_REQUEST_TYPE);
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -269,7 +269,7 @@ export function ContactForm({ labels: t, kvkkHref }: { labels: Labels; kvkkHref:
 
       <div className="flex flex-wrap items-center gap-5">
         <button type="submit" disabled={status === "submitting"} className="btn btn-primary min-h-14 px-7 text-[1.0625rem] disabled:opacity-60">
-          {status === "submitting" ? t.submitting : t.submitByType[TYPE_KEY[type]]}
+          {status === "submitting" ? t.submitting : t.submit}
           <Icon name="arrowRight" className="size-[1.1rem]" strokeWidth={2} />
         </button>
         <p className="max-w-[36ch] text-small text-muted">{t.next}</p>

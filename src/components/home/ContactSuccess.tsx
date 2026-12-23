@@ -9,7 +9,7 @@ import { useLenisContext } from "@/components/providers/LenisContext";
  * panel görünmüyorsa ekrana kaydırılır ve odak ona taşınır (gönder düğmesi
  * DOM'dan çıktı). Giriş: perde alttan açılır, onay işareti kendini çizer.
  */
-export function ContactSuccess({ title, body }: { title: string; body: string }) {
+export function ContactSuccess({ title, body }: { title: string; body?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const { lenisRef } = useLenisContext();
 
@@ -55,9 +55,11 @@ export function ContactSuccess({ title, body }: { title: string; body: string })
         <p data-success-text="" className="font-display text-[clamp(1.6rem,1.1rem+1.5vw,2.6rem)] font-medium tracking-[-0.03em]">
           {title}
         </p>
-        <p data-success-text="" className="mt-3 text-lead text-ink/90">
-          {body}
-        </p>
+        {body ? (
+          <p data-success-text="" className="mt-3 text-lead text-ink/90">
+            {body}
+          </p>
+        ) : null}
       </div>
     </div>
   );

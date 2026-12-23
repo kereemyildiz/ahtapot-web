@@ -2,23 +2,36 @@
 // taşımamak için. Kurallar ve hata kodları schema.ts'teki zod şemasıyla
 // birebir aynı; asıl doğrulama yine sunucuda (route.ts) zod ile yapılır.
 
+// Sıra formdaki sırayla aynı. Anlamı aynı kalan eski anahtarlar korundu
+// (ör. "is-basvurusu" = Kariyer ve staj); paylaşılan bağlantılar bozulmasın.
 export const REQUEST_TYPES = [
+  "genel",
   "urun-bilgisi",
-  "distributorluk",
+  "urun-temini",
+  "teknik-destek",
   "demo",
+  "distributorluk",
+  "is-birligi",
   "is-basvurusu",
   "diger",
 ] as const;
 export type RequestType = (typeof REQUEST_TYPES)[number];
 
+/** Konu seçilmeden açılan formun konusu. */
+export const DEFAULT_REQUEST_TYPE: RequestType = "genel";
+
 // Talep türü (URL/şema) → içerik anahtarı (`contact.requestTypes`).
-export const REQUEST_TYPE_KEY: Record<RequestType, "urunBilgisi" | "demo" | "distributorluk" | "isBasvurusu" | "diger"> = {
+export const REQUEST_TYPE_KEY = {
+  genel: "genel",
   "urun-bilgisi": "urunBilgisi",
+  "urun-temini": "urunTemini",
+  "teknik-destek": "teknikDestek",
   demo: "demo",
   distributorluk: "distributorluk",
+  "is-birligi": "isBirligi",
   "is-basvurusu": "isBasvurusu",
   diger: "diger",
-};
+} as const satisfies Record<RequestType, string>;
 
 export type ContactValues = {
   name: string;
