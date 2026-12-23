@@ -1,15 +1,16 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import type { MouseEvent } from "react";
 import Link from "next/link";
-import { Icon, LAYER_ICON } from "@/components/brand/Icon";
+import { Icon } from "@/components/brand/Icon";
 import type { AppLocale } from "@/i18n/routing";
 import { localeHref } from "@/i18n/href";
-import { PRODUCT_LAYERS, type ProductLayer } from "@/content/constants";
-import type { Product } from "@/content/schema";
+import type { Distributor, Product } from "@/content/schema";
 import { ProductInteractionView, type InteractionLabels } from "./ProductInteractionView";
 import { useLenisContext } from "@/components/providers/LenisContext";
 import { selectContactType } from "@/lib/contact/request";
+import type { RequestType } from "@/lib/contact/validate";
+import { DistributorPanel, type DistributorLabels } from "./DistributorPanel";
 import dynamic from "next/dynamic";
 import type { CompareCopy } from "./ScopeCompare";
 
@@ -21,9 +22,15 @@ const ScopeCompare = dynamic(() => import("./ScopeCompare").then((m) => m.ScopeC
 
 export type ExhibitCopy = {
   name: string;
+  subtitle?: string;
   tagline: string;
-  description: string;
+  description: string[];
+  featuresHeading?: string;
   features: string[];
+  /** Etkileşimin üstünde, nasıl kullanılacağını söyleyen satır. */
+  interactionNote?: string;
+  /** Ana metinden ayrı bilgilendirme (ör. tanısal kullanım sınırı). */
+  notice?: string;
   /** assets.compare varsa: mikroskop ↔ dijital karşılaştırmasının metinleri. */
   compare?: CompareCopy;
 };
@@ -31,12 +38,12 @@ export type ExhibitCopy = {
 export type ExhibitUi = {
   statusAvailable: string;
   inDevelopmentBadge: string;
-  layersLabel: string;
   detailsCta: string;
-  quoteCta: string;
+  distributorCta: string;
   demoCta: string;
   featuresHeading: string;
-  layerNames: Record<ProductLayer, string>;
+  supply: { heading: string; body: string };
+  distributors: DistributorLabels;
   interaction: InteractionLabels;
 };
 
@@ -45,28 +52,35 @@ type ProductExhibitProps = {
   product: Product;
   copy: ExhibitCopy;
   ui: ExhibitUi;
+  /** Bu ürünü satan distribütörler (content/distributors.json). */
+  distributors: Distributor[];
   flip?: boolean;
   headingLevel?: "h1" | "h2" | "h3";
   showDetailsLink?: boolean;
 };
 
 /**
- * Tek ürün, ışıklı bir sergi objesi gibi. Her şey veriden türer: rozet
- * `status`'tan, etkileşim `interaction`'dan, katman satırı `layers`'tan.
- * Katman satırındaki bir katmanın üstüne gelince model o katmanı gösterir.
+ * Tek ürün, ışıklı bir sergi objesi gibi. Her şey veriden türer: rozet ve
+ * birincil düğme `status`'tan, etkileşim `interaction`'dan. Satıştaki ürünün
+ * düğmesi "Distribütör Bilgisi": eşleşen distribütör varsa listeyi açar,
+ * yoksa iletişim formunu "Ürün temini" konusuyla açar. Geliştirilen ürünün
+ * düğmesi "Demo Talebi". (Katman çipleri 2026-12-23'te kaldırıldı; `layers`
+ * verisi şemada duruyor.)
  */
 export function ProductExhibit({
   locale,
   product,
   copy,
   ui,
+  distributors,
   flip = false,
   headingLevel: Heading = "h3",
   showDetailsLink = true,
 }: ProductExhibitProps) {
-  const [active, setActive] = useState<ProductLayer | null>(null);
   const inDevelopment = product.status === "in-development";
-  const requestType = inDevelopment ? "demo" : "urun-bilgisi";
+  const requestType: RequestType = inDevelopment ? "demo" : "urun-temini";
+  const showPanel = !inDevelopment && distributors.length > 0;
+  const showSupply = !showDetailsLink && !inDevelopment;
   const { scrollToId } = useLenisContext();
 
   // Ana sayfada form aynı sayfada: konuyu seç, forma kaydır. Detay
@@ -82,7 +96,8 @@ export function ProductExhibit({
     <article id={`urun-${product.slug}`}>
       <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <div data-reveal="" className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
-          <ProductInteractionView product={product} labels={ui.interaction} activeLayer={active} />
+          {copy.interactionNote && <p className="mb-4 max-w-[60ch] text-body text-ink/90">{copy.interactionNote}</p>}
+          <ProductInteractionView product={product} labels={ui.interaction} />
         </div>
 
         <div className={`lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
@@ -103,51 +118,27 @@ export function ProductExhibit({
               <Heading className="font-display text-[clamp(2.1rem,1.4rem+2vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-balance">
                 {copy.name}
               </Heading>
+              {copy.subtitle && <p className="mt-3 text-body font-medium text-ink/90">{copy.subtitle}</p>}
               <p className="mt-4 text-lead leading-snug text-muted">{copy.tagline}</p>
             </div>
           </div>
 
-          <div data-reveal="" className="mt-8">
-            <p className="text-small text-muted">{ui.layersLabel}</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {PRODUCT_LAYERS.map((layer) => {
-                const included = product.layers.includes(layer);
-                return (
-                  <li key={layer}>
-                    {included ? (
-                      <button
-                        type="button"
-                        onPointerEnter={() => setActive(layer)}
-                        onPointerLeave={() => setActive(null)}
-                        onFocus={() => setActive(layer)}
-                        onBlur={() => setActive(null)}
-                        onClick={() => setActive((v) => (v === layer ? null : layer))}
-                        aria-pressed={active === layer}
-                        className={`inline-flex items-center gap-2 px-3 py-2 text-small font-medium transition-colors duration-200 ${
-                          active === layer ? "bg-accent text-accent-ink" : "bg-surface-2 text-ink hover:bg-ink hover:text-ground"
-                        }`}
-                      >
-                        <Icon name={LAYER_ICON[layer]} className={`size-4 ${active === layer ? "text-accent-ink" : "text-accent"}`} />
-                        {ui.layerNames[layer]}
-                      </button>
-                    ) : (
-                      <span className="inline-flex items-center gap-2 px-3 py-2 text-small text-muted line-through decoration-muted/60">
-                        <Icon name={LAYER_ICON[layer]} className="size-4 opacity-60" />
-                        {ui.layerNames[layer]}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+          <div data-reveal="" className="mt-8 space-y-4">
+            {copy.description.map((p) => (
+              <p key={p} className="text-body text-ink/90">
+                {p}
+              </p>
+            ))}
           </div>
 
-          <p data-reveal="" className="mt-8 text-body text-ink/90">
-            {copy.description}
-          </p>
+          {copy.notice && (
+            <p data-reveal="" role="note" className="mt-6 border-l-2 border-periwinkle/40 pl-4 text-small text-muted">
+              {copy.notice}
+            </p>
+          )}
 
           <div data-reveal="" className="mt-8">
-            <p className="text-small text-muted">{ui.featuresHeading}</p>
+            <p className="text-small text-muted">{copy.featuresHeading ?? ui.featuresHeading}</p>
             <ul className="mt-3 grid gap-2">
               {copy.features.map((f) => (
                 <li key={f} className="flex gap-3 text-body">
@@ -158,19 +149,31 @@ export function ProductExhibit({
             </ul>
           </div>
 
-          <div data-reveal="" className="mt-10 flex flex-wrap gap-3">
-            <Link
-              href={localeHref(locale, `/?tur=${requestType}#iletisim`)}
-              onClick={onRequest}
-              className="btn btn-primary group"
-            >
-              {inDevelopment ? ui.demoCta : ui.quoteCta}
-              <Icon name="arrowRight" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2} />
-            </Link>
+          {/* Ürün sayfasında: satış distribütörler aracılığıyla (yalnız satıştaki ürün). */}
+          {showSupply && (
+            <div data-reveal="" className="mt-10">
+              <p className="font-display text-[1.25rem] font-medium tracking-[-0.02em]">{ui.supply.heading}</p>
+              <p className="mt-2 max-w-[44ch] text-body text-ink/90">{ui.supply.body}</p>
+            </div>
+          )}
+
+          <div data-reveal="" className={`${showSupply ? "mt-6" : "mt-10"} flex flex-wrap gap-3`}>
+            {showPanel ? (
+              <DistributorPanel label={ui.distributorCta} productName={copy.name} distributors={distributors} labels={ui.distributors} />
+            ) : (
+              <Link
+                href={localeHref(locale, `/?tur=${requestType}#iletisim`)}
+                onClick={onRequest}
+                className="btn btn-primary group"
+              >
+                {inDevelopment ? ui.demoCta : ui.distributorCta}
+                <Icon name="arrowRight" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2} />
+              </Link>
+            )}
             {showDetailsLink && (
               <Link href={localeHref(locale, `/urunler/${product.slug}`)} className="btn btn-quiet">
                 {ui.detailsCta}
-                {/* Bağlantı metni ürünün adını da taşısın: ekran okuyucu ve arama motoru "Ürünü inceleyin" değil, hangi ürün olduğunu okur. */}
+                {/* Bağlantı metni ürünün adını da taşısın: ekran okuyucu ve arama motoru "Ürünü İncele" değil, hangi ürün olduğunu okur. */}
                 <span className="sr-only">: {copy.name}</span>
                 <Icon name="arrowUpRight" className="size-4" strokeWidth={2} />
               </Link>

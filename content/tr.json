@@ -1,9 +1,12 @@
 {
   "meta": {
     "siteTitle": "Ahtapot Tıbbi Teknolojiler",
-    "homeTitle": "Ahtapot Tıbbi Teknolojiler · Yerli tıbbi cihaz tasarımı ve üretimi",
-    "siteDescription": "Ahtapot Tıbbi Teknolojiler İstanbul'da medikal cihaz tasarlıyor ve üretiyor. Cihazın mekanik tasarımını, elektroniğini, gömülü yazılımını ve uygulama yazılımını kendi mühendisleri yapıyor.",
-    "llms": { "pages": "Sayfalar", "fullText": "Sitenin tüm metni (Türkçe ve İngilizce)" },
+    "homeTitle": "Ahtapot Tıbbi Teknolojiler | Tıbbi Cihaz Tasarımı ve Üretimi",
+    "siteDescription": "Ahtapot Tıbbi Teknolojiler, Türkiye'de tıbbi cihazlar tasarlayan ve üreten İstanbul merkezli bir teknoloji şirketidir.",
+    "llms": {
+      "pages": "Sayfalar",
+      "fullText": "Sitenin tüm metni (Türkçe ve İngilizce)"
+    },
     "knowsAbout": [
       "Tıbbi cihaz tasarımı",
       "Medikal cihaz üretimi",
@@ -20,17 +23,23 @@
     "legalName": "Ahtapot Tıbbi Teknolojiler A.Ş.",
     "shortName": "Ahtapot",
     "brandSub": "Tıbbi Teknolojiler",
-    "address": ["Ahmet Yesevi Mah. Kerem Sok.", "A Blok No:9 İç Kapı No:404", "34903 Pendik/İstanbul"],
+    "address": [
+      "Ahmet Yesevi Mah. Kerem Sok.",
+      "A Blok No: 9 İç Kapı No: 404",
+      "34903 Pendik / İstanbul"
+    ],
     "email": "info@ahtapot.ink",
     "phone": "",
-    "sameAs": ["https://teknopolistanbul.com/firma/ahtapot-tibbi-teknolojiler-a-s/"]
+    "sameAs": [
+      "https://teknopolistanbul.com/firma/ahtapot-tibbi-teknolojiler-a-s/"
+    ]
   },
   "nav": {
-    "kabiliyet": "Çözümler",
-    "urunler": "Ürünler",
+    "kabiliyet": "Çalışma Alanlarımız",
+    "urunler": "Ürünlerimiz",
     "hakkimizda": "Hakkımızda",
     "iletisim": "İletişim",
-    "cta": "Görüşme talep edin",
+    "cta": "İletişim",
     "menu": "Menü",
     "close": "Kapat",
     "skip": "İçeriğe geç",
@@ -42,10 +51,10 @@
     "navLabel": "Ana menü"
   },
   "hero": {
-    "title": "Tıbbi cihaz, uçtan uca.",
-    "lead": "Klinikte tarif edilen bir ihtiyacı sahada çalışan bir cihaza dönüştürüyoruz.",
-    "primaryCta": "Görüşme talep edin",
-    "secondaryCta": "Ürünleri inceleyin",
+    "title": "Tıbbi cihaz tasarımı ve üretimi",
+    "lead": "Türkiye'de tıbbi cihazlar geliştiriyor ve üretiyoruz. Ürünlerimizin mekanik, elektronik ve yazılım tasarımlarını kendi bünyemizde gerçekleştiriyoruz.",
+    "primaryCta": "Ürünlerimiz",
+    "secondaryCta": "İletişim",
     "visualAlt": "Ahtapot logosundaki meander işareti. Dört kolu mekanik, elektronik, gömülü yazılım ve uygulama katmanlarına uzanıyor.",
     "callouts": {
       "mekanik": "Gövde ve mekanizma",
@@ -62,61 +71,61 @@
     "saha": "Saha"
   },
   "capability": {
-    "heading": "Çözümler",
+    "heading": "Çalışma Alanlarımız",
     "progressLabel": "Katman",
     "items": {
       "mekanik": {
-        "title": "Mekanik tasarım",
-        "sentence": "Bir gövdeyi çizerken nasıl üretileceğini ve servis için nasıl açılacağını da düşünüyoruz.",
+        "title": "Mekanik Tasarım",
+        "sentence": "Cihazlarımızın mekanik tasarımlarını kendi bünyemizde yapıyoruz. Malzeme seçimi, üretim yöntemleri ve kullanım kolaylığını tasarım sürecinin başından itibaren değerlendiriyoruz.",
         "deliverables": [
-          "3B CAD modelleme",
-          "Teknik resim ve toleranslandırma",
-          "Prototip ve üretim hazırlığı"
+          "Üç boyutlu modelleme",
+          "Teknik çizim",
+          "Prototip üretimi"
         ],
         "caption": "3B CAD modeli ve ölçülendirme (örnek gövde)",
         "alt": "CAD çalışma alanında dönen bir cihaz gövdesinin tel kafes modeli, ölçü çizgileri, model ağacı ve komut satırı."
       },
       "elektronik": {
-        "title": "Elektronik tasarım",
-        "sentence": "Kartı, gövdenin içinde nereye oturacağını bilerek çiziyoruz.",
+        "title": "Elektronik Tasarım",
+        "sentence": "Cihazlarımızın ihtiyaçlarına göre elektronik devreler tasarlıyor, prototiplerini üretiyor ve test ediyoruz.",
         "deliverables": [
-          "Şematik tasarım",
-          "PCB yerleşimi",
-          "Prototip kart ve test"
+          "Devre tasarımı",
+          "Baskı devre tasarımı (PCB)",
+          "Prototip ve test"
         ],
         "caption": "Kart yerleşimi ve iz yönlendirme (örnek kart)",
         "alt": "Kart tasarım aracında bileşen yerleşimi, iki bakır katman, yönlendirilen izler ve kural denetimi."
       },
       "gomulu": {
-        "title": "Gömülü yazılım",
-        "sentence": "Cihazın işlemcisinde çalışan kodu biz yazıyoruz. Bir sensör beklenmedik bir değer verdiğinde ne olacağına da bu kodda karar veriyoruz.",
+        "title": "Gömülü Yazılım",
+        "sentence": "Sensörlerden veri alınması, cihazın kontrolü ve güvenlik fonksiyonları için gerekli yazılımları geliştiriyoruz.",
         "deliverables": [
+          "Mikrodenetleyici yazılımları",
           "Kontrol algoritmaları",
-          "Donanım sürücüleri",
-          "Güvenlik kilitleri"
+          "Donanım sürücüleri"
         ],
         "caption": "Kontrol yazılımı, hata ayıklama ve canlı veri (örnek)",
         "alt": "Kod editöründe adım adım çalışan bir kontrol döngüsü, değişken izleme paneli, seri terminal ve canlı sıcaklık grafiği."
       },
       "uygulama": {
-        "title": "Uygulama yazılımı",
-        "sentence": "Ekranları, onları kullanacak kişiyle birlikte tasarlıyoruz.",
+        "title": "Uygulama Yazılımı",
+        "sentence": "Cihaz arayüzleri ve sağlık alanına yönelik yazılımlar geliştiriyoruz. Tasarım sürecinde kullanıcıların alışkanlıklarını ve ihtiyaçlarını dikkate alıyoruz.",
         "deliverables": [
-          "Cihaz arayüzü",
-          "Web uygulaması",
-          "Veri ve vaka yönetimi"
+          "Kullanıcı arayüzleri",
+          "Web uygulamaları",
+          "Veri yönetimi"
         ],
         "caption": "AhtaPatolog: galeri, inceleme ve karşılaştırma ekranları",
         "alt": "AhtaPatolog arayüzünden üç ekran: slayt galerisi, işaretleme araçlarıyla açılmış bir doku kesiti ve iki slaytın yan yana karşılaştırması."
       },
       "saha": {
-        "title": "Saha desteği",
-        "sentence": "Cihazı yerinde kuruyor ve kullanacak kişilere tanıtıyoruz. Bakımını ve yazılım güncellemelerini de biz yapıyoruz.",
+        "title": "Teknik Destek",
+        "sentence": "Ürünlerimizin kurulumu, kullanımı, bakımı ve onarımı konusunda teknik destek sağlıyoruz.",
         "deliverables": [
           "Kurulum",
-          "Eğitim",
-          "Bakım",
-          "Güncelleme"
+          "Kullanıcı eğitimi",
+          "Bakım ve onarım",
+          "Yazılım güncellemeleri"
         ],
         "caption": "Sahadaki cihazlar: uzaktan izleme, bakım ve güncelleme (temsili)",
         "alt": "Bir sağlık kuruluşundaki farklı tıbbi cihazlar ve onları servis merkezine bağlayan izleme hatları. Cihazlarda sırayla kurulum, eğitim, kalibrasyon ve güncelleme adımları görünüyor."
@@ -199,18 +208,27 @@
     }
   },
   "product": {
-    "heading": "Ürünler",
-    "intro": "Her ürünün hangi katmanlardan oluştuğunu adının altında görebilirsiniz.",
-    "statusAvailable": "Piyasada",
-    "inDevelopmentBadge": "Geliştirme aşamasında",
-    "layersLabel": "Üründeki katmanlar",
-    "detailsCta": "Ürünü inceleyin",
-    "quoteCta": "Teklif isteyin",
-    "demoCta": "Demo talep edin",
+    "heading": "Ürünlerimiz",
+    "statusAvailable": "Üretimde",
+    "inDevelopmentBadge": "Geliştiriliyor",
+    "detailsCta": "Ürünü İncele",
+    "distributorCta": "Distribütör Bilgisi",
+    "demoCta": "Demo Talebi",
+    "supply": {
+      "heading": "Ürün Temini",
+      "body": "Ürünlerimizin satışı distribütörlerimiz aracılığıyla gerçekleştirilmektedir."
+    },
+    "distributors": {
+      "heading": "Distribütör Bilgisi",
+      "close": "Kapat",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "website": "Web sitesi"
+    },
     "dragHint": "Sürükleyerek döndürün",
     "featuresHeading": "Özellikler",
     "backToProducts": "Ürünlere dön",
-    "screensHeading": "Ekranlar",
+    "screensHeading": "Ekran Görüntüleri",
     "modelAlt": "SB-9K doku yüzdürme su banyosunun döndürülebilir çizimi.",
     "viewer": {
       "sampleNote": "Gerçek bir H&E preparatından 6144 × 6144 piksellik kesit.",
@@ -283,19 +301,25 @@
   },
   "products": {
     "su-banyosu": {
-      "name": "SB-9K doku yüzdürme su banyosu",
-      "tagline": "Mikrotomdan alınan parafin kesitlerini sabit sıcaklıktaki su yüzeyinde gererek lama alınmaya hazırlar.",
+      "name": "SB-9K Doku Yüzdürme Su Banyosu",
+      "tagline": "Histopatoloji laboratuvarlarında parafin kesitlerin su yüzeyinde açılması ve lama alınması amacıyla geliştirilmiştir.",
       "metaTitle": "SB-9K patoloji su banyosu · doku yüzdürme banyosu",
       "metaDescription": "Patoloji ve histoloji laboratuvarları için doku yüzdürme su banyosu. Parafin kesitlerini sabit sıcaklıktaki su yüzeyinde gerer. Mat siyah teflon hazne, LED aydınlatma ve PID kontrol.",
-      "description": "Histopatoloji laboratuvarları için doku yüzdürme su banyosu. Birkaç mikron kalınlığındaki yarı saydam kesiti, mat siyah teflon kaplı alüminyum haznenin koyu zemininde rahatça görürsünüz. LED aydınlatma kırışıklıkları izlemeyi kolaylaştırır. Haznenin altındaki silikon ısıtıcıyı bir PID kontrolcü yönetir. Simülasyonda ayarı değiştirip kesitin nasıl açıldığını izleyebilir, kesiti lama alabilirsiniz.",
-      "features": [
-        "PID sıcaklık kontrolü ve dijital LED ekran",
-        "Mat siyah teflon kaplı alüminyum hazne",
-        "Hazne altında, ısı transfer plakasına bağlı silikon ısıtıcı",
-        "LED aydınlatma",
-        "Rezistansı koruyan ikincil güvenlik termostatı",
-        "Ortam sıcaklığından 65 °C'ye çalışma aralığı"
+      "description": [
+        "SB-9K, sıcaklığı ayarlanabilen bir doku yüzdürme su banyosudur.",
+        "Mat siyah haznesi ve LED aydınlatması sayesinde ince doku kesitlerinin su yüzeyinde kolaylıkla görülmesini sağlar. Dijital sıcaklık kontrolü ile su sıcaklığını ayarlanan değerde tutar."
       ],
+      "featuresHeading": "Teknik Özellikler",
+      "features": [
+        "PID sıcaklık kontrolü",
+        "Dijital sıcaklık göstergesi",
+        "Mat siyah PTFE kaplı alüminyum hazne",
+        "Silikon rezistans",
+        "LED aydınlatma",
+        "Bağımsız emniyet termostatı",
+        "Ortam sıcaklığından 75 °C'ye kadar çalışma aralığı"
+      ],
+      "interactionNote": "Sıcaklığı değiştirerek kesitin su yüzeyinde nasıl açıldığını gözlemleyebilirsiniz.",
       "screens": [],
       "sections": [
         {
@@ -328,7 +352,7 @@
           "note": "Bu değerler genel uygulama önerisidir. Laboratuvarınızın kendi protokolü önceliklidir."
         },
         {
-          "heading": "Teknik özellikler",
+          "heading": "Teknik ayrıntılar",
           "specs": [
             {
               "label": "Hazne",
@@ -344,7 +368,7 @@
             },
             {
               "label": "Çalışma aralığı",
-              "value": "Ortam sıcaklığı – 65 °C"
+              "value": "Ortam sıcaklığı – 75 °C"
             },
             {
               "label": "Aydınlatma",
@@ -417,23 +441,29 @@
     },
     "dijital-patoloji": {
       "name": "AhtaPatolog",
-      "tagline": "Patoloğun incelemesi için görüntüleme, işaretleme ve vaka yönetimi.",
+      "subtitle": "Dijital Patoloji Yazılımı",
+      "tagline": "Dijital patoloji görüntülerinin incelenmesi, işaretlenmesi ve arşivlenmesi için geliştirdiğimiz web tabanlı bir uygulamadır.",
       "metaTitle": "AhtaPatolog dijital patoloji yazılımı · WSI ve SVS görüntüleyici",
-      "metaDescription": "AhtaPatolog, whole-slide (WSI) görüntüleri tarayıcıda açan bir dijital patoloji yazılımı. Patoloğun incelemesi için görüntüleme, işaretleme ve vaka yönetimi sağlar. Geliştirme aşamasında.",
-      "description": "Whole-slide görüntüleri tarayıcıda açar. Patolog dokuyu yüksek büyütmede inceler, işaretler ve vakalarını düzenler. Tanı kararı patoloğa aittir. Yazılım inceleme sürecini destekler.",
-      "features": [
-        "Whole-slide görüntü desteği: SVS, TIFF, NDPI",
-        "Poligon, dikdörtgen ve nokta ile işaretleme",
-        "Vaka ve slayt yönetimi",
-        "İki slaytın eşzamanlı, yan yana karşılaştırılması"
+      "metaDescription": "AhtaPatolog, dijital patoloji görüntülerinin incelenmesi, işaretlenmesi ve arşivlenmesi için geliştirdiğimiz web tabanlı bir uygulamadır. SVS, TIFF ve NDPI dosyalarını tarayıcıda açar. Ürün geliştiriliyor.",
+      "description": [
+        "AhtaPatolog ile dijital preparatları doğrudan internet tarayıcınız üzerinden inceleyebilir, ilgilendiğiniz bölgeleri işaretleyebilir ve farklı preparatları yan yana karşılaştırabilirsiniz.",
+        "Vaka ve preparat yönetimi özellikleriyle görüntülerinizi düzenleyebilir, daha önce yaptığınız işaretlemelere tekrar ulaşabilirsiniz."
       ],
+      "features": [
+        "SVS, TIFF ve NDPI dosya formatı desteği",
+        "Yüksek çözünürlüklü preparat görüntüleme",
+        "Bölge ve nokta işaretleme",
+        "Vaka ve preparat yönetimi",
+        "İki preparatın eş zamanlı karşılaştırılması"
+      ],
+      "notice": "Tanı kararı patoloğa aittir. Yazılım inceleme sürecini destekler.",
       "screens": [
-        "Galeri: yüklenen slaytlar ve işaretleme sayıları",
-        "Karşılaştırma: iki slayt, eşzamanlı gezinmeyle yan yana"
+        "Preparat galerisi",
+        "Karşılaştırmalı inceleme"
       ],
       "compare": {
         "heading": "Mikroskoptan ekrana",
-        "caption": "Doku incelemesi bugün çoğunlukla mikroskop başında, oküler üzerinden yapılıyor. AhtaPatolog aynı kesiti ekrana taşıyor.",
+        "caption": "Aynı doku kesitinin mikroskop ve dijital ortamda nasıl göründüğünü karşılaştırın.",
         "microscopeLabel": "Mikroskop · oküler görüntü",
         "digitalLabel": "AhtaPatolog · dijital slayt",
         "microscopeAlt": "Aynı doku kesitinin mikroskop okülerinden görüldüğü gibi temsili, dairesel görünümü.",
@@ -486,7 +516,7 @@
             },
             {
               "q": "AhtaPatolog bugün kullanılabilir mi?",
-              "a": "AhtaPatolog geliştirme aşamasında. Demo için iletişim formundan talep iletebilirsiniz."
+              "a": "AhtaPatolog geliştiriliyor. Demo için iletişim formundan talep iletebilirsiniz."
             },
             {
               "q": "Hangi slayt tarayıcılarla çalışır?",
@@ -507,81 +537,88 @@
   },
   "about": {
     "heading": "Hakkımızda",
-    "lead": "Ahtapot Tıbbi Teknolojiler'i bir hekim kurdu. Amacı, hastanelerin ve laboratuvarların bugün yurt dışından aldığı tıbbi cihazları Türkiye'de tasarlayıp üretmek.",
-    "body": "Cihazlarımızı kendimiz geliştirdiğimiz için çizimleri de kaynak kodu da bizde. Bir parçayı değiştirmek ya da güncelleme çıkarmak için başka bir firmayı beklemiyoruz.",
+    "lead": "Ahtapot Tıbbi Teknolojiler, tıbbi cihazların Türkiye'de tasarlanması ve üretilmesi amacıyla İstanbul'da kuruldu.",
+    "body": [
+      "Sağlık alanında kullanılan pek çok cihazı kendi imkânlarımızla geliştirebileceğimize inanıyoruz. Bu doğrultuda mekanik tasarım, elektronik ve yazılım alanlarında çalışmalar yürütüyoruz.",
+      "İlk çalışmalarımıza patoloji laboratuvarlarında kullanılan cihazlarla başladık. Zaman içerisinde farklı tıp alanlarına yönelik ürünler de geliştirmeyi hedefliyoruz.",
+      "Araştırma ve geliştirme faaliyetlerimizi Sağlık Bilimleri Üniversitesi Teknopol İstanbul bünyesinde sürdürüyoruz."
+    ],
     "facts": [
       {
         "label": "Merkez",
-        "value": "İstanbul"
+        "value": "İstanbul, Türkiye"
       },
       {
-        "label": "Disiplinler",
-        "value": "Mekanik, elektronik, gömülü ve uygulama yazılımı"
+        "label": "Faaliyet Alanı",
+        "value": "Tıbbi cihaz tasarımı ve üretimi"
       },
       {
-        "label": "Teknopol İstanbul",
-        "value": "Teknokent onaylı Ar‑Ge projesi olan kuluçka firması"
+        "label": "Çalışma Alanları",
+        "value": "Mekanik, elektronik ve yazılım"
+      },
+      {
+        "label": "Teknokent",
+        "value": "Teknopol İstanbul"
       }
     ],
     "pillars": [
       {
-        "title": "Yerli tasarım ve üretim",
-        "text": "Cihaz burada tasarlanıp üretildiği için yedek parça ve bakımda yurt dışına daha az bağımlı kalırsınız."
+        "title": "Yerli Tasarım ve Üretim",
+        "text": "Ürünlerimizi Türkiye'de tasarlıyor, üretimde yerli imkânlardan mümkün olduğunca faydalanıyoruz."
       },
       {
-        "title": "Kullanılacağı yere göre",
-        "text": "Çizime başlamadan önce cihazın nerede ve kimin elinde çalışacağını belirliyoruz. SB-9K'nın haznesi, yarı saydam kesit suyun üstünde görünsün diye mat siyah."
+        "title": "Klinik Tecrübe",
+        "text": "Cihazlarımızı geliştirirken hekimlerin ve diğer sağlık çalışanlarının görüşlerine başvuruyoruz."
       },
       {
-        "title": "Tasarlayan, bakımını da yapar",
-        "text": "Cihazı çizen ekip bakımını da yapıyor. Arıza ya da güncelleme için aradığınızda cihazı tanıyan biriyle konuşursunuz."
+        "title": "Teknik Destek",
+        "text": "Ürünlerimizi kendimiz geliştirdiğimiz için bakım, onarım ve iyileştirme süreçlerini doğrudan takip edebiliyoruz."
       }
     ],
     "founder": {
       "label": "Kurucu",
       "name": "Dr. Mustafa Can Yılmaz",
       "role": "Kurucu · Tıp Doktoru",
-      "bio": "Her cihazın klinik gereksinimlerini Dr. Yılmaz yazıyor. Ardından devresi, kodu ve gövdesi üzerinde mühendislerle birlikte bizzat çalışıyor."
+      "bio": [
+        "Marmara Üniversitesi Tıp Fakültesinden mezun oldu. Hekimliğin yanı sıra elektronik, yazılım ve mekanik tasarım alanlarında çalışmalar yürütüyor.",
+        "Tıbbi cihazların Türkiye'de geliştirilmesi ve üretilmesi amacıyla Ahtapot Tıbbi Teknolojiler'i kurdu."
+      ]
     }
   },
   "contact": {
     "heading": "İletişim",
-    "promptLine1": "Ürün bilgisi, demo, distribütörlük veya iş birliği.",
-    "promptLine2": "Talebinize iki iş günü içinde yanıt veriyoruz.",
+    "prompt": "Sorularınız, önerileriniz ve iş birliği talepleriniz için bize yazabilirsiniz.",
     "next": "Mesajınızı e-posta olarak doğrudan ekibimize iletiyoruz ve bir veritabanında saklamıyoruz.",
     "detailsHeading": "İletişim bilgileri",
     "addressLabel": "Adres",
     "emailLabel": "E-posta",
     "phoneLabel": "Telefon",
     "fields": {
-      "name": "Ad soyad",
+      "name": "Ad Soyad",
       "email": "E-posta",
       "organization": "Kurum (isteğe bağlı)",
       "requestType": "Konu",
       "message": "Mesajınız"
     },
     "requestTypes": {
+      "genel": "Genel",
       "urunBilgisi": "Ürün bilgisi",
-      "demo": "Demo",
+      "urunTemini": "Ürün temini",
+      "teknikDestek": "Teknik destek",
+      "demo": "Demo talebi",
       "distributorluk": "Distribütörlük",
-      "isBasvurusu": "İş başvurusu",
+      "isBirligi": "İş birliği",
+      "isBasvurusu": "Kariyer ve staj",
       "diger": "Diğer"
     },
-    "submitByType": {
-      "urunBilgisi": "Teklif isteyin",
-      "demo": "Demo talep edin",
-      "distributorluk": "Görüşme talep edin",
-      "isBasvurusu": "Başvuru gönderin",
-      "diger": "Mesajı gönderin"
-    },
+    "submit": "Gönder",
     "consent": {
       "label": "Kişisel verilerimin bu talep kapsamında işlenmesini kabul ediyorum.",
       "linkText": "KVKK Aydınlatma Metni"
     },
     "submitting": "Gönderiliyor…",
     "success": {
-      "title": "Talebiniz alındı.",
-      "body": "En geç iki iş günü içinde yanıtlayacağız."
+      "title": "Talebiniz alındı."
     },
     "errors": {
       "nameRequired": "Lütfen adınızı ve soyadınızı girin.",
@@ -596,9 +633,9 @@
     }
   },
   "footer": {
-    "tagline": "Tıbbi cihaz, uçtan uca.",
-    "kvkk": "KVKK",
-    "privacy": "Gizlilik",
+    "tagline": "Tıbbi cihaz tasarımı ve üretimi",
+    "kvkk": "KVKK Aydınlatma Metni",
+    "privacy": "Gizlilik Politikası",
     "backToTop": "Başa dön",
     "badges": [
       {
@@ -629,7 +666,7 @@
     ]
   },
   "privacy": {
-    "title": "Gizlilik",
+    "title": "Gizlilik Politikası",
     "legalReviewNote": "Bu metin taslaktır, yayına alınmadan önce hukuk danışmanlığından geçmelidir.",
     "body": [
       "Bu site analitik veya takip amaçlı çerez kullanmaz.",

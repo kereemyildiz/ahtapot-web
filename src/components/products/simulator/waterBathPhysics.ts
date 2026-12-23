@@ -79,7 +79,7 @@ export function readParams(raw: Record<string, number>): WaterBathParams {
     ambientC: get("ambientC", 22),
     lossWK: get("lossWK", 1.6),
     minC: get("minC", 25),
-    maxC: get("maxC", 65),
+    maxC: get("maxC", 75),
     startC: get("startC", 22),
     initialSetC: get("initialSetC", 40),
     timeScale: get("timeScale", 90),

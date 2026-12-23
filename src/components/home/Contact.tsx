@@ -21,9 +21,8 @@ export async function Contact() {
       <h2 id="iletisim-title" data-split="" className="section-title">
         <Words text={t("heading")} />
       </h2>
-      <p data-reveal="" className="mt-8 max-w-[30ch] text-[clamp(1.4rem,0.9rem+1.6vw,2.35rem)] leading-[1.2] tracking-[-0.01em]">
-        <span className="block text-muted">{t("promptLine1")}</span>
-        <span className="block text-ink">{t("promptLine2")}</span>
+      <p data-reveal="" className="mt-8 max-w-[30ch] text-[clamp(1.4rem,0.9rem+1.6vw,2.35rem)] leading-[1.2] tracking-[-0.01em] text-ink">
+        {t("prompt")}
       </p>
 
       <div className="mt-[clamp(3rem,6vw,5rem)] grid gap-14 lg:grid-cols-12 lg:gap-12">
